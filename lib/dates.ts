@@ -110,3 +110,10 @@ export function weekStart(d: Date | string): Date {
   const dow = new Date(`${iso}T00:00:00Z`).getUTCDay(); // 0 = Sunday
   return addDays(iso, -((dow + 6) % 7));
 }
+
+/** First day of the calendar quarter that contains "today": the start of QTD. */
+export function quarterStart(): Date {
+  const [y, m] = world.asOf.split('-').map(Number);
+  const first = Math.floor((m - 1) / 3) * 3 + 1;
+  return nyDate(`${y}-${String(first).padStart(2, '0')}-01`);
+}

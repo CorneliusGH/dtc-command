@@ -35,6 +35,20 @@
       "high": 75
     }
   },
+  "scoring": {
+    "note": "How raw inputs become 0-100 scores. Performance is measured over the trailing full weeks before a review, against the person's plan for those weeks. Momentum uses readiness change over readinessDeltaWeeks.",
+    "trailingWeeks": 8,
+    "attributedCapPct": 100,
+    "consultConversionBenchmarkPct": 35,
+    "readinessDeltaWeeks": 8,
+    "readinessDeltaFullPoints": 10,
+    "stageScores": {
+      "resisting": 10,
+      "learning": 45,
+      "practicing": 75,
+      "champion": 100
+    }
+  },
   "grid": {
     "rows": "momentum high to low",
     "cols": "performance low to high",

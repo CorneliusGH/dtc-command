@@ -1,11 +1,18 @@
-// Seed, session 1: the sign-in user only. Session 2 extends this file to build the
-// synthetic world (seedrandom('dtc-command-v1')) and print the tie-outs.
+// Seed: wipes and rebuilds the synthetic world (PRD 4) and keeps the sign-in user.
+// Deterministic: lib/synth builds the world in memory from config and one fixed seed.
+// The tie-outs (PRD 4.9) run first; if one fails nothing is written and the exit code is 1.
+//   npm run seed              build, check, load
+//   npm run seed -- --dry-run build and check only, no database
 import './_env';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
+import { world } from '@/lib/config';
 import { db } from '@/lib/db';
+import { generateWorld, type SynthWorld } from '@/lib/synth/generate';
+import { printTieOuts, tieOuts } from '@/lib/synth/tieouts';
 
 const BCRYPT_ROUNDS = 12;
+const CHUNK = 2000;
 
 const envSchema = z.object({
   SEED_USER_EMAIL: z.email(),
@@ -42,6 +49,93 @@ async function seedUser() {
   console.log(`Sign-in user ready: ${email}`);
 }
 
+function chunks<T>(rows: T[]): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < rows.length; i += CHUNK) out.push(rows.slice(i, i + CHUNK));
+  return out;
+}
+
+/** Wipe the world and reload it in one transaction: a failure leaves the old data in place. */
+async function load(w: SynthWorld) {
+  const counts: [string, number][] = [];
+  await db.$transaction(
+    async (tx) => {
+      // Children first. Users are kept. Audit rows about the old world go; sign-ins stay.
+      await tx.auditEvent.deleteMany({ where: { NOT: { entity: { in: ['User', 'Persona'] } } } });
+      await tx.agentProposal.deleteMany();
+      await tx.activity.deleteMany();
+      await tx.order.deleteMany();
+      await tx.ownership.deleteMany();
+      await tx.weeklyStaffMetric.deleteMany();
+      await tx.weeklyRegionMetric.deleteMany();
+      await tx.client.deleteMany();
+      await tx.door.deleteMany();
+      await tx.staff.deleteMany();
+      await tx.product.deleteMany();
+      await tx.region.deleteMany();
+
+      const put = async <T>(name: string, rows: T[], insert: (data: T[]) => Promise<unknown>) => {
+        for (const part of chunks(rows)) await insert(part);
+        counts.push([name, rows.length]);
+      };
+      await put('Region', w.regions, (data) => tx.region.createMany({ data }));
+      await put('Product', w.products, (data) => tx.product.createMany({ data }));
+      await put('Staff', w.staff.map((s) => s.row), (data) => tx.staff.createMany({ data }));
+      await put('Door', w.doors.map((d) => d.row), (data) => tx.door.createMany({ data }));
+      await put('Client', w.book.clients.map((c) => c.row), (data) => tx.client.createMany({ data }));
+      await put('Ownership', w.book.ownerships, (data) => tx.ownership.createMany({ data }));
+      await put('Order', w.orders.map((o) => o.row), (data) => tx.order.createMany({ data }));
+      await put('Activity', w.activities, (data) => tx.activity.createMany({ data }));
+      await put('WeeklyStaffMetric', w.staffWeeks, (data) => tx.weeklyStaffMetric.createMany({ data }));
+      await put('WeeklyRegionMetric', w.regionWeeks, (data) => tx.weeklyRegionMetric.createMany({ data }));
+      await put('AgentProposal', w.proposals, (data) => tx.agentProposal.createMany({ data }));
+      await put('AuditEvent (seeded decisions)', w.audits, (data) => tx.auditEvent.createMany({ data }));
+    },
+    { maxWait: 30_000, timeout: 600_000 },
+  );
+  return counts;
+}
+
+/** Read the loaded world back and confirm it is what was generated. */
+async function verify(w: SynthWorld, counts: [string, number][]): Promise<boolean> {
+  const [doors, staff, clients, orders, proposals, sellIn, orderUsd, regionUsd, staffUsd] = await Promise.all([
+    db.door.count(),
+    db.staff.count(),
+    db.client.count(),
+    db.order.count(),
+    db.agentProposal.count(),
+    db.door.aggregate({ _sum: { annualSellIn: true } }),
+    db.order.aggregate({ _sum: { netUsd: true } }),
+    db.weeklyRegionMetric.aggregate({ _sum: { dtcEcomUsd: true, dtcAssistedUsd: true, boutiqueUsd: true } }),
+    db.weeklyStaffMetric.aggregate({ _sum: { attributedUsd: true } }),
+  ]);
+  const attributed = await db.order.aggregate({
+    _sum: { netUsd: true },
+    where: { advisorId: { not: null }, attribution: { in: ['personal_link', 'consult_30d', 'appointment'] } },
+  });
+  const region = (regionUsd._sum.dtcEcomUsd ?? 0) + (regionUsd._sum.dtcAssistedUsd ?? 0) + (regionUsd._sum.boutiqueUsd ?? 0);
+  const checks: [string, number, number][] = [
+    ['Doors in database', w.doors.length, doors],
+    ['Staff in database', w.staff.length, staff],
+    ['Clients in database', w.book.clients.length, clients],
+    ['Orders in database', w.orders.length, orders],
+    ['Proposals in database', w.proposals.length, proposals],
+    ['Sell-in in database (USD)', world.annualSellInUsd, sellIn._sum.annualSellIn ?? 0],
+    ['Region direct revenue = orders, in database (USD)', orderUsd._sum.netUsd ?? 0, region],
+    ['Staff attributed revenue = attributed orders, in database (USD)', attributed._sum.netUsd ?? 0, staffUsd._sum.attributedUsd ?? 0],
+  ];
+  console.log('\nLoaded:');
+  for (const [name, n] of counts) console.log(`  ${name.padEnd(32)} ${n.toLocaleString('en-US')}`);
+  console.log('\nRead back from the database:');
+  let ok = true;
+  for (const [name, expected, actual] of checks) {
+    const pass = expected === actual;
+    ok &&= pass;
+    console.log(`  ${name.padEnd(64)} ${actual.toLocaleString('en-US').padStart(14)}  ${pass ? 'ok' : `FAIL (expected ${expected})`}`);
+  }
+  return ok;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   if (args.includes('--reset-decisions')) {
@@ -50,12 +144,27 @@ async function main() {
   if (args.includes('--env')) {
     throw new Error('seed:prod is not built yet: it will ask before touching production.');
   }
+  const dryRun = args.includes('--dry-run');
+
+  console.log(`Building the synthetic world as of ${world.asOf}...`);
+  const w = generateWorld();
+  console.log('');
+  if (!printTieOuts(tieOuts(w))) {
+    throw new Error('Tie-outs failed: nothing was written to the database.');
+  }
+  if (dryRun) {
+    console.log('\nDry run: nothing was written to the database.');
+    return;
+  }
   if (!process.env.DATABASE_URL) {
     throw new Error('DATABASE_URL is not set: run "vercel env pull .env.local" first.');
   }
-
+  console.log('');
   await seedUser();
-  console.log('Synthetic world: not generated yet (session 2).');
+  console.log('Loading (wipe and rebuild in one transaction)...');
+  const counts = await load(w);
+  if (!(await verify(w, counts))) throw new Error('The database does not match the generated world.');
+  console.log('\nSeed complete.');
 }
 
 main()

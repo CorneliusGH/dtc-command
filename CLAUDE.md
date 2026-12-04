@@ -66,6 +66,7 @@ Next.js 16 App Router, React 19, TypeScript strict, Tailwind 4, Prisma 6 + Neon 
 | `npm run typecheck` | `tsc --noEmit` — run before declaring any session done |
 | `npm run db:migrate` | Create/apply a migration against `.env.local` |
 | `npm run seed` | Wipe and rebuild the synthetic world; prints tie-outs |
+| `npm run seed -- --dry-run` | Build the world in memory and print the tie-outs; writes nothing |
 | `npm run demo:reset` | Remove decisions made since seeding; keep the world |
 | `npm run research` | LOCAL ONLY, needs `PARALLEL_API_KEY`. Runs the tasks in `config/research.json` and writes `research/recordings/`. `-- --only SIG-TARIFF`, `-- --dry-run` (lists tasks, no call) |
 

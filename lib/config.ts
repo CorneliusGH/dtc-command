@@ -5,6 +5,7 @@ import assumptionsJson from '@/config/assumptions.json';
 import kpisJson from '@/config/kpis.json';
 import portalJson from '@/config/portal.json';
 import researchJson from '@/config/research.json';
+import synthJson from '@/config/synth.json';
 import talentJson from '@/config/talent.json';
 import worldJson from '@/config/world.json';
 
@@ -174,6 +175,20 @@ const talentSchema = z.strictObject({
     }),
     bands: bandsSchema,
   }),
+  scoring: z.strictObject({
+    note: z.string(),
+    trailingWeeks: int.positive(),
+    attributedCapPct: z.number().positive(),
+    consultConversionBenchmarkPct: z.number().positive(),
+    readinessDeltaWeeks: int.positive(),
+    readinessDeltaFullPoints: z.number().positive(),
+    stageScores: z.strictObject({
+      resisting: pct,
+      learning: pct,
+      practicing: pct,
+      champion: pct,
+    }),
+  }),
   grid: z.strictObject({
     rows: z.string(),
     cols: z.string(),
@@ -195,6 +210,272 @@ const talentSchema = z.strictObject({
   }),
 });
 
+// ---------- synth.json (generator parameters) ----------
+const range = z.tuple([z.number(), z.number()]);
+const stageId = z.enum(['resisting', 'learning', 'practicing', 'champion']);
+const curveId = z.enum(['steady', 'coached', 'stalled']);
+const phaseNumbers = z.strictObject({ exited: z.number(), noticed: z.number(), open: z.number() });
+const byStage = <T extends z.ZodType>(v: T) =>
+  z.strictObject({ resisting: v, learning: v, practicing: v, champion: v });
+const byLegacyRole = <T extends z.ZodType>(v: T) =>
+  z.strictObject({
+    regional_sales_director: v,
+    account_executive: v,
+    retail_trainer: v,
+    merchandiser: v,
+  });
+const newRoleId = z.enum([
+  'regional_dtc_lead',
+  'client_advisor',
+  'market_partner_manager',
+  'content_expert',
+]);
+const legacyRoleId = z.enum([
+  'regional_sales_director',
+  'account_executive',
+  'retail_trainer',
+  'merchandiser',
+]);
+const geo = { lat: z.number(), lon: z.number() };
+const months12 = z.array(z.number().positive()).length(12);
+const perRegionCap = z.strictObject({ pendingPerRegion: int.min(0), decidedPerRegion: int.min(0) });
+
+const synthSchema = z.strictObject({
+  note: z.string(),
+  seed: z.string().min(1),
+  activityWeeks: int.positive(),
+  boutiques: z.array(
+    z.strictObject({ city: z.string(), state: z.string(), regionId: z.string(), ...geo }),
+  ),
+  regions: z.record(
+    z.string(),
+    z.strictObject({
+      markets: z.array(z.string()).length(5),
+      assignRatePct: pct,
+      marketAssignRatePct: z.record(z.string(), pct),
+      cities: z
+        .array(
+          z.strictObject({
+            city: z.string(),
+            state: z.string(),
+            market: z.string(),
+            weight: z.number().positive(),
+            ...geo,
+          }),
+        )
+        .min(5),
+    }),
+  ),
+  doors: z.strictObject({
+    formats: z.array(
+      z.strictObject({
+        id: z.enum(['independent', 'regional_chain', 'national_chain', 'department_store', 'group_owned']),
+        sharePct: pct,
+        sellInMultiplier: z.number().positive(),
+      }),
+    ),
+    sellInSigma: z.number().positive(),
+    cityWeightExponent: z.number(),
+    sellInRoundUsd: int.positive(),
+    weeksOfStock: z.number().positive(),
+    stockNoise: range,
+    partnerSince: range,
+    trainedStaff: range,
+    displayScore: range,
+    dsoDays: range,
+    servicePartnersWave1: int.min(0),
+    thinMarket: z.strictObject({ maxCityWeight: z.number(), minMilesToBoutique: z.number() }),
+    groupOwnedMinCityWeight: z.number(),
+    chainMinCityWeight: z.number(),
+    windDown: z.strictObject({
+      depletion: range,
+      noBuybackSharePct: pct,
+      buybackPart: range,
+      exitBuybackShare: range,
+    }),
+    names: z.strictObject({
+      stems: z.array(z.string()).min(100),
+      pairSeconds: z.array(z.string()).min(1),
+      suffixes: z.array(z.string()).min(1),
+      pairSharePct: pct,
+      regionalChains: z.record(z.string(), z.array(z.string()).min(1)),
+      nationalChains: z.array(z.string()).min(1),
+      departmentStores: z.array(z.string()).min(1),
+      groupOwned: z.string(),
+    }),
+  }),
+  sellIn: z.strictObject({
+    seasonality: months12,
+    afterAnnouncement: z.number(),
+    groupOwnedAfterAnnouncement: z.number(),
+    noticeStart: z.number(),
+    atExit: z.number(),
+    weeklyNoiseSigma: z.number(),
+    roundUsd: int.positive(),
+  }),
+  sellThrough: z.strictObject({
+    consumerSeasonality: months12,
+    afterAnnouncement: z.number(),
+    atExit: z.number(),
+    noisePct: pct,
+  }),
+  directPlan: z.strictObject({
+    launchRampWeeks: z.number().positive(),
+    launchFloor: z.number(),
+    channels: z.strictObject({
+      ecommerce: z.strictObject({ pre: z.number(), post: z.number() }),
+      advisor_assisted: z.strictObject({ pre: z.number(), post: z.number() }),
+      boutique: z.strictObject({ pre: z.number(), post: z.number() }),
+    }),
+    rampWeeksByWave: z.record(z.string(), z.number().positive()),
+    holiday: months12,
+  }),
+  staff: z.strictObject({
+    roles: z.array(
+      z.strictObject({ legacy: legacyRoleId, next: newRoleId, perRegion: int.positive() }),
+    ),
+    marketPartnerManagersPerRegion: int.min(0),
+    roleWeights: z.strictObject({
+      client_advisor: z.number(),
+      market_partner_manager: z.number(),
+      content_expert: z.number(),
+      regional_dtc_lead: z.number(),
+    }),
+    merchandiserWeight: z.number(),
+    merchandiserBookSharePct: pct,
+    mpmKeepsBookPct: pct,
+    tenureYears: byLegacyRole(range),
+    legacyAttainPct: range,
+    stageCounts: z.record(z.string(), byStage(int.min(0))),
+    stages: byStage(
+      z.strictObject({
+        readiness: range,
+        adoptionPct: range,
+        academyPct: range,
+        attainPct: range,
+        convRatePct: range,
+        contactRatePct: range,
+        bookRatePct: pct,
+        curve: curveId,
+      }),
+    ),
+    phaseReadinessShift: phaseNumbers,
+    readinessStart: range,
+    readinessCurveK: phaseNumbers,
+    stalledPeakWeeksAfterLaunch: z.number(),
+    stalledPeakAbove: z.number(),
+    productivityExponent: z.number(),
+    doorVisitsPerWeek: byLegacyRole(range),
+    visitFade: z.strictObject({
+      afterAnnouncement: z.number(),
+      noticeStart: z.number(),
+      atExit: z.number(),
+      afterExit: z.number(),
+      resistingFloor: z.number(),
+      mpmAfterExit: z.number(),
+    }),
+    attrition: z.strictObject({ highTenureYears: int, mediumTenureYears: int }),
+    fixedRegionId: z.string(),
+    northeast: z.array(
+      z.strictObject({
+        name: z.string(),
+        legacyRole: legacyRoleId,
+        newRole: newRoleId,
+        homeCity: z.string(),
+        market: z.string().nullable(),
+        tenureYears: int.positive(),
+        stage: stageId,
+        readiness: pct,
+        adoptionPct: pct,
+        academyPct: pct,
+        attritionRisk: z.enum(['low', 'medium', 'high']),
+        attainPct: z.number().positive(),
+        convRatePct: pct,
+        contactRatePct: pct,
+        curve: curveId,
+        legacyAttainPct: z.number().positive(),
+        repeatBuyerBoost: z.boolean().optional(),
+        coaching: z
+          .strictObject({ since: isoDate, coach: z.string(), readinessBefore: pct })
+          .optional(),
+        weakFamily: z.strictObject({ family: z.string(), weight: z.number() }).optional(),
+      }),
+    ),
+    firstNames: z.array(z.string()).min(50),
+    lastNames: z.array(z.string()).min(50),
+  }),
+  clients: z.strictObject({
+    watchCountsPct: z.array(pct).length(3),
+    purchaseFrom: isoDate,
+    priceDriftPerYearPct: z.number(),
+    serviceIntervalYears: int.positive(),
+    optedOutPct: pct,
+    segmentsOneWatch: z.record(z.string(), z.number()),
+    segmentsNew: z.record(z.string(), z.number()),
+    channelPrefs: z.record(z.string(), z.number()),
+    waitlistPct: pct,
+    hotRefs: z.array(z.string()),
+    groupOwnedAssignRatePct: pct,
+    phaseContactFactor: phaseNumbers,
+    engagedSharePct: pct,
+    dormantSharePct: pct,
+    dormantBeforeYear: int,
+    newConsentOptInPct: pct,
+    newWatchIdPct: pct,
+    propensity: z.record(z.string(), z.number()),
+  }),
+  orders: z.strictObject({
+    personalLinkSharePct: pct,
+    boutiqueAppointmentSharePct: pct,
+    disputedPctOfAssisted: pct,
+    disputeGapDays: range,
+    disputeSameProductPct: pct,
+    repeatBuyerKnownSharePct: pct,
+    knownClientSharePct: z.record(z.string(), pct),
+    assistedAttributionPct: z.strictObject({ consult_30d: pct, appointment: pct, personal_link: pct }),
+    repatriatedSharePct: pct,
+    daysToShip: z.strictObject({ central_dc: range, repatriated_stock: range, boutique: range }),
+    countNoisePct: pct,
+    sessionConversionPct: z.number().positive(),
+  }),
+  metrics: z.strictObject({
+    showRatePct: pct,
+    trickleConsults: byStage(z.number()),
+    coopPctOfSellIn: z.number(),
+    marketingPctOfDirect: z.number(),
+    launchMarketingUsd: int,
+    launchMarketingWeeks: int.positive(),
+    dealerScanPct: pct,
+    directScanPct: pct,
+    noisePct: pct,
+  }),
+  products: z.strictObject({ stockWeeks: range, hotStockWeeks: range, inTransitWeeks: range }),
+  agents: z.strictObject({
+    pendingWindowDays: int.positive(),
+    rejectSharePct: pct,
+    outreach: perRegionCap.extend({ minOwners: int.positive(), maxOwnersInPayload: int.positive() }),
+    attribution: z.strictObject({
+      proposeWithinDays: int.positive(),
+      maxPendingPerRegion: int.min(0),
+      maxDecidedPerRegion: int.min(0),
+    }),
+    allocation: perRegionCap.extend({ minClients: int.positive() }),
+    stockBuyback: perRegionCap.extend({ minUnits: int.positive() }),
+    serviceCoverage: z.strictObject({ pendingPerRegion: int.min(0), rejectedWave1: int.min(0) }),
+    coaching: z.strictObject({ weeks: int.positive(), sharedCreditPct: pct, wave1ProposedDaysAfterLaunch: int }),
+    waveGate: z.strictObject({ delayWeeks: int.positive() }),
+  }),
+  tieouts: z.strictObject({
+    readinessUnderGateMaxGap: z.number().positive(),
+    coverageUnderGateMaxGap: z.number().positive(),
+    wave1CrossoverWeeks: range,
+    northeastCrossoverLastWeeks: int.positive(),
+    proposals: range,
+    trackSharePct: z.strictObject({ on_track: range, watch: range, off_track: range }),
+    ownersKnownTolerancePct: z.number(),
+  }),
+});
+
 function load<T>(file: string, schema: z.ZodType<T>, raw: unknown): T {
   const parsed = schema.safeParse(raw);
   if (!parsed.success) {
@@ -209,6 +490,7 @@ export const kpis = load('kpis.json', kpisSchema, kpisJson);
 export const portal = load('portal.json', portalSchema, portalJson);
 export const research = load('research.json', researchSchema, researchJson);
 export const talent = load('talent.json', talentSchema, talentJson);
+export const synth = load('synth.json', synthSchema, synthJson);
 
 export type World = z.infer<typeof worldSchema>;
 export type Region = World['regions'][number];
@@ -218,6 +500,13 @@ export type AssumptionFormat = z.infer<typeof assumptionFormat>;
 export type Persona = z.infer<typeof personaSchema>;
 export type NavItem = z.infer<typeof navItemSchema>;
 export type KpiRow = z.infer<typeof kpisSchema>['bridge'][number];
+export type Synth = z.infer<typeof synthSchema>;
+export type Stage = z.infer<typeof stageId>;
+export type NewRole = z.infer<typeof newRoleId>;
+export type LegacyRole = z.infer<typeof legacyRoleId>;
+export type RosterEntry = Synth['staff']['northeast'][number];
+/** Where a region stands today: its wave has exited, has had notice served, or is still open. */
+export type Phase = 'exited' | 'noticed' | 'open';
 
 // ---------- cross-file checks: the register and the world cannot drift ----------
 function fail(message: string): never {
@@ -233,6 +522,19 @@ for (const wave of world.waves) {
   for (const id of wave.regions) {
     if (!regionIds.has(id)) fail(`wave ${wave.wave} names unknown region ${id}`);
   }
+}
+for (const region of world.regions) {
+  if (!synth.regions[region.id]) fail(`synth.json has no generator settings for region ${region.id}`);
+  if (region.id !== synth.staff.fixedRegionId && !synth.staff.stageCounts[region.id]) {
+    fail(`synth.json staff.stageCounts is missing region ${region.id}`);
+  }
+}
+const staffPerRegion = synth.staff.roles.reduce((sum, r) => sum + r.perRegion, 0);
+if (staffPerRegion * world.regions.length !== world.fieldStaff) {
+  fail(`synth staff roles give ${staffPerRegion * world.regions.length} people, world.fieldStaff is ${world.fieldStaff}`);
+}
+if (synth.staff.northeast.length !== staffPerRegion) {
+  fail(`synth staff.northeast lists ${synth.staff.northeast.length} people, a region has ${staffPerRegion}`);
 }
 for (const persona of portal.personas) {
   if (persona.regionId && !regionIds.has(persona.regionId)) {
@@ -281,6 +583,16 @@ export function regionById(id: string): Region | undefined {
 
 export function waveByNumber(n: number): Wave | undefined {
   return world.waves.find((w) => w.wave === n);
+}
+
+/** exited | noticed | open, from the region's wave dates against world.asOf. */
+export function regionPhase(regionId: string): Phase {
+  const region = regionById(regionId);
+  const wave = region ? waveByNumber(region.wave) : undefined;
+  if (!wave) throw new Error(`Unknown region ${regionId}`);
+  if (wave.exitDate <= world.asOf) return 'exited';
+  if (wave.noticeDate <= world.asOf) return 'noticed';
+  return 'open';
 }
 
 export const defaultPersona: Persona = portal.personas[0];
