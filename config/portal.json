@@ -86,6 +86,20 @@
       "label": "Audit"
     }
   ],
+  "userMenu": [
+    {
+      "href": "/brief",
+      "label": "Engagement brief"
+    },
+    {
+      "href": "/assumptions",
+      "label": "Assumptions"
+    },
+    {
+      "href": "/audit",
+      "label": "Audit"
+    }
+  ],
   "rejectReasons": [
     "wrong_data",
     "wrong_timing",

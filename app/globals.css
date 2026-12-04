@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Tailwind maps onto tokens.css and nothing else: the default palette, type scale,
+   radii and shadows are cleared so a component cannot reach past the tokens. */
+@theme inline {
+  --color-*: initial;
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+  --color-bar: var(--c-bar);
+  --color-bar-2: var(--c-bar-2);
+  --color-bar-line: var(--c-bar-line);
+  --color-bar-ink: var(--c-bar-ink);
+  --color-bar-ink-2: var(--c-bar-ink-2);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-text: var(--c-accent-text);
+  --color-direct: var(--c-direct);
+  --color-direct-soft: var(--c-direct-soft);
+  --color-legacy: var(--c-legacy);
+  --color-legacy-soft: var(--c-legacy-soft);
+  --color-ok: var(--c-ok);
+  --color-ok-bg: var(--c-ok-bg);
+  --color-warn: var(--c-warn);
+  --color-warn-bg: var(--c-warn-bg);
+  --color-bad: var(--c-bad);
+  --color-bad-bg: var(--c-bad-bg);
+  --color-info: var(--c-info);
+  --color-info-bg: var(--c-info-bg);
+  --color-neutral-bg: var(--c-neutral-bg);
+  --color-focus: var(--c-focus);
+  --color-overlay: var(--c-overlay);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-*: initial;
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-title);
+  --font-mono: var(--font-id);
+
+  --text-*: initial;
+  --text-xs: var(--fs-xs);
+  --text-xs--line-height: var(--lh-xs);
+  --text-sm: var(--fs-sm);
+  --text-sm--line-height: var(--lh-sm);
+  --text-base: var(--fs-base);
+  --text-base--line-height: var(--lh-base);
+  --text-lg: var(--fs-lg);
+  --text-lg--line-height: var(--lh-lg);
+  --text-xl: var(--fs-xl);
+  --text-xl--line-height: var(--lh-xl);
+  --text-title: var(--fs-title);
+  --text-title--line-height: var(--lh-title);
+  --text-figure: var(--fs-figure);
+  --text-figure--line-height: var(--lh-figure);
+
+  --radius-*: initial;
+  --radius-sm: var(--radius-1);
+  --radius-md: var(--radius-2);
+
+  --shadow-*: initial;
+  --shadow-sm: var(--shadow-1);
+  --shadow-lg: var(--shadow-2);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-ui);
+    font-size: 100%;
+  }
+
+  body {
+    background: var(--c-canvas);
+    color: var(--c-ink);
+    font-size: var(--fs-base);
+    line-height: var(--lh-base);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring) solid var(--c-focus);
+    outline-offset: 2px;
+  }
+
+  /* On the dark platform bar the ring switches to a color that shows there. */
+  .on-bar :focus-visible {
+    outline-color: var(--c-bar-focus);
+  }
+
+  .on-bar select {
+    color-scheme: dark;
+  }
+
+  dialog::backdrop {
+    background: var(--c-overlay);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+}

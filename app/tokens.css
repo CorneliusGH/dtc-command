@@ -1,0 +1,125 @@
+/* The only place a color, font, size, radius or shadow is defined.
+   globals.css maps Tailwind onto these; components never hardcode a value. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Steel neutrals */
+  --c-canvas: #f1f3f6;
+  --c-surface: #ffffff;
+  --c-surface-2: #f6f7f9;
+  --c-line: #d5dae0;
+  --c-line-strong: #aeb7c1;
+  --c-ink: #1b232c;
+  --c-ink-2: #46515d;
+  --c-ink-3: #5c6876;
+
+  /* Platform bar: dark steel in both schemes */
+  --c-bar: #1f2933;
+  --c-bar-2: #2c3945;
+  --c-bar-line: #4b5a68;
+  --c-bar-ink: #f1f3f6;
+  --c-bar-ink-2: #c1c9d2;
+
+  /* Accent: primary actions and the 3 px chrome rule */
+  --c-accent: #9e1b32;
+  --c-accent-hover: #84162a;
+  --c-accent-ink: #ffffff;
+  --c-accent-text: #9e1b32;
+
+  /* Series */
+  --c-direct: #0f766e;
+  --c-direct-soft: #d9efec;
+  --c-legacy: #8a9198;
+  --c-legacy-soft: #e9ebed;
+
+  /* Status tones: always paired with a text label */
+  --c-ok: #1c6b40;
+  --c-ok-bg: #e4f2ea;
+  --c-warn: #7a4f00;
+  --c-warn-bg: #fbf0d9;
+  --c-bad: #9c2626;
+  --c-bad-bg: #fbe8e8;
+  --c-info: #1c5a85;
+  --c-info-bg: #e3eff8;
+  --c-neutral-bg: #e9ecf0;
+
+  --c-focus: #1d4ed8;
+  --c-bar-focus: #ffffff;
+  --c-overlay: rgb(15 20 26 / 0.5);
+
+  /* Type */
+  --font-ui: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-title: var(--font-barlow), 'Arial Narrow', system-ui, sans-serif;
+  --font-id: var(--font-plex), ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --lh-xs: 1rem;
+  --fs-sm: 0.8125rem;
+  --lh-sm: 1.125rem;
+  --fs-base: 0.875rem;
+  --lh-base: 1.25rem;
+  --fs-lg: 1rem;
+  --lh-lg: 1.5rem;
+  --fs-xl: 1.25rem;
+  --lh-xl: 1.625rem;
+  --fs-title: 1.75rem;
+  --lh-title: 2rem;
+  --fs-figure: 2rem;
+  --lh-figure: 2.25rem;
+
+  /* Shape */
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --shadow-1: 0 1px 2px rgb(15 20 26 / 0.08);
+  --shadow-2: 0 8px 24px rgb(15 20 26 / 0.18);
+
+  /* Chrome */
+  --chrome-rule: 3px;
+  --focus-ring: 2px;
+  --rail-w: 13rem;
+  --drawer-w: 32rem;
+  --form-w: 24rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-canvas: #11161b;
+    --c-surface: #1a2129;
+    --c-surface-2: #212a33;
+    --c-line: #33404c;
+    --c-line-strong: #52606e;
+    --c-ink: #e8ecf0;
+    --c-ink-2: #b9c2cc;
+    --c-ink-3: #98a4b1;
+
+    --c-bar: #0b0f13;
+    --c-bar-2: #1a2129;
+    --c-bar-line: #3d4a57;
+
+    --c-accent: #b8233f;
+    --c-accent-hover: #cc2c4a;
+    --c-accent-text: #f2909f;
+
+    --c-direct: #35b8ab;
+    --c-direct-soft: #12332f;
+    --c-legacy: #8a9198;
+    --c-legacy-soft: #2a3138;
+
+    --c-ok: #74d19b;
+    --c-ok-bg: #16301f;
+    --c-warn: #f0c36a;
+    --c-warn-bg: #33270d;
+    --c-bad: #f59a9a;
+    --c-bad-bg: #3a1a1a;
+    --c-info: #8ec5ec;
+    --c-info-bg: #142c3d;
+    --c-neutral-bg: #2a333d;
+
+    --c-focus: #8fb4ff;
+    --c-overlay: rgb(0 0 0 / 0.6);
+
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 8px 24px rgb(0 0 0 / 0.6);
+  }
+}
