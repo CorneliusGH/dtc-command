@@ -21,6 +21,7 @@ import {
 
 export type StaffWeek = Prisma.WeeklyStaffMetricCreateManyInput;
 export type RegionWeek = Prisma.WeeklyRegionMetricCreateManyInput;
+export type DoorWeek = Prisma.WeeklyDoorMetricCreateManyInput;
 
 const key = (id: string, week: number) => `${id}|${week}`;
 
@@ -101,6 +102,19 @@ export function setTargets(staff: StaffX[], orders: OrderX[]): void {
     if (!isLead(s)) continue;
     s.row.targetQtd = sum(staff.filter((t) => t.row.regionId === s.row.regionId && !isLead(t)).map((t) => t.row.targetQtd));
   }
+}
+
+/** One row per door and week: the sell-in written against it and the stock on its shelves. Region rows sum these. */
+export function buildDoorWeeks(doors: DoorX[]): DoorWeek[] {
+  return doors.flatMap((d) =>
+    WEEKS.map((w) => ({
+      id: `WD-${d.row.id}-${w.iso}`,
+      doorId: d.row.id,
+      weekStart: dateOf(w.start),
+      sellInUsd: d.sellInWeekly[w.index],
+      stockUnits: stockAt(d, w.mid),
+    })),
+  );
 }
 
 export function buildRegionWeeks(doors: DoorX[], orders: OrderX[]): RegionWeek[] {

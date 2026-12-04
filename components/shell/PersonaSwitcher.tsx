@@ -16,7 +16,7 @@ export function PersonaSwitcher({ personas, current, onSwitch }: PersonaSwitcher
   const [pending, startTransition] = useTransition();
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex max-w-full min-w-0 items-center gap-2">
       <label htmlFor={id} className="text-xs whitespace-nowrap text-bar-ink-2">
         Acting as
       </label>
@@ -28,7 +28,7 @@ export function PersonaSwitcher({ personas, current, onSwitch }: PersonaSwitcher
           const next = event.target.value;
           startTransition(() => onSwitch(next));
         }}
-        className="min-h-8 max-w-full rounded-sm border border-bar-line bg-bar-2 px-2 text-sm text-bar-ink disabled:opacity-60"
+        className="min-h-8 w-full max-w-full min-w-0 rounded-sm border border-bar-line bg-bar-2 px-2 text-sm text-bar-ink disabled:opacity-60"
       >
         {personas.map((p) => (
           <option key={p.id} value={p.id}>

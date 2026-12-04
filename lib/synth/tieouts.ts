@@ -75,6 +75,8 @@ export function tieOuts(w: SynthWorld): TieOut[] {
   check('Weekly region direct revenue = orders', `0 of ${w.regionWeeks.length} region-weeks differ`, `${regionMismatch} differ`, regionMismatch === 0);
   eq('Direct revenue total (USD)', sum(w.orders.map((o) => o.row.netUsd)), sum(w.regionWeeks.map((r) => r.dtcEcomUsd + r.dtcAssistedUsd + r.boutiqueUsd)));
   eq('Region sell-in = staff sell-in written (USD)', sum(w.regionWeeks.map((r) => r.sellInUsd)), sum(w.staffWeeks.map((r) => r.sellInUsd)));
+  eq('Door sell-in by week = region sell-in (USD)', sum(w.regionWeeks.map((r) => r.sellInUsd)), sum(w.doorWeeks.map((r) => r.sellInUsd)));
+  eq('Door stock by week = region channel stock (units)', sum(w.regionWeeks.map((r) => r.channelStockUnits)), sum(w.doorWeeks.map((r) => r.stockUnits)));
   eq('Orders dated before launch or after today', 0, w.orders.filter((o) => o.day < dn(world.dtcLaunch) || o.day >= ASOF).length);
   eq('Weeks of history', WEEKS.length, new Set(w.regionWeeks.map((r) => (r.weekStart as Date).getTime())).size);
 

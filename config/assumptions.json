@@ -31,7 +31,7 @@
         { "id": "ASM-07", "label": "Owners known to the brand at start", "world": "ownersKnown", "format": "count", "detail": "From Watch ID scans, guarantee activations and service records. Dealers hold the rest" },
         { "id": "ASM-08", "label": "Announcement", "world": "announcement", "format": "date" },
         { "id": "ASM-09", "label": "US direct online store launch", "world": "dtcLaunch", "format": "date" },
-        { "id": "ASM-10", "label": "Exit in four regional waves, each gated", "value": "A market exits only when advisor readiness and client coverage pass the gate; see Transition" },
+        { "id": "ASM-10", "label": "Exit in four regional waves, each gated", "value": "A market exits only when the readiness of its field staff (ASM-11) and client coverage (ASM-12) pass the gate; see Transition" },
         { "id": "ASM-11", "label": "Readiness gate", "world": "readinessGatePct", "format": "pct", "detail": "Average readiness score (0-100) of the region's field staff" },
         { "id": "ASM-12", "label": "Client coverage gate", "world": "clientCoverageGatePct", "format": "pct", "detail": "Share of known owners from exiting doors with a named advisor" },
         { "id": "ASM-13", "label": "Attribution window", "world": "attributionWindowDays", "format": "days", "detail": "An online order counts toward an advisor after their consult, personal link or appointment within the window" },

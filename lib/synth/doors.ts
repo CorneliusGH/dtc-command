@@ -1,6 +1,7 @@
 // PRD 4.2-4.3: regions and the 180 dealer doors.
 import type { Prisma } from '@prisma/client';
 import { regionPhase, synth, world, type Phase } from '@/lib/config';
+import { WHOLESALE_UNIT_USD } from '@/lib/economics';
 import {
   ANNOUNCEMENT,
   ASOF,
@@ -37,9 +38,7 @@ export type DoorX = {
   sellInWeekly: number[];
 };
 
-export const WHOLESALE_UNIT_USD = Math.round(
-  world.avgRetailPriceUsd * (1 - world.dealerMarginPct / 100),
-);
+export { WHOLESALE_UNIT_USD } from '@/lib/economics';
 
 /** Share of normal sell-in a door takes at a given day, from its wave dates. */
 function sellInFactor(d: DoorX, day: number): number {

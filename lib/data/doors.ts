@@ -1,6 +1,10 @@
 // Dealer doors: the filtered list and the door detail.
 import type { Prisma } from '@prisma/client';
+import { synth } from '@/lib/config';
 import { db } from '@/lib/db';
+import { gateStatus } from '@/lib/gate';
+import { getRegionSummary } from '@/lib/data/regions';
+import { getDoorWeekly } from '@/lib/data/transition';
 
 export type DoorFilters = { regionId?: string; wave?: number; status?: string; format?: string; q?: string };
 
@@ -20,7 +24,7 @@ export type DoorListRow = Awaited<ReturnType<typeof listDoors>>[number];
 export async function getDoor(id: string) {
   const door = await db.door.findUnique({ where: { id }, include: { region: true } });
   if (!door) return null;
-  const [accountExec, owners, byStatus, byAdvisor, proposals, visits] = await Promise.all([
+  const [accountExec, owners, byStatus, byAdvisor, proposals, visits, weekly, summary, gateProposal] = await Promise.all([
     door.accountExecId ? db.staff.findUnique({ where: { id: door.accountExecId } }) : null,
     db.client.findMany({
       where: { originDoorId: id },
@@ -35,6 +39,9 @@ export async function getDoor(id: string) {
     db.client.groupBy({ by: ['advisorId'], where: { originDoorId: id, advisorId: { not: null } }, _count: true }),
     db.agentProposal.findMany({ where: { doorId: id }, orderBy: { createdAt: 'desc' } }),
     db.activity.findMany({ where: { doorId: id }, orderBy: { at: 'desc' }, take: 20, include: { staff: { select: { id: true, name: true } } } }),
+    getDoorWeekly(id),
+    getRegionSummary(door.regionId),
+    db.agentProposal.findFirst({ where: { agent: 'wave_gate', regionId: door.regionId }, orderBy: { createdAt: 'desc' } }),
   ]);
   const advisors = await db.staff.findMany({ where: { id: { in: byAdvisor.map((a) => a.advisorId!) } } });
   return {
@@ -47,6 +54,12 @@ export async function getDoor(id: string) {
       .sort((a, b) => b.owners - a.owners),
     proposals,
     recentVisits: visits,
+    weekly,
+    /** The door's submarket, from the generator's city list: the wave gate agent measures by submarket. */
+    market: synth.regions[door.regionId]?.cities.find((c) => c.city === door.city && c.state === door.state)?.market ?? null,
+    regionSummary: summary,
+    gate: summary ? gateStatus(summary) : null,
+    gateProposal,
   };
 }
 export type DoorDetail = NonNullable<Awaited<ReturnType<typeof getDoor>>>;

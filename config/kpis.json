@@ -53,7 +53,7 @@
     {
       "id": "B08",
       "legacy": { "name": "Dealer staff trained", "definition": "Dealer sales staff certified on the range", "source": "Training records" },
-      "direct": { "name": "Advisor readiness and tool adoption", "definition": "Share of advisors at Practicing or better; daily active use of the clienteling app", "source": "SuccessFactors + app telemetry (SYS-08)" },
+      "direct": { "name": "Field staff readiness and tool adoption", "definition": "Average readiness score (0-100) of the region's field staff, against the readiness gate (ASM-11); daily active use of the clienteling app", "source": "SuccessFactors + app telemetry (SYS-08)" },
       "why": "The people to train are now our own, and the change is in mindset, not product knowledge.",
       "owner": "HR and change office"
     },

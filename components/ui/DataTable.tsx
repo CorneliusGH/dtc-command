@@ -134,7 +134,7 @@ export function DataTable({ caption, columns, rows, initialSort, empty, classNam
                   className={cn(
                     'px-3 py-1.5 align-top text-ink',
                     col.align === 'right' && 'text-right whitespace-nowrap tabular-nums',
-                    col.mono && 'font-mono text-xs',
+                    col.mono && 'font-mono text-xs whitespace-nowrap',
                   )}
                 >
                   {row.cells[col.key]}

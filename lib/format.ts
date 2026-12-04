@@ -44,3 +44,10 @@ export function formatAssumption(item: AssumptionItem): string {
       return count(Number(raw));
   }
 }
+
+/** Signed change of now against before: "+4.2%". A dash when there is no base to compare with. */
+export function change(now: number, before: number): string {
+  if (!before) return '—';
+  const d = ((now - before) / before) * 100;
+  return `${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(1)}%`;
+}

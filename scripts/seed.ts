@@ -68,6 +68,7 @@ async function load(w: SynthWorld) {
       await tx.ownership.deleteMany();
       await tx.weeklyStaffMetric.deleteMany();
       await tx.weeklyRegionMetric.deleteMany();
+      await tx.weeklyDoorMetric.deleteMany();
       await tx.client.deleteMany();
       await tx.door.deleteMany();
       await tx.staff.deleteMany();
@@ -88,6 +89,7 @@ async function load(w: SynthWorld) {
       await put('Activity', w.activities, (data) => tx.activity.createMany({ data }));
       await put('WeeklyStaffMetric', w.staffWeeks, (data) => tx.weeklyStaffMetric.createMany({ data }));
       await put('WeeklyRegionMetric', w.regionWeeks, (data) => tx.weeklyRegionMetric.createMany({ data }));
+      await put('WeeklyDoorMetric', w.doorWeeks, (data) => tx.weeklyDoorMetric.createMany({ data }));
       await put('AgentProposal', w.proposals, (data) => tx.agentProposal.createMany({ data }));
       await put('AuditEvent (seeded decisions)', w.audits, (data) => tx.auditEvent.createMany({ data }));
     },

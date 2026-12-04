@@ -5,7 +5,7 @@ import type { TalentPerson } from '@/lib/talent';
 import { buildActivities, finalize, type ActivityRow } from './activities';
 import { buildClients, type ClientBook } from './clients';
 import { buildDoors, buildRegions, type DoorX } from './doors';
-import { buildRegionWeeks, buildStaffWeeks, setTargets, type RegionWeek, type StaffWeek } from './metrics';
+import { buildDoorWeeks, buildRegionWeeks, buildStaffWeeks, setTargets, type DoorWeek, type RegionWeek, type StaffWeek } from './metrics';
 import { buildOrders, type OrderX } from './orders';
 import { buildProposals, planCoaching, type AuditRow, type CoachingPlan, type ProposalRow } from './proposals';
 import { buildStaff, isLead, leadOf, type StaffX } from './staff';
@@ -19,6 +19,7 @@ export type SynthWorld = {
   orders: OrderX[];
   staffWeeks: StaffWeek[];
   regionWeeks: RegionWeek[];
+  doorWeeks: DoorWeek[];
   activities: ActivityRow[];
   products: Prisma.ProductCreateManyInput[];
   proposals: ProposalRow[];
@@ -73,7 +74,8 @@ export function generateWorld(): SynthWorld {
   const activities = buildActivities(doors, staff, book, orders, staffWeeks);
   const products = finalize(doors, staff, book, orders);
   const regionWeeks = buildRegionWeeks(doors, orders);
+  const doorWeeks = buildDoorWeeks(doors);
   const people = talentPeople(staff, book, staffWeeks);
   const { proposals, audits } = buildProposals({ doors, staff, book, orders, people, coaching });
-  return { regions, doors, staff, book, orders, staffWeeks, regionWeeks, activities, products, proposals, audits, coaching, people };
+  return { regions, doors, staff, book, orders, staffWeeks, regionWeeks, doorWeeks, activities, products, proposals, audits, coaching, people };
 }

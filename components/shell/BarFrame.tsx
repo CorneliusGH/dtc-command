@@ -18,7 +18,7 @@ export function BarFrame({ children }: { children?: ReactNode }) {
           {portal.chip}
         </span>
         {children ? (
-          <div className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-2">{children}</div>
+          <div className="ml-auto flex max-w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2">{children}</div>
         ) : null}
       </div>
     </header>

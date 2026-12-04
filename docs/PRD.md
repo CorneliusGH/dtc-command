@@ -77,7 +77,7 @@ Per region: 1 regional sales director → Regional DTC Lead; 5 account executive
 | Angela Ruiz | Retail trainer, Philadelphia | Content & product expert | Practicing | Live sessions drive first-time buyers |
 | Sarah Lindqvist | Merchandiser, Boston | Client advisor | Learning | Many consults, weak close on Black Bay |
 
-Readiness in Northeast must land just under the 80% gate (ASM-11), and client coverage for Northeast exiting doors just under 90% (ASM-12), so the wave 2 gate is a live decision.
+Readiness is the average readiness score (0-100) of the region's field staff, all eight people including the lead (ASM-11). In Northeast it must land just under the gate of 80, and client coverage for Northeast exiting doors just under 90% (ASM-12), so the wave 2 gate is a live decision.
 
 ### 4.5 Owners (about 6,000 known + new direct clients)
 Each known owner has an origin door (weighted by sell-in), 1-3 watches (Ownership rows with model, masked serial tail, date, price), segment (`collector | enthusiast | first_swiss | gifter`), consent, Watch ID scanned (~41%), lifetime value, last purchase, service due date, channel preference, next-90-day purchase propensity 0-100, a next-best-action sentence and a status (`unassigned | assigned | contacted | engaged | purchased_dtc | dormant`). Assignment: wave 1 doors ~93% assigned; wave 2 Northeast ~86%, Mid-Atlantic ~91%; waves 3-4 20-40% pre-assigned. Advisors in the resisting stage leave more of their book at `assigned` (never contacted). Direct orders also create new-to-brand clients with no origin door.
@@ -88,6 +88,7 @@ From launch week, per region, per week: online orders (most unattributed, some v
 ### 4.7 Activity and weekly metrics
 - Advisors: individual Activity rows for the last 10 weeks (calls, texts, emails, video consults, boutique appointments, events, plus `door_visit` rows for people still visiting former dealers). Older weeks only as WeeklyStaffMetric.
 - WeeklyStaffMetric for every staff member and week: legacy fields (sell-in written, door visits) fade out after the announcement; direct fields (outreach, consults booked/held, conversions, attributed revenue, readiness) ramp after launch, shaped by stage. **Attributed revenue equals the sum of that advisor's attributed orders that week.**
+- WeeklyDoorMetric for every door and week: sell-in written against the door and units in stock. **Region sell-in and channel stock equal the sum of their doors each week.**
 - WeeklyRegionMetric: sell-in, dealer sell-through units, channel stock, active doors, online / assisted / boutique revenue, sessions, orders, new clients, marketing spend, Watch ID scans, consent captures. **Direct revenue equals the sum of that region's orders that week.**
 - The national story the data must tell: direct revenue crosses wholesale sell-in in wave 1 regions around week 10 after launch, and in Northeast in the most recent weeks.
 
@@ -106,20 +107,20 @@ From launch week, per region, per week: online orders (most unattributed, some v
 Each proposal carries the data that produced it (payload), confidence (`high | medium | low`), impact in USD where stated, and status. Wave 1 proposals are already decided (approved or rejected with reasons) so the audit trail has history; Northeast and Mid-Atlantic proposals are pending.
 
 ### 4.9 Tie-outs printed by the seed (and fail loudly if off)
-Door count 180; exactly one open role-fit review in Northeast (James O'Connor) and every role-fit review meets `roleFitReview.raiseWhen`; regions' doors match config; total annual sell-in equals config; staff 48 with the role split; every attributed order's advisor exists; weekly attributed revenue equals orders; weekly region direct revenue equals orders; Northeast readiness and coverage just under their gates.
+Door count 180; exactly one open role-fit review in Northeast (James O'Connor) and every role-fit review meets `roleFitReview.raiseWhen`; regions' doors match config; total annual sell-in equals config; staff 48 with the role split; every attributed order's advisor exists; weekly attributed revenue equals orders; weekly region direct revenue equals orders; door sell-in and stock by week equal the region figures; Northeast readiness and coverage just under their gates.
 
 ## 5. Screens
 
 General rules: dense enterprise screens, tables first, every number traceable. Each page header: title, one-line state (as of date), and action buttons. No explainer paragraphs on working screens.
 
 ### 5.1 Home (per persona)
-- **VP:** national KPI strip (direct revenue QTD vs wholesale sell-in QTD, margin recaptured, active clients, owners known and consented, readiness vs gate), the crossover chart (weekly sell-in vs direct revenue, national and by region small multiples), wave timeline with gate status, top 5 pending proposals by impact.
+- **VP:** national KPI strip (direct revenue QTD vs wholesale sell-in QTD, gross profit QTD, margin recaptured, active clients, owners known and consented, readiness vs gate), revenue and gross profit for legacy vs direct against the same weeks last year with gross profit per watch (margins from `config/world.json`: ASM-04, ASM-05, ASM-15, ASM-16), so the revenue dip reads against the margin recaptured, the crossover chart (weekly sell-in vs direct, as revenue or gross profit, national and by region small multiples), a link to `/org`, wave timeline with gate status, top 5 pending proposals by impact.
 - **Regional lead:** the morning brief (three ranked actions generated from the data by the morning brief agent, each linking to the record), team table, gate status, pending proposals for her region.
 - **Advisor:** today's list (calls due, consults booked, waitlist arrivals, owners from exiting doors never contacted), personal attainment vs target, a "your old metrics vs your new ones" strip (door visits falling, consults rising).
 - **Change lead:** stage distribution by region, readiness trend, attrition-risk list.
 
 ### 5.2 Transition
-Wave timeline (four waves, true time scale, gate dates); per wave: doors by status, client coverage vs gate, readiness vs gate, stock at doors vs bought back. Door table with filters (region, wave, status, format). **Door detail** `/transition/doors/[id]`: profile, legacy metrics (sell-in trend, stock, DSO, display score, trained staff), owners from this door and their migration status, assigned advisors, buyback, related proposals. Group-owned doors appear as their own decision.
+Wave timeline (four waves, true time scale, gate dates); per region within each wave: doors by status, client coverage vs gate (ASM-12), readiness vs gate (the average readiness score of the region's field staff, ASM-11), stock at doors vs bought back, and the gate status with its decision. The crossover chart, national and by region. Door table with filters (region, wave, status, format). **Door detail** `/transition/[doorId]`: profile, legacy metrics (weekly sell-in history, stock, DSO, display score, trained staff), stock and buyback, owners from this door and their migration status, the staff who covered it (account executive, advisors to its owners, recent visits), the gate decision for its region and submarket, related proposals. Group-owned doors appear as their own decision.
 
 ### 5.3 KPI bridge
 Twelve rows from `config/kpis.json`. Each row: legacy metric with its measured value (last full year and trend sparkline), the direct metric with its current value and target, why it changes, owner, source system. Region filter. A toggle to show a person's own bridge (for an advisor: door visits and sell-in written → consults, conversions, attributed revenue). This is the mindset tool: it shows people what they were good at and what that becomes.
