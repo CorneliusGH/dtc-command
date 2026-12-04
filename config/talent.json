@@ -4,14 +4,36 @@
   "reviewsSinceLaunch": "computed from world.dtcLaunch to world.asOf, first business day of each month",
   "performance": {
     "label": "Performance in the new model",
-    "weights": { "attributedVsTargetPct": 0.5, "bookCoveragePct": 0.3, "consultConversionPct": 0.2 },
-    "bands": { "low": 0, "mid": 60, "high": 90 }
+    "weights": {
+      "attributedVsTargetPct": 0.5,
+      "bookCoveragePct": 0.3,
+      "consultConversionPct": 0.2
+    },
+    "bands": {
+      "low": 0,
+      "mid": 60,
+      "high": 90
+    }
   },
   "momentum": {
     "label": "Transition momentum",
-    "inputs": ["readiness change over the last 8 weeks", "stage", "tool adoption", "academy completion"],
-    "weights": { "readinessDelta8w": 0.4, "stage": 0.3, "adoptionPct": 0.2, "academyPct": 0.1 },
-    "bands": { "low": 0, "mid": 45, "high": 75 }
+    "inputs": [
+      "readiness change over the last 8 weeks",
+      "stage",
+      "tool adoption",
+      "academy completion"
+    ],
+    "weights": {
+      "readinessDelta8w": 0.4,
+      "stage": 0.3,
+      "adoptionPct": 0.2,
+      "academyPct": 0.1
+    },
+    "bands": {
+      "low": 0,
+      "mid": 45,
+      "high": 75
+    }
   },
   "grid": {
     "rows": "momentum high to low",
@@ -29,17 +51,34 @@
     }
   },
   "trackStatus": {
-    "on_track": ["Leading the change", "Rising", "Delivering", "Core"],
-    "watch": ["Building, early in the new role", "Needs support", "Delivering the old way"],
-    "off_track": ["Stalling", "Off track"]
+    "on_track": [
+      "Leading the change",
+      "Rising",
+      "Delivering",
+      "Core"
+    ],
+    "watch": [
+      "Building, early in the new role",
+      "Needs support",
+      "Delivering the old way"
+    ],
+    "off_track": [
+      "Stalling",
+      "Off track"
+    ]
   },
   "roleFitReview": {
-    "raiseWhen": "off_track at 2 consecutive monthly reviews, academy at or above 80%, a coaching plan in place for at least 8 weeks, and not inside the pay bridge",
+    "raiseWhen": "off_track at 2 consecutive monthly reviews, academy at or above 80%, and a coaching plan in place for at least 8 weeks",
     "consecutiveReviews": 2,
     "minAcademyPct": 80,
     "minCoachingWeeks": 8,
-    "respectPayBridge": true,
-    "outcomes": ["continue_coaching_90_days", "move_to_another_new_role", "plan_managed_transition_out", "no_action"],
-    "decidedBy": "Regional DTC Lead with VP Direct to Consumer and HR"
+    "outcomes": [
+      "continue_coaching_90_days",
+      "move_to_another_new_role",
+      "plan_managed_transition_out",
+      "no_action"
+    ],
+    "decidedBy": "Regional DTC Lead with VP Direct to Consumer and HR",
+    "payBridgeRule": "A review can be raised during the pay bridge (ASM-14), but no outcome that changes role or pay takes effect before the person's bridge ends"
   }
 }
