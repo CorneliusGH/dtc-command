@@ -18,7 +18,8 @@
     "seed": "tsx scripts/seed.ts",
     "demo:reset": "tsx scripts/seed.ts --reset-decisions",
     "seed:prod": "tsx scripts/seed.ts --env production",
-    "db:studio": "tsx scripts/env-run.ts prisma studio"
+    "db:studio": "tsx scripts/env-run.ts prisma studio",
+    "research": "tsx scripts/research.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

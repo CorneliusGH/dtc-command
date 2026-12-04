@@ -151,7 +151,7 @@ Every decision, edit, draft logged, persona switch and sign-in, uncapped, newest
 A "Ask the coach" drawer available on Home, Team and Clienteling. `POST /api/coach` builds a compact context from the database for the current persona and scope (region stats, team table, the client list in view) and calls Claude (`claude-opus-5-5`, effort `low`) through the Anthropic TypeScript SDK on the server. If `ANTHROPIC_API_KEY` is not set, the coach answers the preset questions from prepared answers computed from the data and says "prepared answer". The key never reaches the browser. The coach proposes; it never changes data.
 
 ## 7. Agents: what is real in this build
-Agent outputs (proposals, morning briefs, drafts, coaching plans) are generated deterministically by the seed and by server functions from the data, and labelled with the agent's name. Only the coach makes a live model call. The engagement brief says this plainly: in a client build, these agents run on the client's data platform on a schedule.
+Agent outputs (proposals, morning briefs, drafts, coaching plans) are generated deterministically by the seed and by server functions from the data, and labelled with the agent's name. Only the coach makes a live model call. Market signals and assumption checks are real web research, recorded locally with Parallel and cited (§12). The engagement brief says this plainly: in a client build, these agents run on the client's data platform on a schedule.
 
 ## 8. Design
 Genre: a working enterprise operations portal (Salesforce Lightning / ServiceNow class). Tokens in `app/tokens.css`, the only place a color, font or size is defined. Neutral steel greys, one deep red accent (#9E1B32) for primary actions and the chrome rule, one teal for "direct" series, grey for "legacy" series. Fonts: Inter (UI), a condensed display face for page titles (Barlow Condensed), IBM Plex Mono for IDs. Status is never color alone. Every amount carries "USD". Right-aligned tabular numbers. WCAG AA. Dark mode supported.
@@ -164,6 +164,19 @@ Vercel + Neon Postgres via the Vercel integration. Prisma 6, migrations committe
 
 ## 11. Demo reset
 `npm run demo:reset` and an admin-only "Reset demo" in the user menu: reopens every pending-at-seed proposal, removes decisions, logged drafts and audit rows created after seeding, and never touches the seeded world. Writes one AuditEvent.
+
+## 12. Research lane: real market signals (Parallel)
+The synthetic world shows the inside of the transition. The research lane brings the outside in: real, cited, dated facts about the market the transition is happening in. It is the one place the demo touches the live web, and it does so the Lyria way: recorded runs, every value cited, people decide.
+
+**Mechanism.** Parallel Task API through the `parallel-web` SDK (docs: https://docs.parallel.ai/task-api/task-quickstart and the Basis framework page for citations). `new Parallel({ timeout, maxRetries })` from `config/research.json`, processor `core`. Each task asks for a JSON output schema with `answer`, `asOfDate`, `items[]` (each with `statement`, `date`, `sourceUrl`, `excerpt`) and `unresolved[]`, so every item carries its own source. `npm run research` runs the tasks locally and writes one recording per task to `research/recordings/<taskId>.json` with the run id, processor, `promptVersion`, recorded date, the output and the basis citations. Recordings are committed, so the hosted demo needs no key.
+
+**12.1 Market signals** (`/signals`, rail item after Transition; top 3 on the VP home as a "Market signals" card). Six tasks from `config/research.json → tasks.signals`: tariff, peer brands going direct, Rolex group retail moves, Swiss watch exports to the US, secondary-market prices for core references, Tudor public news. Each renders as a card: topic, the answer in two lines, the dated items with source links, the register or KPI ids it bears on (for example FCT-07, B12), and "recorded Dec 4, 2026". A signal that bears on a KPI also shows as a source link on that row of the KPI bridge.
+
+**12.2 Assumption watch** (agent console, agent type `assumption_watch`). One task per FCT entry asks whether the statement still holds. `holds` updates nothing and shows a "checked {date}" tick on `/assumptions`. `changed` or `cannot_confirm` becomes a pending proposal with the old statement, the current one, and the sources. Approve records "register update accepted" in the audit; the register file itself is edited by a person. This is the human-in-loop pattern applied to our own assumptions, and it is a live answer to "how do you know your facts are current?"
+
+**12.3 Market context per metro (stretch, off by default).** One task per wave-2 metro (brand boutiques present, competitor boutiques, openings and closures). Shown on door detail. Build only if sessions 1 to 6 finish early.
+
+**Rules.** See CLAUDE.md "Research lane". The key lives in `.env.local` on Andrew's machine only, never in the repo and never in Vercel. If a recording is missing, the card says "Not recorded yet: run npm run research" and nothing else.
 
 ---
 

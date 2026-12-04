@@ -1,0 +1,26 @@
+{
+  "note": "Policy for the Parallel research lane. Recordings in research/recordings/ are written ONLY by `npm run research` (local, needs PARALLEL_API_KEY). The portal reads recordings; no button, page or server action makes a live call.",
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "processorDefault": "core",
+  "processorEscalations": {},
+  "timeoutMs": 900000,
+  "maxRetries": 3,
+  "promptVersion": "r1",
+  "provenance": ["recorded"],
+  "staleAfterDays": 30,
+  "tasks": {
+    "signals": [
+      { "id": "SIG-TARIFF", "topic": "US tariff on Swiss watches", "question": "What US tariff rate currently applies to Swiss-made watches imported into the US, what changed in the last 12 months, and what is scheduled next?", "links": ["FCT-07", "ASM-tariff"] },
+      { "id": "SIG-PEERS", "topic": "Peer watch brands going direct in the US", "question": "Which Swiss luxury watch brands have opened brand-owned boutiques, brand e-commerce or reduced authorized-dealer doors in the US in the last 24 months? Name the brand, the move and the date.", "links": ["FCT-08"] },
+      { "id": "SIG-GROUP", "topic": "Rolex group retail moves in the US", "question": "What has the Rolex group (Rolex, Tudor, Bucherer) changed in its US retail footprint or certified pre-owned program in the last 24 months?", "links": ["FCT-05"] },
+      { "id": "SIG-DEMAND", "topic": "US demand for Swiss watches", "question": "What do the latest Federation of the Swiss Watch Industry export figures show for exports to the United States, by month and year-on-year change, for the most recent 6 months available?", "links": ["ASM-demand"] },
+      { "id": "SIG-SECONDARY", "topic": "Secondary-market prices for core references", "question": "What are current secondary-market price levels and 12-month trend versus retail for Tudor Black Bay 58, Black Bay and Pelagos references in the US?", "links": ["B12"] },
+      { "id": "SIG-TUDOR", "topic": "Tudor public news", "question": "What has Tudor announced publicly in the last 12 months about US boutiques, retail partners, e-commerce, pricing or digital owner services?", "links": ["FCT-01", "FCT-04", "FCT-06"] }
+    ],
+    "assumptionWatch": { "groups": ["FCT"], "question": "Does this statement still hold as of today? Statement: {value}. Originally sourced from {source} as of {asOf}. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources." },
+    "marketContext": {
+      "enabled": false,
+      "note": "Stretch only. One task per wave-2 metro: brand-owned luxury watch boutiques present, competitor boutiques, notable openings or closures in 24 months."
+    }
+  }
+}
