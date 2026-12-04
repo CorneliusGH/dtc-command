@@ -117,7 +117,7 @@ export async function LeadHome({ regionId }: { regionId: string }) {
             id: s.id,
             cells: {
               person: (
-                <Link href="/team" className="font-medium whitespace-nowrap text-ink underline decoration-line-strong underline-offset-2">
+                <Link href={`/team/${s.id}`} className="font-medium whitespace-nowrap text-ink underline decoration-line-strong underline-offset-2">
                   {s.name}
                 </Link>
               ),

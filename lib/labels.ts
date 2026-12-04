@@ -49,6 +49,36 @@ export const risk = of({
   high: { label: 'High', tone: 'bad' },
 });
 
+/** Track status from the monthly review (config/talent.json → trackStatus). */
+export const trackStatus = of({
+  on_track: { label: 'On track', tone: 'ok' },
+  watch: { label: 'Watch', tone: 'warn' },
+  off_track: { label: 'Off track', tone: 'bad' },
+});
+
+export const moduleState = of({
+  completed: { label: 'Completed', tone: 'ok' },
+  in_progress: { label: 'In progress', tone: 'info' },
+  not_started: { label: 'Not started', tone: 'neutral' },
+});
+
+export const payBridgeState = of({
+  not_started: { label: 'Starts at exit', tone: 'neutral' },
+  running: { label: 'Running', tone: 'info' },
+  ended: { label: 'Ended', tone: 'neutral' },
+});
+
+export const activityOutcome = of({
+  no_answer: { label: 'No answer', tone: 'neutral' },
+  replied: { label: 'Replied', tone: 'info' },
+  booked: { label: 'Consult booked', tone: 'info' },
+  held: { label: 'Held', tone: 'info' },
+  purchase: { label: 'Purchase', tone: 'ok' },
+  follow_up: { label: 'Follow up', tone: 'warn' },
+  declined: { label: 'Declined', tone: 'neutral' },
+  logged: { label: 'Logged', tone: 'neutral' },
+});
+
 export const clientStatus = of({
   unassigned: { label: 'No advisor', tone: 'bad' },
   assigned: { label: 'Assigned, not contacted', tone: 'warn' },

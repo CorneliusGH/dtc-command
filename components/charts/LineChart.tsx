@@ -27,6 +27,8 @@ type LineChartProps = {
   /** Small-multiple mode: no axes, labels, legend or hover. */
   compact?: boolean;
   yMax?: number;
+  /** The last week is a week to date: its segment is drawn dashed and named as such. */
+  partial?: boolean;
 };
 
 const stroke: Record<SeriesTone, string> = { legacy: 'stroke-legacy', direct: 'stroke-direct', ink: 'stroke-ink-2' };
@@ -35,7 +37,7 @@ const swatch: Record<SeriesTone, string> = { legacy: 'bg-legacy', direct: 'bg-di
 const CHAR = 6.2; // estimated width of one xs character, for label collision only
 const ROW = 14;
 
-export function LineChart({ label, weeks, series, format, unit, markers = [], rule, ring, height, compact, yMax }: LineChartProps) {
+export function LineChart({ label, weeks, series, format, unit, markers = [], rule, ring, height, compact, yMax, partial }: LineChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [active, setActive] = useState<number | null>(null);
   const h = height ?? (compact ? 56 : 240);
@@ -71,7 +73,10 @@ export function LineChart({ label, weeks, series, format, unit, markers = [], ru
   const scale = yMax ? { top: yMax, step: yMax / 4 } : niceScale(max);
   const yOf = (v: number) => top + plotH - (v / scale.top) * plotH;
   const ticks = Array.from({ length: Math.round(scale.top / scale.step) + 1 }, (_, i) => i * scale.step);
-  const path = (values: number[]) => values.map((v, i) => `${i ? 'L' : 'M'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join('');
+  const toDate = !!partial && n > 1;
+  const path = (values: number[]) =>
+    (toDate ? values.slice(0, -1) : values).map((v, i) => `${i ? 'L' : 'M'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join('');
+  const weekName = (i: number) => `Week of ${fmtDay(weeks[i])}${toDate && i === n - 1 ? ', to date' : ''}`;
 
   // Month ticks: every third month when there is room, every sixth when narrow.
   const every = plotW >= 560 ? 3 : 6;
@@ -175,6 +180,21 @@ export function LineChart({ label, weeks, series, format, unit, markers = [], ru
             {series.map((s) => (
               <path key={s.id} d={path(s.values)} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" className={stroke[s.tone]} />
             ))}
+            {toDate
+              ? series.map((s) => (
+                  <line
+                    key={s.id}
+                    x1={xOf(n - 2)}
+                    y1={yOf(s.values[n - 2])}
+                    x2={xOf(n - 1)}
+                    y2={yOf(s.values[n - 1])}
+                    strokeWidth={2}
+                    strokeDasharray="2 3"
+                    strokeLinecap="round"
+                    className={stroke[s.tone]}
+                  />
+                ))
+              : null}
             {ringIndex >= 0 ? (
               <circle cx={xOf(ringIndex)} cy={yOf(lastSeries.values[ringIndex])} r={5} strokeWidth={2} className={cn('fill-surface', stroke[lastSeries.tone])} />
             ) : null}
@@ -200,7 +220,7 @@ export function LineChart({ label, weeks, series, format, unit, markers = [], ru
             className="pointer-events-none absolute top-1 z-10 rounded-sm border border-line-strong bg-surface px-2 py-1.5 text-xs text-ink shadow-lg"
             style={tipLeft ? { left: xOf(active) + 12 } : { right: width - xOf(active) + 12 }}
           >
-            <p className="font-medium whitespace-nowrap">Week of {fmtDay(weeks[active])}</p>
+            <p className="font-medium whitespace-nowrap">{weekName(active)}</p>
             {series.map((s) => (
               <p key={s.id} className="mt-0.5 flex items-center justify-between gap-3 whitespace-nowrap">
                 <span className="inline-flex items-center gap-1.5 text-ink-2">
@@ -213,7 +233,7 @@ export function LineChart({ label, weeks, series, format, unit, markers = [], ru
           </div>
         ) : null}
         <p className="sr-only" aria-live="polite">
-          {active !== null ? `Week of ${fmtDay(weeks[active])}: ${series.map((s) => `${s.label} ${fmtValue(s.values[active], format)}`).join(', ')}` : ''}
+          {active !== null ? `${weekName(active)}: ${series.map((s) => `${s.label} ${fmtValue(s.values[active], format)}`).join(', ')}` : ''}
         </p>
       </div>
       <div className="sr-only">
@@ -232,7 +252,7 @@ export function LineChart({ label, weeks, series, format, unit, markers = [], ru
         <tbody>
           {weeks.map((w, i) => (
             <tr key={w}>
-              <th scope="row">{fmtDay(w)}</th>
+              <th scope="row">{`${fmtDay(w)}${toDate && i === n - 1 ? ', to date' : ''}`}</th>
               {series.map((s) => (
                 <td key={s.id}>{fmtValue(s.values[i], format)}</td>
               ))}

@@ -146,6 +146,31 @@ export function payBridgeEnd(regionId: string): string {
   return d.toISOString().slice(0, 10);
 }
 
+export type PayBridge = {
+  /** The region's exit: people move to the new role, and the bridge starts. */
+  start: string;
+  end: string;
+  state: 'not_started' | 'running' | 'ended';
+  /** Days from today to the end; negative once it has ended. */
+  daysLeft: number;
+  quarters: number;
+};
+
+/** A person's pay bridge (ASM-14): it runs from their region's exit for world.compBridgeQuarters. */
+export function payBridge(regionId: string): PayBridge {
+  const region = regionById(regionId);
+  const wave = region ? waveByNumber(region.wave) : undefined;
+  if (!wave) throw new Error(`Unknown region ${regionId}`);
+  const end = payBridgeEnd(regionId);
+  return {
+    start: wave.exitDate,
+    end,
+    state: world.asOf < wave.exitDate ? 'not_started' : world.asOf < end ? 'running' : 'ended',
+    daysLeft: toDay(end) - toDay(world.asOf),
+    quarters: world.compBridgeQuarters,
+  };
+}
+
 export type RoleFit = {
   raise: boolean;
   offTrackReviews: string[];

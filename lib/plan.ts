@@ -3,6 +3,7 @@
 // the talent scoring and any screen read the same plan. Shares, not dollars: multiply
 // by a base, or use the shape to phase a person's target across weeks.
 import { regionById, synth, waveByNumber, world } from '@/lib/config';
+import { qtdShareOfWeek } from '@/lib/dates';
 
 const DAY_MS = 86_400_000;
 const dayNumber = (iso: string) => Math.round(Date.parse(`${iso}T00:00:00Z`) / DAY_MS);
@@ -39,15 +40,6 @@ export function planShares(regionId: string, weekStartIso: string): Record<Direc
     advisor_assisted: share(p.channels.advisor_assisted),
     boutique: share(p.channels.boutique) * boutiques,
   };
-}
-
-/** Share of a Monday-start week that falls in the current quarter up to (not including) asOf. */
-export function qtdShareOfWeek(weekStartIso: string): number {
-  const start = dayNumber(weekStartIso);
-  const asOf = dayNumber(world.asOf);
-  const d = new Date(`${world.asOf}T00:00:00Z`);
-  const quarterStart = Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3, 1) / DAY_MS;
-  return Math.max(0, Math.min(start + 7, asOf) - Math.max(start, quarterStart)) / 7;
 }
 
 /**

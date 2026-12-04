@@ -158,7 +158,7 @@ export default async function DoorPage({ params }: { params: Params }) {
                 cells: {
                   person: (
                     <span className="whitespace-nowrap">
-                      <Link href="/team" className={`font-medium whitespace-nowrap ${link}`}>
+                      <Link href={`/team/${s.id}`} className={`font-medium whitespace-nowrap ${link}`}>
                         {s.name}
                       </Link>{' '}
                       <span className="font-mono text-xs text-ink-3">{s.id}</span>

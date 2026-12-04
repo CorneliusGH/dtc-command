@@ -111,9 +111,71 @@ export function weekStart(d: Date | string): Date {
   return addDays(iso, -((dow + 6) % 7));
 }
 
-/** First day of the calendar quarter that contains "today": the start of QTD. */
-export function quarterStart(): Date {
+// ---------- quarter to date: the ONE definition (PRD 4.1) ----------
+// QTD runs from the first day of the calendar quarter that holds "today" up to, but not
+// including, "today" (today has only begun). Every QTD figure in lib/data, the generator
+// and the plan uses this window; nothing else computes a quarter start.
+
+const dayNo = (iso: string) => Math.round(Date.parse(`${iso}T00:00:00Z`) / DAY_MS);
+const isoOfDayNo = (day: number) => new Date(day * DAY_MS).toISOString().slice(0, 10);
+
+/** First day of the quarter to date, as 'YYYY-MM-DD'. */
+export const QTD_FROM_ISO: string = (() => {
   const [y, m] = world.asOf.split('-').map(Number);
   const first = Math.floor((m - 1) / 3) * 3 + 1;
-  return nyDate(`${y}-${String(first).padStart(2, '0')}-01`);
+  return `${y}-${String(first).padStart(2, '0')}-01`;
+})();
+/** The day the window stops before: "today". */
+export const QTD_TO_ISO: string = world.asOf;
+/** The last whole day inside the window. */
+export const QTD_LAST_DAY_ISO: string = isoOfDayNo(dayNo(QTD_TO_ISO) - 1);
+
+/** The window as instants: from (included) to (excluded). */
+export function qtdWindow(): { from: Date; to: Date } {
+  return { from: nyDate(QTD_FROM_ISO), to: nyDate(QTD_TO_ISO) };
+}
+
+/** A Prisma date filter for rows dated by the instant they happened (orders, activities). */
+export function qtdRange(): { gte: Date; lt: Date } {
+  const { from, to } = qtdWindow();
+  return { gte: from, lt: to };
+}
+
+/** A Prisma filter for weekly rows: every Monday-start week that overlaps the window. */
+export function qtdWeekRange(): { gte: Date; lt: Date } {
+  const { from, to } = qtdWindow();
+  return { gte: weekStart(from), lt: to };
+}
+
+/** Whether an instant falls inside the window. */
+export function inQtd(d: Date): boolean {
+  const { from, to } = qtdWindow();
+  return d.getTime() >= from.getTime() && d.getTime() < to.getTime();
+}
+
+const isoOfWeek = (w: Date | string) => (typeof w === 'string' ? w : isoDate(w));
+const qtdDaysOfWeek = (weekStartIso: string) => {
+  const start = dayNo(weekStartIso);
+  return Math.max(0, Math.min(start + 7, dayNo(QTD_TO_ISO)) - Math.max(start, dayNo(QTD_FROM_ISO)));
+};
+
+/** Share of a full Monday-start week that falls inside the window: for plans and for a full week of another year. */
+export function qtdShareOfWeek(week: Date | string): number {
+  return qtdDaysOfWeek(isoOfWeek(week)) / 7;
+}
+
+/**
+ * Share of a recorded weekly figure that belongs to the window. Weekly rows hold whole weeks,
+ * except the week of "today", which holds only the days so far; the week the quarter starts in
+ * is split by days. Figures that exist only by week (sell-in, sessions) are summed with this.
+ */
+export function qtdShareOfRecordedWeek(week: Date | string): number {
+  const iso = isoOfWeek(week);
+  const recorded = Math.min(7, Math.max(0, dayNo(QTD_TO_ISO) - dayNo(iso)));
+  return recorded > 0 ? qtdDaysOfWeek(iso) / recorded : 0;
+}
+
+/** Sum a weekly figure over the window. */
+export function qtdSum<T extends { weekStart: Date }>(rows: readonly T[], value: (row: T) => number): number {
+  return rows.reduce((t, r) => t + value(r) * qtdShareOfRecordedWeek(r.weekStart), 0);
 }

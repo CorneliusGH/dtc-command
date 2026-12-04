@@ -1,6 +1,6 @@
 // Field staff: the team table and the person detail.
 import { world } from '@/lib/config';
-import { asOf, addDays, quarterStart, weekStart } from '@/lib/dates';
+import { asOf, addDays, qtdRange, weekStart } from '@/lib/dates';
 import { db } from '@/lib/db';
 import { ATTRIBUTED } from '@/lib/data/regions';
 
@@ -14,7 +14,7 @@ export async function listStaff(regionId?: string) {
     db.staff.findMany({ where: { regionId }, orderBy: { id: 'asc' } }),
     db.order.groupBy({
       by: ['advisorId'],
-      where: { advisorId: { not: null }, attribution: { in: ATTRIBUTED }, placedAt: { gte: quarterStart() } },
+      where: { advisorId: { not: null }, attribution: { in: ATTRIBUTED }, placedAt: qtdRange() },
       _sum: { netUsd: true },
       _count: true,
     }),
@@ -83,6 +83,11 @@ export async function getStaff(id: string) {
   };
 }
 export type StaffDetail = NonNullable<Awaited<ReturnType<typeof getStaff>>>;
+
+/** Names and roles only, for selectors. */
+export function listStaffNames(regionId?: string) {
+  return db.staff.findMany({ where: { regionId }, orderBy: [{ regionId: 'asc' }, { id: 'asc' }], select: { id: true, name: true, newRole: true, regionId: true } });
+}
 
 export function getStaffByName(name: string) {
   return db.staff.findFirst({ where: { name } });

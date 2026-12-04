@@ -210,6 +210,19 @@ model WeeklyRegionMetric {
   marketingUsd     Int
   watchIdScans     Int
   consentCaptures  Int
+  // KPI bridge measures (config/kpis.json). Legacy side: what the wholesale organization tracked.
+  coopUsd            Int @default(0) // B07 co-op funds paid to dealers; part of marketingUsd
+  dealerLinesOrdered Int @default(0) // B05 dealer order lines placed
+  dealerLinesFilled  Int @default(0) // B05 of which filled
+  divertedUnits      Int @default(0) // B12 units traced to grey-market resale
+  // Direct side.
+  ordersFromStock    Int @default(0) // B04 direct orders shipped from stock on hand
+  waitlistServed     Int @default(0) // B05 waitlisted clients served that week
+  waitlistServed30d  Int @default(0) // B05 of which within 30 days of joining
+  waitlistWaitDays   Int @default(0) // B05 total days those clients waited
+  paidAtOrderUsd     Int @default(0) // B11 direct revenue paid in full at order
+  financedUsd        Int @default(0) // B11 direct revenue on financing; paid + financed = direct revenue
+  returnsUsd         Int @default(0) // B11 value of direct orders returned
   @@index([regionId, weekStart])
 }
 

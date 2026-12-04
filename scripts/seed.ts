@@ -7,6 +7,10 @@ import './_env';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { world } from '@/lib/config';
+import { getRegionSummaries } from '@/lib/data/regions';
+import { listStaff } from '@/lib/data/staff';
+import { getChannelEconomics } from '@/lib/data/transition';
+import { qtdRange } from '@/lib/dates';
 import { db } from '@/lib/db';
 import { generateWorld, type SynthWorld } from '@/lib/synth/generate';
 import { printTieOuts, tieOuts } from '@/lib/synth/tieouts';
@@ -116,7 +120,19 @@ async function verify(w: SynthWorld, counts: [string, number][]): Promise<boolea
     where: { advisorId: { not: null }, attribution: { in: ['personal_link', 'consult_30d', 'appointment'] } },
   });
   const region = (regionUsd._sum.dtcEcomUsd ?? 0) + (regionUsd._sum.dtcAssistedUsd ?? 0) + (regionUsd._sum.boutiqueUsd ?? 0);
+  // The same functions the screens call: the VP home and the region rows must agree on QTD.
+  const [econ, summaries, team] = await Promise.all([getChannelEconomics(), getRegionSummaries(), listStaff()]);
+  const qtdOrders = await db.order.aggregate({ _sum: { netUsd: true }, where: { placedAt: qtdRange() } });
+  const qtdAttributed = await db.order.aggregate({
+    _sum: { netUsd: true },
+    where: { placedAt: qtdRange(), advisorId: { not: null }, attribution: { in: ['personal_link', 'consult_30d', 'appointment'] } },
+  });
+  const sumOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
   const checks: [string, number, number][] = [
+    ['QTD direct revenue: VP home = sum of the regions (USD)', sumOf(summaries.map((r) => r.qtd.directUsd)), econ?.direct.rev ?? -1],
+    ['QTD direct revenue: VP home = orders in the window (USD)', qtdOrders._sum.netUsd ?? 0, econ?.direct.rev ?? -1],
+    ['QTD wholesale sell-in: VP home = sum of the regions (USD)', sumOf(summaries.map((r) => r.qtd.sellInUsd)), econ?.legacy.rev ?? -1],
+    ['QTD attributed revenue: team table = attributed orders in the window (USD)', qtdAttributed._sum.netUsd ?? 0, sumOf(team.filter((s) => s.newRole !== 'regional_dtc_lead').map((s) => s.attributedQtd))],
     ['Doors in database', w.doors.length, doors],
     ['Staff in database', w.staff.length, staff],
     ['Clients in database', w.book.clients.length, clients],
@@ -133,7 +149,7 @@ async function verify(w: SynthWorld, counts: [string, number][]): Promise<boolea
   for (const [name, expected, actual] of checks) {
     const pass = expected === actual;
     ok &&= pass;
-    console.log(`  ${name.padEnd(64)} ${actual.toLocaleString('en-US').padStart(14)}  ${pass ? 'ok' : `FAIL (expected ${expected})`}`);
+    console.log(`  ${name.padEnd(76)} ${actual.toLocaleString('en-US').padStart(14)}  ${pass ? 'ok' : `FAIL (expected ${expected})`}`);
   }
   return ok;
 }

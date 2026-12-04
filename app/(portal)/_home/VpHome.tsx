@@ -26,7 +26,7 @@ export async function VpHome() {
     listProposals({ status: 'pending' }),
   ]);
   if (!econ) return <EmptyState>No data yet: run npm run seed</EmptyState>;
-  const period = `Quarter to date, weeks of ${formatDate(econ.from)} to ${formatDate(econ.to)}, against the same weeks a year ago`;
+  const period = `Quarter to date, ${formatDate(econ.from)} to ${formatDate(econ.to)}, against the same days 52 weeks earlier`;
   const w = econ.perWatch;
   const channel = (label: string, tone: 'legacy' | 'direct' | null, r: typeof econ.total, margin: string, perWatch: string) => ({
     id: label,

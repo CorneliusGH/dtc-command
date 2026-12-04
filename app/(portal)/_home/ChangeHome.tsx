@@ -1,17 +1,15 @@
 import Link from 'next/link';
-import { LineChart } from '@/components/charts/LineChart';
-import { StageBar } from '@/components/charts/StageBar';
+import { ReadinessTrends, StageDistribution } from '@/components/blocks/Readiness';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { Cite, citeOf } from '@/components/ui/Cite';
 import { DataTable } from '@/components/ui/DataTable';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Meter } from '@/components/ui/Meter';
 import { StatTile } from '@/components/ui/StatTile';
 import { world } from '@/lib/config';
 import { getChangeHome } from '@/lib/data/home';
 import { count, pct } from '@/lib/format';
-import { STAGES, risk, role, stage } from '@/lib/labels';
+import { risk, role, stage } from '@/lib/labels';
 
 export async function ChangeHome() {
   const { regions, atRisk, staff } = await getChangeHome();
@@ -34,50 +32,11 @@ export async function ChangeHome() {
       </div>
 
       <Card title="Stage distribution by region" flush>
-        <DataTable
-          caption="Mindset stage distribution by region"
-          columns={[
-            { key: 'region', header: 'Region' },
-            { key: 'wave', header: 'Wave' },
-            { key: 'bar', header: 'Distribution' },
-            ...STAGES.map((s) => ({ key: s, header: stage(s).label, align: 'right' as const })),
-            { key: 'readiness', header: 'Readiness vs gate' },
-          ]}
-          rows={regions.map((r) => ({
-            id: r.id,
-            cells: {
-              region: <span className="font-medium whitespace-nowrap">{r.name}</span>,
-              wave: <span className="whitespace-nowrap">{`Wave ${r.wave}`}</span>,
-              bar: <StageBar counts={r.stages} />,
-              ...Object.fromEntries(STAGES.map((s) => [s, count(r.stages[s] ?? 0)])),
-              readiness: (
-                <Meter label={`${r.name} readiness`} value={r.readinessPct} gate={world.readinessGatePct} text={`${pct(r.readinessPct, 1)} · gate ${gate}`} />
-              ),
-            },
-          }))}
-        />
+        <StageDistribution regions={regions} />
       </Card>
 
       <Card title="Readiness trend by region" aside={<Cite id="ASM-11" />}>
-        <ul className="grid grid-cols-1 gap-x-4 gap-y-3 md:grid-cols-2 xl:grid-cols-3">
-          {regions.map((r) => (
-            <li key={r.id} className="min-w-0">
-              <p className="mb-1 flex items-baseline justify-between gap-2 text-sm">
-                <span className="font-semibold text-ink">{r.name}</span>
-                <span className="text-xs text-ink-3">{`Wave ${r.wave} · now ${pct(r.readinessPct, 1)}`}</span>
-              </p>
-              <LineChart
-                label={`${r.name}: average readiness of field staff by week`}
-                weeks={r.trend.map((t) => t.week)}
-                series={[{ id: r.id, label: 'Readiness', tone: 'direct', values: r.trend.map((t) => t.readiness) }]}
-                format="pct"
-                rule={{ value: world.readinessGatePct, label: `Gate ${gate}` }}
-                yMax={100}
-                height={170}
-              />
-            </li>
-          ))}
-        </ul>
+        <ReadinessTrends regions={regions} />
       </Card>
 
       <Card title="Attrition risk" aside={`${count(atRisk.length)} people at medium or high risk`} flush>
@@ -97,7 +56,7 @@ export async function ChangeHome() {
             id: s.id,
             cells: {
               person: (
-                <Link href="/team" className="font-medium whitespace-nowrap text-ink underline decoration-line-strong underline-offset-2">
+                <Link href={`/team/${s.id}`} className="font-medium whitespace-nowrap text-ink underline decoration-line-strong underline-offset-2">
                   {s.name}
                 </Link>
               ),

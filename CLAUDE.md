@@ -13,6 +13,7 @@ The person running you is not a developer by trade and is on Windows (PowerShell
 - `config/assumptions.json` is the register. FCT = public fact with a source URL. ASM = scenario assumption. SYS = systems assumption with a confidence label. Screens that state an assumption cite its ID in a tooltip or a small chip, never in a paragraph.
 - Entries with a `world` key take their value from `config/world.json`, so the register and the data cannot drift. `lib/config.ts` is the ONE reader of `config/`.
 - "Today" is `world.asOf` in America/New_York. Never `new Date()` for business logic, never the browser clock. Format dates with a helper in `lib/dates.ts`.
+- **One quarter-to-date window**, defined in `lib/dates.ts` (`qtdRange`, `qtdWeekRange`, `qtdSum`): the first day of the quarter up to `world.asOf`. Every `lib/data` query uses it; never write a second QTD filter. The seed checks that the VP home's QTD direct revenue equals the sum of the regions'.
 - The seed is deterministic (`seedrandom('dtc-command-v1')`). Same inputs, same data, every time. The seed prints tie-outs (PRD §4.9) and exits non-zero if one fails. Never hand-edit seeded rows.
 
 ### Synthetic and brand-safe

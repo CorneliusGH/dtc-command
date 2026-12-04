@@ -1,6 +1,7 @@
 // The ONE reader of config/. Everything else imports from here.
 // Each file is validated with zod at module load; a bad config fails loudly.
 import { z } from 'zod';
+import academyJson from '@/config/academy.json';
 import assumptionsJson from '@/config/assumptions.json';
 import kpisJson from '@/config/kpis.json';
 import portalJson from '@/config/portal.json';
@@ -89,6 +90,8 @@ const metricSchema = z.strictObject({
   name: z.string(),
   definition: z.string(),
   source: z.string(),
+  /** Register entries (SYS-xx) the metric is read from. */
+  systems: z.array(z.string().regex(/^SYS-\d{2}$/)).min(1),
 });
 const kpisSchema = z.strictObject({
   note: z.string(),
@@ -101,6 +104,22 @@ const kpisSchema = z.strictObject({
       owner: z.string(),
     }),
   ),
+});
+
+// ---------- academy.json ----------
+const academySchema = z.strictObject({
+  note: z.string(),
+  modules: z
+    .array(
+      z.strictObject({
+        id: z.string().regex(/^AC-\d{2}$/),
+        name: z.string(),
+        hours: z.number().positive(),
+        /** New roles that take the module; everyone when absent. */
+        roles: z.array(z.enum(['regional_dtc_lead', 'client_advisor', 'market_partner_manager', 'content_expert'])).min(1).optional(),
+      }),
+    )
+    .min(1),
 });
 
 // ---------- portal.json ----------
@@ -449,6 +468,21 @@ const synthSchema = z.strictObject({
     directScanPct: pct,
     noisePct: pct,
   }),
+  kpi: z.strictObject({
+    note: z.string(),
+    unitsPerDealerLine: z.number().positive(),
+    dealerFillRatePct: z.strictObject({ beforeAnnouncement: range, afterAnnouncement: range }),
+    divertedPctOfSellThrough: z.strictObject({ normal: range, onNotice: range }),
+    fromStockPct: z.strictObject({ atLaunch: pct, now: pct, noisePct: pct }),
+    waitlist: z.strictObject({
+      servedPctOfOrders: pct,
+      waitDays: z.strictObject({ atLaunch: z.number().positive(), now: z.number().positive() }),
+      within30Pct: z.strictObject({ atLaunch: pct, now: pct }),
+      noisePct: pct,
+    }),
+    financedPctOfDirect: range,
+    returnsPctOfDirect: range,
+  }),
   products: z.strictObject({ stockWeeks: range, hotStockWeeks: range, inTransitWeeks: range }),
   agents: z.strictObject({
     pendingWindowDays: int.positive(),
@@ -491,6 +525,7 @@ export const portal = load('portal.json', portalSchema, portalJson);
 export const research = load('research.json', researchSchema, researchJson);
 export const talent = load('talent.json', talentSchema, talentJson);
 export const synth = load('synth.json', synthSchema, synthJson);
+export const academy = load('academy.json', academySchema, academyJson);
 
 export type World = z.infer<typeof worldSchema>;
 export type Region = World['regions'][number];
@@ -500,6 +535,8 @@ export type AssumptionFormat = z.infer<typeof assumptionFormat>;
 export type Persona = z.infer<typeof personaSchema>;
 export type NavItem = z.infer<typeof navItemSchema>;
 export type KpiRow = z.infer<typeof kpisSchema>['bridge'][number];
+export type KpiMetric = KpiRow['legacy'];
+export type AcademyModule = z.infer<typeof academySchema>['modules'][number];
 export type Synth = z.infer<typeof synthSchema>;
 export type Stage = z.infer<typeof stageId>;
 export type NewRole = z.infer<typeof newRoleId>;
@@ -561,6 +598,14 @@ for (const group of assumptions.groups) {
 const assumptionIndex = new Map<string, AssumptionItem>(
   assumptions.groups.flatMap((g) => g.items.map((i) => [i.id, i] as const)),
 );
+for (const row of kpis.bridge) {
+  for (const id of [...row.legacy.systems, ...row.direct.systems]) {
+    if (!assumptionIndex.has(id)) fail(`kpis.json ${row.id} names ${id}, which is not in the register`);
+  }
+}
+for (const role of ['regional_dtc_lead', 'client_advisor', 'market_partner_manager', 'content_expert'] as const) {
+  if (!academy.modules.some((m) => !m.roles || m.roles.includes(role))) fail(`academy.json has no module for ${role}`);
+}
 
 /** A register entry by ID (FCT-07, ASM-11, SYS-03). Throws on an unknown ID. */
 export function assumption(id: string): AssumptionItem {

@@ -2,7 +2,7 @@
 // the weekly calendar. No Math.random and no clock anywhere in lib/synth.
 import seedrandom from 'seedrandom';
 import { synth, world } from '@/lib/config';
-import { nyDate } from '@/lib/dates';
+import { QTD_FROM_ISO, nyDate } from '@/lib/dates';
 
 // ---------- random ----------
 export type Rng = ReturnType<typeof stream>;
@@ -133,11 +133,8 @@ export const ASOF = dn(world.asOf);
 export const HISTORY_START = dn(world.historyStart);
 export const ANNOUNCEMENT = dn(world.announcement);
 export const LAUNCH = dn(world.dtcLaunch);
-/** Start of the calendar quarter that contains asOf ("QTD" starts here). */
-export const QUARTER_START = (() => {
-  const d = new Date(`${world.asOf}T00:00:00Z`);
-  return dn(`${d.getUTCFullYear()}-${pad(Math.floor(d.getUTCMonth() / 3) * 3 + 1, 2)}-01`);
-})();
+/** First day of the quarter to date: the one QTD window lives in lib/dates.ts. */
+export const QUARTER_START = dn(QTD_FROM_ISO);
 export const QUARTER_END = dn(addMonths(isoOf(QUARTER_START), 3)) - 1;
 
 export type Week = { index: number; start: number; iso: string; mid: number; month: number; days: number };
@@ -154,9 +151,6 @@ export const WEEKS: Week[] = (() => {
 export const LAST_WEEK = WEEKS[WEEKS.length - 1];
 export const weekIndexOf = (day: number) => Math.floor((day - HISTORY_START) / 7);
 export const LAUNCH_WEEK = weekIndexOf(LAUNCH);
-/** Share of a week that falls in the current quarter up to today. */
-export const qtdShare = (w: Week) =>
-  clamp(Math.min(w.start + 7, ASOF) - Math.max(w.start, QUARTER_START), 0, 7) / 7;
 
 export function waveOfRegion(regionId: string) {
   const region = world.regions.find((r) => r.id === regionId);

@@ -45,6 +45,40 @@ export function formatAssumption(item: AssumptionItem): string {
   }
 }
 
+export type MeasureFormat = 'usd' | 'count' | 'units' | 'pct' | 'pct1' | 'pct2' | 'days' | 'days1' | 'weeks1' | 'ratio' | 'score' | 'rate1';
+
+/** A measured value by its format code: the KPI bridge carries figures of many kinds. */
+export function formatMeasure(n: number | null, format: MeasureFormat): string {
+  if (n === null || !Number.isFinite(n)) return '—';
+  switch (format) {
+    case 'usd':
+      return usd(Math.round(n));
+    case 'units':
+      return `${count(n)} units`;
+    case 'pct':
+      return pct(n);
+    case 'pct1':
+      return pct(n, 1);
+    case 'pct2':
+      return pct(n, 2);
+    case 'days':
+      return `${count(n)} days`;
+    case 'days1':
+      return `${n.toFixed(1)} days`;
+    case 'weeks1':
+      return `${n.toFixed(1)} weeks`;
+    case 'ratio':
+      return `${n.toFixed(1)}×`;
+    case 'score':
+      return `${n.toFixed(1)} of 100`;
+    case 'rate1':
+      return n.toFixed(1);
+    case 'count':
+    default:
+      return count(n);
+  }
+}
+
 /** Signed change of now against before: "+4.2%". A dash when there is no base to compare with. */
 export function change(now: number, before: number): string {
   if (!before) return '—';

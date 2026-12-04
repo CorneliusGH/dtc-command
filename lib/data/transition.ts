@@ -1,10 +1,10 @@
 // Transition reads: the legacy-versus-direct weekly series, the channel economics and the wave plan.
 import { world } from '@/lib/config';
-import { addDays, asOf, daysBetween, isoDate, quarterStart, weekStart } from '@/lib/dates';
+import { addDays, asOf, isoDate, qtdShareOfWeek, qtdWeekRange, qtdWindow, weekStart } from '@/lib/dates';
 import { db } from '@/lib/db';
 import { directGrossProfit, legacyGrossProfit, perWatch } from '@/lib/economics';
 import { gateStatus } from '@/lib/gate';
-import { getRegionSummaries } from '@/lib/data/regions';
+import { getQtdByRegion, getRegionSummaries } from '@/lib/data/regions';
 
 export type ChannelPoint = { week: string; legacyRev: number; directRev: number; legacyGp: number; directGp: number };
 export type ChannelMarker = { date: string; label: string };
@@ -80,46 +80,43 @@ export async function getChannelScopes(): Promise<ChannelScope[]> {
 }
 
 /**
- * Quarter to date on a weekly basis (weeks that start in the quarter, the current week to date),
- * against the same weeks a year earlier. Sell-in exists only by week, so both channels use
- * the same weeks. The prior-year current week is taken for the same number of days.
+ * Quarter to date on the one window in lib/dates.ts, against the same days a year earlier.
+ * This year's figures are the sum of the regions' (getQtdByRegion), so the national view and
+ * the region views cannot disagree. The year before is the weekly rows 52 weeks back, each
+ * taken for the same share of its week.
  */
 export async function getChannelEconomics() {
-  const current = weekStart(asOf());
-  const elapsed = daysBetween(current, asOf());
-  const thisYear = await db.weeklyRegionMetric.groupBy({
-    by: ['weekStart'],
-    where: { weekStart: { gte: quarterStart() } },
-    _sum: { sellInUsd: true, dtcEcomUsd: true, dtcAssistedUsd: true, boutiqueUsd: true, orders: true },
-    orderBy: { weekStart: 'asc' },
-  });
-  if (thisYear.length === 0) return null;
-  const priorWeeks = thisYear.map((r) => addDays(r.weekStart, -364));
-  const prior = await db.weeklyRegionMetric.groupBy({
-    by: ['weekStart'],
-    where: { weekStart: { in: priorWeeks } },
-    _sum: { sellInUsd: true, dtcEcomUsd: true, dtcAssistedUsd: true, boutiqueUsd: true },
-  });
+  const window = qtdWindow();
+  const weeks = await db.weeklyRegionMetric.findMany({ where: { weekStart: qtdWeekRange() }, distinct: ['weekStart'], select: { weekStart: true } });
+  if (weeks.length === 0) return null;
+  const [regions, prior] = await Promise.all([
+    getQtdByRegion(),
+    db.weeklyRegionMetric.groupBy({
+      by: ['weekStart'],
+      where: { weekStart: { in: weeks.map((w) => addDays(w.weekStart, -364)) } },
+      _sum: { sellInUsd: true, dtcEcomUsd: true, dtcAssistedUsd: true, boutiqueUsd: true },
+    }),
+  ]);
   const directOf = (s: { dtcEcomUsd: number | null; dtcAssistedUsd: number | null; boutiqueUsd: number | null }) =>
     (s.dtcEcomUsd ?? 0) + (s.dtcAssistedUsd ?? 0) + (s.boutiqueUsd ?? 0);
-  const priorCurrent = addDays(current, -364).getTime();
-  const share = (w: Date) => (w.getTime() === priorCurrent ? elapsed / 7 : 1);
+  // A week of last year is a full week: it counts for the share of this year's week that is in the window.
+  const share = (priorWeek: Date) => qtdShareOfWeek(addDays(priorWeek, 364));
 
-  const legacyRev = thisYear.reduce((t, r) => t + (r._sum.sellInUsd ?? 0), 0);
-  const directRev = thisYear.reduce((t, r) => t + directOf(r._sum), 0);
+  const legacyRev = regions.reduce((t, r) => t + r.sellInUsd, 0);
+  const directRev = regions.reduce((t, r) => t + r.directUsd, 0);
   const priorLegacyRev = Math.round(prior.reduce((t, r) => t + (r._sum.sellInUsd ?? 0) * share(r.weekStart), 0));
   const priorDirectRev = Math.round(prior.reduce((t, r) => t + directOf(r._sum) * share(r.weekStart), 0));
   const row = (rev: number, gp: number, priorRev: number, priorGp: number) => ({ rev, gp, priorRev, priorGp });
   const legacy = row(legacyRev, legacyGrossProfit(legacyRev), priorLegacyRev, legacyGrossProfit(priorLegacyRev));
   const direct = row(directRev, directGrossProfit(directRev), priorDirectRev, directGrossProfit(priorDirectRev));
   return {
-    from: thisYear[0].weekStart,
-    to: addDays(asOf(), -1),
-    priorFrom: priorWeeks[0],
+    from: window.from,
+    to: addDays(window.to, -1),
+    priorFrom: addDays(window.from, -364),
     legacy,
     direct,
     total: row(legacy.rev + direct.rev, legacy.gp + direct.gp, legacy.priorRev + direct.priorRev, legacy.priorGp + direct.priorGp),
-    directOrders: thisYear.reduce((t, r) => t + (r._sum.orders ?? 0), 0),
+    directOrders: regions.reduce((t, r) => t + r.orders, 0),
     /** The dealer margin on direct sales that no longer leaves the business (ASM-04). */
     dealerMarginRecapturedUsd: Math.round((directRev * world.dealerMarginPct) / 100),
     perWatch: perWatch(),

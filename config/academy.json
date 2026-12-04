@@ -1,0 +1,16 @@
+{
+  "note": "The transition academy curriculum (ASM-25). Modules are taken in order. A person's academy completion (Staff.academyPct, from the learning record) is the share of their own curriculum hours done, so each module's status is derived from it by lib/academy.ts and cannot drift from it. A module with 'roles' is taken only by people moving into those roles.",
+  "modules": [
+    { "id": "AC-01", "name": "The direct model and why the business is changing", "hours": 2 },
+    { "id": "AC-02", "name": "From accounts to clients: the new roles and how they are measured", "hours": 3 },
+    { "id": "AC-03", "name": "The clienteling app and the client record", "hours": 4 },
+    { "id": "AC-04", "name": "Consent, privacy and Watch ID", "hours": 2 },
+    { "id": "AC-05", "name": "Outreach that earns a reply", "hours": 3, "roles": ["client_advisor", "market_partner_manager", "content_expert"] },
+    { "id": "AC-06", "name": "The consult: video and in boutique", "hours": 4, "roles": ["client_advisor", "market_partner_manager"] },
+    { "id": "AC-07", "name": "Closing, attribution and the personal link", "hours": 3, "roles": ["client_advisor", "market_partner_manager"] },
+    { "id": "AC-08", "name": "Waitlist, allocation and after-sales service", "hours": 2, "roles": ["client_advisor", "market_partner_manager"] },
+    { "id": "AC-09", "name": "Service partners and the doors that remain", "hours": 3, "roles": ["market_partner_manager"] },
+    { "id": "AC-10", "name": "Live sessions and product content", "hours": 4, "roles": ["content_expert"] },
+    { "id": "AC-11", "name": "Leading a direct team: coaching, gates and reviews", "hours": 4, "roles": ["regional_dtc_lead"] }
+  ]
+}

@@ -1,13 +1,13 @@
 // PRD 4.9: the tie-outs. Each is printed by the seed; any failure stops it before the
 // database is touched.
 import { portal, synth, talent, world } from '@/lib/config';
-import { isoDate } from '@/lib/dates';
+import { QTD_FROM_ISO, QTD_LAST_DAY_ISO, inQtd, isoDate, qtdShareOfRecordedWeek, qtdWeekRange } from '@/lib/dates';
 import { reviewHistory, roleFit, type TrackStatus } from '@/lib/talent';
 import { ACTIVITY_FROM_WEEK, CONSULT_TYPES, HELD_OUTCOMES, OUTREACH_TYPES } from './activities';
 import type { SynthWorld } from './generate';
 import { isAttributed } from './orders';
 import { isLead } from './staff';
-import { ASOF, LAUNCH_WEEK, WEEKS, dn, isoOf, sum, weekIndexOf } from './util';
+import { ASOF, LAUNCH_WEEK, QUARTER_START, WEEKS, dn, isoOf, sum, weekIndexOf } from './util';
 
 export type TieOut = { name: string; expected: string; actual: string; ok: boolean };
 
@@ -77,8 +77,34 @@ export function tieOuts(w: SynthWorld): TieOut[] {
   eq('Region sell-in = staff sell-in written (USD)', sum(w.regionWeeks.map((r) => r.sellInUsd)), sum(w.staffWeeks.map((r) => r.sellInUsd)));
   eq('Door sell-in by week = region sell-in (USD)', sum(w.regionWeeks.map((r) => r.sellInUsd)), sum(w.doorWeeks.map((r) => r.sellInUsd)));
   eq('Door stock by week = region channel stock (units)', sum(w.regionWeeks.map((r) => r.channelStockUnits)), sum(w.doorWeeks.map((r) => r.stockUnits)));
+  // One quarter-to-date window (lib/dates.ts): the VP home figure is the sum of the regions'.
+  const qtdOrders = w.orders.filter((o) => inQtd(o.row.placedAt as Date));
+  const qtdNational = sum(qtdOrders.map((o) => o.row.netUsd));
+  const qtdByRegion = world.regions.map((r) => sum(qtdOrders.filter((o) => o.row.regionId === r.id).map((o) => o.row.netUsd)));
+  eq(`QTD direct revenue, ${QTD_FROM_ISO} to ${QTD_LAST_DAY_ISO}: VP home = sum of the regions (USD)`, sum(qtdByRegion), qtdNational);
+  eq('QTD orders = orders dated from the quarter start (generator calendar)', w.orders.filter((o) => o.day >= QUARTER_START).length, qtdOrders.length);
+  const weeklyDirect = (r: (typeof w.regionWeeks)[number]) => r.dtcEcomUsd + r.dtcAssistedUsd + r.boutiqueUsd;
+  const firstWeek = isoDate(qtdWeekRange().gte);
+  const straddle = sum(w.orders.filter((o) => WEEKS[o.week].iso === firstWeek && !inQtd(o.row.placedAt as Date)).map((o) => o.row.netUsd));
+  eq(
+    'QTD direct revenue = weekly rows from the week the quarter starts in, less the days before it (USD)',
+    sum(w.regionWeeks.filter((r) => qtdShareOfRecordedWeek(r.weekStart as Date) > 0).map(weeklyDirect)) - straddle,
+    qtdNational,
+  );
   eq('Orders dated before launch or after today', 0, w.orders.filter((o) => o.day < dn(world.dtcLaunch) || o.day >= ASOF).length);
   eq('Weeks of history', WEEKS.length, new Set(w.regionWeeks.map((r) => (r.weekStart as Date).getTime())).size);
+
+  // KPI bridge measures hold together week by week
+  const kpiBad = w.regionWeeks.filter(
+    (r) =>
+      r.paidAtOrderUsd! + r.financedUsd! !== weeklyDirect(r) ||
+      r.dealerLinesFilled! > r.dealerLinesOrdered! ||
+      r.ordersFromStock! > r.orders ||
+      r.waitlistServed30d! > r.waitlistServed! ||
+      r.waitlistServed! > r.orders ||
+      r.coopUsd! > r.marketingUsd,
+  ).length;
+  check('KPI measures: paid + financed = direct revenue; filled, from-stock, waitlist and co-op within their totals', `0 of ${w.regionWeeks.length} region-weeks differ`, `${kpiBad} differ`, kpiBad === 0);
 
   // Activity rows reconcile with the weekly metrics in the activity window
   const actual = new Map<string, { outreach: number; booked: number; held: number }>();

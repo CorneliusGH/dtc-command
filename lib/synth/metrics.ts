@@ -2,15 +2,17 @@
 // orders, so attributed revenue and direct revenue reconcile with orders by construction.
 import type { Prisma } from '@prisma/client';
 import { synth, world } from '@/lib/config';
-import { isSelling, sellThroughAt, stockAt, type DoorX } from './doors';
+import { WHOLESALE_UNIT_USD, isSelling, sellThroughAt, stockAt, type DoorX } from './doors';
 import { isAttributed, type OrderX } from './orders';
 import { isLead, type StaffX } from './staff';
 import {
   ANNOUNCEMENT,
+  ASOF,
   LAUNCH,
   LAUNCH_WEEK,
   QUARTER_START,
   WEEKS,
+  clamp,
   dateOf,
   lerp,
   stream,
@@ -119,9 +121,14 @@ export function buildDoorWeeks(doors: DoorX[]): DoorWeek[] {
 
 export function buildRegionWeeks(doors: DoorX[], orders: OrderX[]): RegionWeek[] {
   const m = synth.metrics;
+  const kc = synth.kpi;
   const rows: RegionWeek[] = [];
   for (const region of world.regions) {
     const rng = stream(`region-weeks/${region.id}`);
+    // The KPI bridge measures draw from their own stream, so adding one never moves the rest of the world.
+    const kpi = stream(`kpi-weeks/${region.id}`);
+    const { notice, exit } = waveOfRegion(region.id);
+    const between = ([lo, hi]: readonly [number, number]) => kpi.range(lo, hi);
     const mine = doors.filter((d) => d.row.regionId === region.id);
     const byWeek = new Map<number, OrderX[]>();
     for (const o of orders) {
@@ -147,6 +154,20 @@ export function buildRegionWeeks(doors: DoorX[], orders: OrderX[]): RegionWeek[]
       const scans = Math.round(
         ((sellThrough * m.dealerScanPct) / 100) * rng.jitter(m.noisePct) + (os.length * m.directScanPct) / 100,
       );
+      const direct = ecom + assisted + boutique;
+      const coop = Math.round((sellIn * m.coopPctOfSellIn) / 100);
+      const linesOrdered = Math.round(sellIn / WHOLESALE_UNIT_USD / kc.unitsPerDealerLine);
+      const fillPct = between(w.mid < ANNOUNCEMENT ? kc.dealerFillRatePct.beforeAnnouncement : kc.dealerFillRatePct.afterAnnouncement);
+      const onNotice = w.mid >= notice && w.mid < exit;
+      const diverted = Math.floor((sellThrough * between(onNotice ? kc.divertedPctOfSellThrough.onNotice : kc.divertedPctOfSellThrough.normal)) / 100 + kpi.next());
+      // Direct measures improve from the launch to today as repatriated stock and the waitlist process bed in.
+      const sinceLaunch = clamp((w.mid - LAUNCH) / (ASOF - LAUNCH), 0, 1);
+      const fromStockPct = clamp(lerp(kc.fromStockPct.atLaunch, kc.fromStockPct.now, sinceLaunch) * kpi.jitter(kc.fromStockPct.noisePct), 0, 100);
+      const served = Math.min(os.length, Math.floor((os.length * kc.waitlist.servedPctOfOrders) / 100 + kpi.next()));
+      const waitDays = lerp(kc.waitlist.waitDays.atLaunch, kc.waitlist.waitDays.now, sinceLaunch) * kpi.jitter(kc.waitlist.noisePct);
+      const within30Pct = clamp(lerp(kc.waitlist.within30Pct.atLaunch, kc.waitlist.within30Pct.now, sinceLaunch) * kpi.jitter(kc.waitlist.noisePct), 0, 100);
+      const financed = Math.round((direct * between(kc.financedPctOfDirect)) / 100);
+      const returns = Math.round((direct * between(kc.returnsPctOfDirect)) / 100);
       rows.push({
         id: `WR-${region.id}-${w.iso}`,
         regionId: region.id,
@@ -166,6 +187,17 @@ export function buildRegionWeeks(doors: DoorX[], orders: OrderX[]): RegionWeek[]
         ),
         watchIdScans: scans,
         consentCaptures: Math.round((scans * world.consentRatePct) / 100),
+        coopUsd: coop,
+        dealerLinesOrdered: linesOrdered,
+        dealerLinesFilled: Math.min(linesOrdered, Math.round((linesOrdered * fillPct) / 100)),
+        divertedUnits: diverted,
+        ordersFromStock: Math.min(os.length, Math.round((os.length * fromStockPct) / 100)),
+        waitlistServed: served,
+        waitlistServed30d: Math.min(served, Math.round((served * within30Pct) / 100)),
+        waitlistWaitDays: Math.round(served * waitDays),
+        paidAtOrderUsd: direct - financed,
+        financedUsd: financed,
+        returnsUsd: returns,
       });
     }
   }
