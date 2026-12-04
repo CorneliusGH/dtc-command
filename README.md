@@ -1,0 +1,21 @@
+# DTC Transition Command
+
+A Genpact Agentic Activation concept environment: a hypothetical Tudor US move from authorized dealers to direct-to-consumer, with the wholesale field force redeployed. Synthetic data throughout.
+
+- Spec: [`docs/PRD.md`](docs/PRD.md)
+- Build rules: [`CLAUDE.md`](CLAUDE.md)
+- Assumptions register: [`config/assumptions.json`](config/assumptions.json)
+- World parameters: [`config/world.json`](config/world.json)
+- KPI bridge: [`config/kpis.json`](config/kpis.json)
+
+## Run locally (Windows / PowerShell)
+
+```powershell
+npm install
+vercel env pull .env.local   # after the Vercel + Neon project exists
+npm run db:deploy
+npm run seed
+npm run dev                  # http://localhost:3400
+```
+
+*Synthetic data. Not affiliated with or endorsed by Tudor or the Rolex group.*

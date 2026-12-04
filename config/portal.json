@@ -1,0 +1,26 @@
+{
+  "product": "DTC Transition Command",
+  "chip": "Concept for Tudor US · synthetic data",
+  "operator": "Genpact Agentic Activation",
+  "disclaimer": "Concept environment by Genpact Agentic Activation. Synthetic data: every person, dealer, client and figure is generated. Not affiliated with or endorsed by Tudor or the Rolex group. Facts marked FCT cite public sources as of the dates shown.",
+  "personas": [
+    { "id": "vp", "label": "VP Direct to Consumer", "name": "Catherine Moreau", "home": "/" },
+    { "id": "lead", "label": "Regional DTC Lead, Northeast", "name": "Dana Whitfield", "home": "/team", "regionId": "NE" },
+    { "id": "advisor", "label": "Client Advisor, Northeast", "name": "Tom Kessler", "home": "/clienteling", "staffName": "Tom Kessler", "regionId": "NE" },
+    { "id": "change", "label": "Change & Readiness Lead", "name": "Priya Shah", "home": "/readiness" }
+  ],
+  "rail": [
+    { "href": "/", "label": "Home" },
+    { "href": "/transition", "label": "Transition" },
+    { "href": "/kpi-bridge", "label": "KPI bridge" },
+    { "href": "/team", "label": "Team" },
+    { "href": "/clienteling", "label": "Clienteling" },
+    { "href": "/clients", "label": "Clients" },
+    { "href": "/agents", "label": "Agent console" },
+    { "href": "/readiness", "label": "Readiness" },
+    { "href": "/systems", "label": "Systems" },
+    { "href": "/assumptions", "label": "Assumptions" },
+    { "href": "/audit", "label": "Audit" }
+  ],
+  "rejectReasons": ["wrong_data", "wrong_timing", "relationship_risk", "policy", "other"]
+}

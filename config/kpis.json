@@ -1,0 +1,89 @@
+{
+  "note": "The legacy-to-direct KPI bridge. Each row pairs what the wholesale organization was measured on with what replaces it. The KPI bridge screen renders these rows from data; nothing here is a figure.",
+  "bridge": [
+    {
+      "id": "B01",
+      "legacy": { "name": "Sell-in vs quota", "definition": "Wholesale orders shipped to dealers against the annual quota", "source": "SAP S/4HANA sales orders (SYS-01)" },
+      "direct": { "name": "Sell-out to the end client", "definition": "Direct revenue at retail value plus remaining dealer sell-through", "source": "Commerce + boutique POS + dealer sell-through (SYS-03, SYS-06)" },
+      "why": "Shipping a watch to a dealer is no longer a sale. Only a watch on a client's wrist counts.",
+      "owner": "VP Direct to Consumer"
+    },
+    {
+      "id": "B02",
+      "legacy": { "name": "Active doors", "definition": "Authorized dealer doors carrying the brand", "source": "Sales Cloud accounts (SYS-02)" },
+      "direct": { "name": "Active clients", "definition": "Known owners who bought or engaged in the last 12 months", "source": "Client golden record (SYS-04, SYS-06)" },
+      "why": "The unit of the business changes from a store to a person.",
+      "owner": "Regional DTC leads"
+    },
+    {
+      "id": "B03",
+      "legacy": { "name": "Revenue per door", "definition": "Annual sell-in divided by active doors", "source": "SAP + Sales Cloud" },
+      "direct": { "name": "Revenue per advisor and per client book", "definition": "Attributed revenue per advisor; revenue per active client", "source": "Attribution engine (SYS-06)" },
+      "why": "Productivity moves from the account to the person serving clients.",
+      "owner": "Regional DTC leads"
+    },
+    {
+      "id": "B04",
+      "legacy": { "name": "Weeks of stock in channel", "definition": "Dealer inventory divided by weekly sell-through", "source": "Dealer stock reports" },
+      "direct": { "name": "Availability and days to deliver", "definition": "Share of orders shipped from stock; days from order to delivery", "source": "SAP inventory + commerce orders" },
+      "why": "Stock sitting at a dealer was the dealer's problem. Now an empty shelf is a lost client.",
+      "owner": "Supply and allocation"
+    },
+    {
+      "id": "B05",
+      "legacy": { "name": "Dealer order fill rate", "definition": "Share of dealer order lines filled", "source": "SAP S/4HANA" },
+      "direct": { "name": "Waitlist time to serve", "definition": "Days a waitlisted client waits; share served within 30 days", "source": "Clienteling waitlist + allocation" },
+      "why": "Scarce references go to the right client, not the loudest dealer.",
+      "owner": "Supply and allocation"
+    },
+    {
+      "id": "B06",
+      "legacy": { "name": "Merchandising compliance", "definition": "Display audit score at dealer doors", "source": "Field visit audits" },
+      "direct": { "name": "Experience conversion", "definition": "Online conversion rate; consult show rate; consult-to-purchase rate", "source": "Commerce analytics + clienteling" },
+      "why": "The shop window is now the website and the advisor's video call.",
+      "owner": "E-commerce and digital"
+    },
+    {
+      "id": "B07",
+      "legacy": { "name": "Co-op marketing spend", "definition": "Marketing funds paid to dealers", "source": "SAP finance" },
+      "direct": { "name": "Cost to acquire and ROAS", "definition": "Marketing spend per new client; revenue per marketing dollar", "source": "Marketing Cloud + commerce (SYS-05)" },
+      "why": "Marketing buys clients directly instead of subsidizing dealer ads.",
+      "owner": "E-commerce and digital"
+    },
+    {
+      "id": "B08",
+      "legacy": { "name": "Dealer staff trained", "definition": "Dealer sales staff certified on the range", "source": "Training records" },
+      "direct": { "name": "Advisor readiness and tool adoption", "definition": "Share of advisors at Practicing or better; daily active use of the clienteling app", "source": "SuccessFactors + app telemetry (SYS-08)" },
+      "why": "The people to train are now our own, and the change is in mindset, not product knowledge.",
+      "owner": "HR and change office"
+    },
+    {
+      "id": "B09",
+      "legacy": { "name": "Guarantees activated by dealers", "definition": "Warranty activations reported by doors", "source": "Guarantee system" },
+      "direct": { "name": "Owners known and consented", "definition": "Owners with a profile, a Watch ID scan and marketing consent", "source": "Watch ID + consent records (SYS-07)" },
+      "why": "Client data was the dealer's asset. Capturing it is the first job of the transition.",
+      "owner": "Client data office"
+    },
+    {
+      "id": "B10",
+      "legacy": { "name": "Wholesale gross margin", "definition": "Gross margin on sell-in", "source": "SAP finance" },
+      "direct": { "name": "Direct contribution margin", "definition": "Retail margin after fulfillment, marketing and advisor cost", "source": "SAP finance + data platform" },
+      "why": "Recapturing the dealer margin only pays if the cost to serve stays below it.",
+      "owner": "Finance"
+    },
+    {
+      "id": "B11",
+      "legacy": { "name": "Days sales outstanding", "definition": "Days to collect dealer receivables", "source": "SAP finance" },
+      "direct": { "name": "Cash at order", "definition": "Share of direct revenue paid at order; financing and returns", "source": "Commerce payments" },
+      "why": "Consumers pay up front, so working capital improves while stock moves in house.",
+      "owner": "Finance"
+    },
+    {
+      "id": "B12",
+      "legacy": { "name": "Grey-market leakage", "definition": "Diverted units traced to a dealer", "source": "Serial tracking" },
+      "direct": { "name": "Liquidation risk at exiting doors", "definition": "Stock at doors on notice that has not been bought back", "source": "Dealer stock + buyback offers" },
+      "why": "Exiting dealers have every reason to dump stock. Buyback protects price and the brand.",
+      "owner": "Regional DTC leads"
+    }
+  ]
+}

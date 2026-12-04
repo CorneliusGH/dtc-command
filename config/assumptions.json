@@ -1,0 +1,64 @@
+{
+  "note": "Every figure on a screen traces to an entry here. FCT = public fact with a source. ASM = scenario assumption made for this case. SYS = assumption about the client's systems. A value with a 'world' key is read from config/world.json so the register and the data cannot drift.",
+  "groups": [
+    {
+      "id": "FCT",
+      "name": "Public facts",
+      "items": [
+        { "id": "FCT-01", "label": "US availability today", "value": "Tudor's US site routes 'buy online' to authorized retailers only; Tudor runs no US e-commerce", "source": "https://www.tudorwatch.com/en/buy/online/unitedstates", "asOf": "2026-12-04" },
+        { "id": "FCT-02", "label": "Global distribution", "value": "1,700+ points of sale in about 100 countries, 260+ Tudor boutiques", "source": "https://thehourmarkers.com/articles/tudor-sales-and-growth-plan", "asOf": "2024-06-26" },
+        { "id": "FCT-03", "label": "Revenue estimates conflict", "value": "Analyst estimates range from about CHF 360M-460M (2024-2025 table) to about CHF 625M (2023 estimate). Tudor does not disclose. The tool uses a US slice, not a global figure", "source": "https://www.thehourmarkers.com/articles/morgan-stanley-luxeconsult-ninth-annual-swiss-watcher-2025", "asOf": "2025" },
+        { "id": "FCT-04", "label": "Owner data hook", "value": "TUDOR Watch ID: an NFC chip in the guarantee card, read by phone with no registration, since 2020", "source": "https://tudorwatch.com/tudor-care/tudor-watch-id", "asOf": "2026-12-04" },
+        { "id": "FCT-05", "label": "Group-owned retail", "value": "Rolex acquired Bucherer in 2023, including its US stores; the group already owns a large multi-brand Tudor retailer", "source": "https://newsroom.rolex.com/about-rolex/rolex-acquires-bucherer", "asOf": "2023-08-24" },
+        { "id": "FCT-06", "label": "Direct digital precedent", "value": "Tudor opened on Tmall Luxury in China in February 2026", "source": "https://jingdaily.com/intels/2026-02/06/swiss-watchmaker-tudor-debuts-on-tmall-luxury", "asOf": "2026-02-06" },
+        { "id": "FCT-07", "label": "US tariff", "value": "39% on Swiss goods from August 2025, cut to 15% under the November 2025 deal", "source": "https://www.swissinfo.ch/eng/us-to-cut-tariffs-on-swiss-goods-to-15%25-in-breakthrough-deal/90335392", "asOf": "2025-11-14" },
+        { "id": "FCT-08", "label": "Peer move to direct", "value": "Audemars Piguet set out in 2018 to integrate its retail network within 3-5 years to keep the retailer margin, control stock and own buyer data", "source": "https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html", "asOf": "2018-09-06" },
+        { "id": "FCT-09", "label": "Peer client platform", "value": "Richemont consolidated 25+ data sources into a client golden record on Salesforce, with a boutique app and myTrailhead training", "source": "https://www.salesforce.com/de/customer-stories/richemont/", "asOf": "2026" },
+        { "id": "FCT-10", "label": "US retailer platform", "value": "The 1916 Company runs clienteling, orders and service on Salesforce Sales Cloud and Commerce Cloud; 8 systems consolidated", "source": "https://www.salesforce.com/fr/customer-stories/the-1916-company/", "asOf": "2026" },
+        { "id": "FCT-11", "label": "Group systems", "value": "Rolex is reported on SAP HCM (2012), SAP ECC 6.0 finance (2013), Dassault DELMIA Apriso MES (2017); a new finance ERP went live in 2024 (vendor undisclosed)", "source": "https://www.appsruntheworld.com/customers-database/customers/view/rolex-switzerland", "asOf": "2026" }
+      ]
+    },
+    {
+      "id": "ASM",
+      "name": "Scenario assumptions",
+      "items": [
+        { "id": "ASM-01", "label": "Scope", "value": "US market only. Leadership has decided to exit multi-brand wholesale in the US and redeploy the wholesale field force; no one has been let go" },
+        { "id": "ASM-02", "label": "Authorized dealer doors", "world": "doors", "format": "count" },
+        { "id": "ASM-03", "label": "US wholesale sell-in, last full year", "world": "annualSellInUsd", "format": "usd" },
+        { "id": "ASM-04", "label": "Dealer margin recaptured by going direct", "world": "dealerMarginPct", "format": "pct" },
+        { "id": "ASM-05", "label": "Average retail price", "world": "avgRetailPriceUsd", "format": "usd" },
+        { "id": "ASM-06", "label": "Wholesale field force redeployed", "world": "fieldStaff", "format": "count", "detail": "6 regional sales directors, 30 account executives, 6 retail trainers, 6 merchandisers" },
+        { "id": "ASM-07", "label": "Owners known to the brand at start", "world": "ownersKnown", "format": "count", "detail": "From Watch ID scans, guarantee activations and service records. Dealers hold the rest" },
+        { "id": "ASM-08", "label": "Announcement", "world": "announcement", "format": "date" },
+        { "id": "ASM-09", "label": "US direct online store launch", "world": "dtcLaunch", "format": "date" },
+        { "id": "ASM-10", "label": "Exit in four regional waves, each gated", "value": "A market exits only when advisor readiness and client coverage pass the gate; see Transition" },
+        { "id": "ASM-11", "label": "Readiness gate", "world": "readinessGatePct", "format": "pct", "detail": "Share of advisors at Practicing or Champion" },
+        { "id": "ASM-12", "label": "Client coverage gate", "world": "clientCoverageGatePct", "format": "pct", "detail": "Share of known owners from exiting doors with a named advisor" },
+        { "id": "ASM-13", "label": "Attribution window", "world": "attributionWindowDays", "format": "days", "detail": "An online order counts toward an advisor after their consult, personal link or appointment within the window" },
+        { "id": "ASM-14", "label": "Pay bridge", "world": "compBridgeQuarters", "format": "quarters", "detail": "Variable pay guaranteed at the prior-year level, then moves to attributed revenue and client metrics" },
+        { "id": "ASM-15", "label": "DTC gross margin", "world": "dtcGrossMarginPct", "format": "pct" },
+        { "id": "ASM-16", "label": "Wholesale gross margin", "world": "wholesaleGrossMarginPct", "format": "pct" },
+        { "id": "ASM-17", "label": "Group-owned doors", "value": "Treated as a separate decision, not an automatic exit: kept as brand-run shop-in-shops or exited in Wave 4" },
+        { "id": "ASM-18", "label": "Service coverage", "value": "Some exiting doors in thin markets stay on as service intake partners so owners are not stranded" },
+        { "id": "ASM-19", "label": "Product range and prices", "value": "Model names are real; references, prices and mix are illustrative and not Tudor's price list" },
+        { "id": "ASM-20", "label": "People, dealers and clients", "value": "All names are generated. No real person, dealer or client is represented" }
+      ]
+    },
+    {
+      "id": "SYS",
+      "name": "Systems assumptions",
+      "items": [
+        { "id": "SYS-01", "label": "ERP", "value": "SAP S/4HANA for finance, orders, inventory and allocation", "confidence": "medium", "basis": "Group history on SAP (FCT-11)" },
+        { "id": "SYS-02", "label": "Wholesale account management", "value": "Salesforce Sales Cloud with dealer accounts, sell-in orders and visit logs", "confidence": "low", "basis": "Common pattern; not disclosed" },
+        { "id": "SYS-03", "label": "Direct commerce", "value": "Salesforce Commerce Cloud for the US online store", "confidence": "low", "basis": "Luxury peer pattern (FCT-09, FCT-10)" },
+        { "id": "SYS-04", "label": "Clienteling and service", "value": "Salesforce Service Cloud and a clienteling app on the Salesforce Platform", "confidence": "low", "basis": "Luxury peer pattern (FCT-09)" },
+        { "id": "SYS-05", "label": "Marketing", "value": "Salesforce Marketing Cloud with consent management", "confidence": "low", "basis": "Luxury peer pattern (FCT-09)" },
+        { "id": "SYS-06", "label": "Data platform", "value": "A cloud data platform (Snowflake or Databricks) joining ERP, CRM, commerce, Watch ID and service data", "confidence": "low", "basis": "Group lists a 2022 data warehouse project (FCT-11)" },
+        { "id": "SYS-07", "label": "Watch ID and guarantee", "value": "NFC guarantee card scans and activation records", "confidence": "high", "basis": "Public (FCT-04)" },
+        { "id": "SYS-08", "label": "People and learning", "value": "SAP SuccessFactors for HR and learning records", "confidence": "medium", "basis": "Group history on SAP HCM (FCT-11)" },
+        { "id": "SYS-09", "label": "After-sales service", "value": "A service management system holding repairs, intake and turnaround", "confidence": "medium", "basis": "Every Swiss brand runs one" },
+        { "id": "SYS-10", "label": "Agent layer", "value": "Genpact agents read the data platform and write only proposals; a person approves every action", "confidence": "proposed", "basis": "This concept" }
+      ]
+    }
+  ]
+}

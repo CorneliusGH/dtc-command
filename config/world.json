@@ -1,0 +1,50 @@
+{
+  "asOf": "2026-12-04",
+  "historyStart": "2025-06-02",
+  "announcement": "2026-06-15",
+  "dtcLaunch": "2026-07-13",
+  "doors": 180,
+  "annualSellInUsd": 95000000,
+  "dealerMarginPct": 35,
+  "avgRetailPriceUsd": 4650,
+  "fieldStaff": 48,
+  "ownersKnown": 6000,
+  "watchIdScanRatePct": 41,
+  "consentRatePct": 58,
+  "dtcGrossMarginPct": 62,
+  "wholesaleGrossMarginPct": 41,
+  "fulfillmentCostPct": 6,
+  "attributionWindowDays": 30,
+  "readinessGatePct": 80,
+  "clientCoverageGatePct": 90,
+  "compBridgeQuarters": 2,
+  "tariffPct": 15,
+  "regions": [
+    { "id": "NE", "name": "Northeast", "wave": 2, "doors": 40 },
+    { "id": "MA", "name": "Mid-Atlantic", "wave": 2, "doors": 26 },
+    { "id": "SE", "name": "Southeast", "wave": 1, "doors": 32 },
+    { "id": "SC", "name": "Texas & South Central", "wave": 1, "doors": 24 },
+    { "id": "MW", "name": "Midwest", "wave": 3, "doors": 28 },
+    { "id": "WE", "name": "West", "wave": 4, "doors": 30 }
+  ],
+  "waves": [
+    { "wave": 1, "name": "Wave 1", "regions": ["SE", "SC"], "noticeDate": "2026-07-01", "exitDate": "2026-10-01", "gateDate": "2026-09-15" },
+    { "wave": 2, "name": "Wave 2", "regions": ["NE", "MA"], "noticeDate": "2026-10-15", "exitDate": "2027-01-15", "gateDate": "2026-12-22" },
+    { "wave": 3, "name": "Wave 3", "regions": ["MW"], "noticeDate": "2027-01-15", "exitDate": "2027-04-15", "gateDate": "2027-03-25" },
+    { "wave": 4, "name": "Wave 4", "regions": ["WE"], "noticeDate": "2027-04-15", "exitDate": "2027-07-15", "gateDate": "2027-06-24" }
+  ],
+  "products": [
+    { "ref": "BB58-BLK", "family": "Black Bay", "name": "Black Bay 58, black dial, steel", "priceUsd": 4400, "mix": 18 },
+    { "ref": "BB58-BLU", "family": "Black Bay", "name": "Black Bay 58, navy dial, steel", "priceUsd": 4400, "mix": 10 },
+    { "ref": "BB54-BLK", "family": "Black Bay", "name": "Black Bay 54, black dial", "priceUsd": 4200, "mix": 9 },
+    { "ref": "BB41-MC", "family": "Black Bay", "name": "Black Bay 41, Master Chronometer", "priceUsd": 4700, "mix": 10 },
+    { "ref": "BBGMT-PEP", "family": "Black Bay", "name": "Black Bay GMT, burgundy-blue bezel", "priceUsd": 4900, "mix": 8 },
+    { "ref": "BBCHR-PAN", "family": "Black Bay", "name": "Black Bay Chrono, panda dial", "priceUsd": 6000, "mix": 6 },
+    { "ref": "PEL39-BLK", "family": "Pelagos", "name": "Pelagos 39, titanium", "priceUsd": 5100, "mix": 7 },
+    { "ref": "PELFXD-BLU", "family": "Pelagos", "name": "Pelagos FXD, titanium, blue", "priceUsd": 4800, "mix": 5 },
+    { "ref": "RNG39-BLK", "family": "Ranger", "name": "Ranger 39", "priceUsd": 3300, "mix": 8 },
+    { "ref": "ROY41-SLV", "family": "Royal", "name": "Royal 41, integrated bracelet", "priceUsd": 2900, "mix": 7 },
+    { "ref": "1926-36", "family": "1926", "name": "1926, 36 mm", "priceUsd": 2300, "mix": 7 },
+    { "ref": "BBPRO-BLK", "family": "Black Bay", "name": "Black Bay Pro, GMT", "priceUsd": 4500, "mix": 5 }
+  ]
+}
