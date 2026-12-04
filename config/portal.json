@@ -54,6 +54,10 @@
       "label": "Team"
     },
     {
+      "href": "/org",
+      "label": "Organization"
+    },
+    {
       "href": "/clienteling",
       "label": "Clienteling"
     },

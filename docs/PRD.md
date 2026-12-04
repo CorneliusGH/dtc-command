@@ -101,11 +101,12 @@ From launch week, per region, per week: online orders (most unattributed, some v
 | service_coverage | Keep an exiting door as a service intake partner | "Retain Northline Jewelers, Burlington VT: nearest boutique 210 miles" |
 | coaching | Pair a resisting advisor with a champion, with shared credit | "Pair Tom Kessler with Marcus Bell for six weeks; 10% shared credit" |
 | wave_gate | Go / delay for a market at its gate | "Delay Boston submarket two weeks; rest of Northeast exits on schedule" |
+| talent_review | Raise a role-fit review when `config/talent.json → roleFitReview.raiseWhen` holds; outcome chosen by a leader, none pre-selected | "Role-fit review for James O'Connor: off track at the Nov and Dec reviews, academy 85%, coaching since Sep, pay bridge ended" |
 
 Each proposal carries the data that produced it (payload), confidence (`high | medium | low`), impact in USD where stated, and status. Wave 1 proposals are already decided (approved or rejected with reasons) so the audit trail has history; Northeast and Mid-Atlantic proposals are pending.
 
 ### 4.9 Tie-outs printed by the seed (and fail loudly if off)
-Door count 180; regions' doors match config; total annual sell-in equals config; staff 48 with the role split; every attributed order's advisor exists; weekly attributed revenue equals orders; weekly region direct revenue equals orders; Northeast readiness and coverage just under their gates.
+Door count 180; exactly one open role-fit review in Northeast (James O'Connor) and every role-fit review meets `roleFitReview.raiseWhen`; regions' doors match config; total annual sell-in equals config; staff 48 with the role split; every attributed order's advisor exists; weekly attributed revenue equals orders; weekly region direct revenue equals orders; Northeast readiness and coverage just under their gates.
 
 ## 5. Screens
 
@@ -125,6 +126,15 @@ Twelve rows from `config/kpis.json`. Each row: legacy metric with its measured v
 
 ### 5.4 Team (manager)
 Region selector (defaults to persona). Table: person, was → now, stage, attributed QTD vs target, consults per week, conversion, tool adoption, academy, attrition risk, one signal. **Person detail** `/team/[id]`: stage track (resisting → champion), weekly trend of legacy vs direct activity over 79 weeks (the old line fading, the new rising), book summary, recent activity, coaching plan from the coaching agent, academy modules, pending proposals about them.
+
+### 5.4a Organization (executive view)
+`/org`, for the VP and the Change & Readiness Lead (VP home links to it). The senior view of who is moving to the new model and who is not. Policy in `config/talent.json` (ASM-23, ASM-24).
+- **Org chart**: VP Direct to Consumer, the six Regional DTC Leads, their teams. Each person card: name, was → now, track status as text (`On track | Watch | Off track`) and a momentum arrow. Filter by region, role, status.
+- **Talent grid**: 3x3, performance in the new model (columns) by transition momentum (rows), cell names from config. Each dot is a person; click opens the person page. Region filter.
+- **Roll-up**: on-track share by region and by new role, with the change since the previous monthly review; a table of the people whose status moved this month, up or down.
+- **Role-fit reviews**: people who meet `roleFitReview.raiseWhen` appear here and as `talent_review` proposals in the agent console. The panel shows the evidence (each monthly status, coaching plan, academy, pay bridge end date) and the outcome options from config. A leader records the outcome with a note; it writes an AuditEvent. The tool never recommends an exit, and no outcome is pre-selected.
+- Status history is derived from WeeklyStaffMetric at each monthly review date; nothing is stored by hand.
+- **Story in the data (fixed Northeast):** Tom Kessler is "Needs support" with rising momentum since coaching started (not written off); James O'Connor is off track at 2 consecutive reviews and his pay bridge has ended, so he has one role-fit review; Marcus Bell and Lauren Kim lead the change. Nationally, roughly 70% on track, 20% watch, 10% off track, wave 1 regions best.
 
 ### 5.5 Clienteling (advisor workspace)
 Acting as an advisor (Tom by default). Book with saved views: owners from exiting doors not yet contacted, service due, waitlist, high propensity, dormant. Each row: owner, origin door, watches, last contact, propensity, next best action, channel. Bulk select → "Ask the outreach agent to draft". A draft panel shows the message per owner, editable, with Approve-and-log (writes an Activity and an AuditEvent; nothing is sent anywhere, the UI says "logged" not "sent").

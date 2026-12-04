@@ -1,0 +1,45 @@
+{
+  "note": "Policy for the Organization view. How a person's progress in the new model is scored and when a role-fit review is raised. The tool scores and flags; leaders decide. Read through lib/config.ts.",
+  "reviewCadence": "monthly",
+  "reviewsSinceLaunch": "computed from world.dtcLaunch to world.asOf, first business day of each month",
+  "performance": {
+    "label": "Performance in the new model",
+    "weights": { "attributedVsTargetPct": 0.5, "bookCoveragePct": 0.3, "consultConversionPct": 0.2 },
+    "bands": { "low": 0, "mid": 60, "high": 90 }
+  },
+  "momentum": {
+    "label": "Transition momentum",
+    "inputs": ["readiness change over the last 8 weeks", "stage", "tool adoption", "academy completion"],
+    "weights": { "readinessDelta8w": 0.4, "stage": 0.3, "adoptionPct": 0.2, "academyPct": 0.1 },
+    "bands": { "low": 0, "mid": 45, "high": 75 }
+  },
+  "grid": {
+    "rows": "momentum high to low",
+    "cols": "performance low to high",
+    "cells": {
+      "high-high": "Leading the change",
+      "high-mid": "Rising",
+      "high-low": "Building, early in the new role",
+      "mid-high": "Delivering",
+      "mid-mid": "Core",
+      "mid-low": "Needs support",
+      "low-high": "Delivering the old way",
+      "low-mid": "Stalling",
+      "low-low": "Off track"
+    }
+  },
+  "trackStatus": {
+    "on_track": ["Leading the change", "Rising", "Delivering", "Core"],
+    "watch": ["Building, early in the new role", "Needs support", "Delivering the old way"],
+    "off_track": ["Stalling", "Off track"]
+  },
+  "roleFitReview": {
+    "raiseWhen": "off_track at 2 consecutive monthly reviews, academy at or above 80%, a coaching plan in place for at least 8 weeks, and not inside the pay bridge",
+    "consecutiveReviews": 2,
+    "minAcademyPct": 80,
+    "minCoachingWeeks": 8,
+    "respectPayBridge": true,
+    "outcomes": ["continue_coaching_90_days", "move_to_another_new_role", "plan_managed_transition_out", "no_action"],
+    "decidedBy": "Regional DTC Lead with VP Direct to Consumer and HR"
+  }
+}

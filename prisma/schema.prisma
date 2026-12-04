@@ -204,7 +204,7 @@ model WeeklyRegionMetric {
 
 model AgentProposal {
   id          String    @id // AP-0001
-  agent       String    // outreach | attribution | allocation | coaching | wave_gate | stock_buyback | service_coverage | assumption_watch
+  agent       String    // outreach | attribution | allocation | coaching | wave_gate | stock_buyback | service_coverage | assumption_watch | talent_review
   title       String
   summary     String
   rationale   String
