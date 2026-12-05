@@ -1,0 +1,284 @@
+{
+  "kind": "assumption_watch",
+  "taskId": "WATCH-FCT-08",
+  "topic": "FCT-08 Peer move to direct",
+  "question": "Does this statement still hold as of today? Statement: Audemars Piguet set out in 2018 to integrate its retail network within 3-5 years to keep the retailer margin, control stock and own buyer data. Originally sourced from https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html as of 2018-09-06. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.",
+  "links": [
+    "FCT-08"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_177ca4c7c39841d58ca29601eff985ff",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T16:04:13.448Z",
+  "input": "Does this statement still hold as of today? Statement: Audemars Piguet set out in 2018 to integrate its retail network within 3-5 years to keep the retailer margin, control stock and own buyer data. Originally sourced from https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html as of 2018-09-06. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "high",
+      "reasoning": "The cited article gives its publication date as 17 February 2026, the latest dated fact used in the response.",
+      "sources": [
+        {
+          "url": "https://en.ilsole24ore.com/art/audemars-piguet-revamps-boutique-watches-AI53L0SB",
+          "title": "Audemars Piguet renews itself, from watches to boutiques - Il Sole 24 ORE",
+          "excerpts": [
+            "17 February 2026"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "medium",
+      "reasoning": "The 2025 account says AP controls most, rather than specifying the exact share or whether every partner outlet disappeared. The 2018 Reuters passage describes the three benefits as general advantages for brands selling direct, not as a specific AP statement of motive.",
+      "sources": [
+        {
+          "url": "https://www.businessoffashion.com/articles/luxury/audemars-piguet-chief-comes-out-swinging/",
+          "title": "Audemars Piguet Chief Comes Out Swinging | BoF",
+          "excerpts": [
+            "Audemars Piguet now controls most of its distribution, selling direct-to-consumer through its boutiques and what it calls AP Houses, private lounge-style spaces in cities such as London, New York and Milan."
+          ]
+        },
+        {
+          "url": "https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html",
+          "title": "Swiss watchmaker Audemars Piguet to boost revenue by taking sales inhouse",
+          "excerpts": [
+            "Selling watches directly to customers allows brands to capture the retailer's high mark up, better manage inventory levels and gather data on end customers."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "verdict",
+      "confidence": "medium",
+      "reasoning": "The 2018 report records the intended integration and three-to-five-year horizon. In 2026 the CEO said there were no planned changes to distribution strategy and described directly controlling retail as the model to emphasize further, supporting the continuing strategic direction while not proving complete integration.",
+      "sources": [
+        {
+          "url": "https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html",
+          "title": "Swiss watchmaker Audemars Piguet to boost revenue by taking sales inhouse",
+          "excerpts": [
+            "ZURICH (Reuters) - Swiss watch brand Audemars Piguet wants to totally control the distribution of its luxury watches, cutting out third-party multibrand retailers, within three to five years, its head told Reuters, adding the integration would boost sales.",
+            "\"We'll accelerate the consolidation process to arrive at a totally integrated retail network,\" Chief Executive Francois-Henry Bennahmias said in reply to emailed questions. \"That should happen within three to five years."
+          ]
+        },
+        {
+          "url": "https://en.ilsole24ore.com/art/audemars-piguet-revamps-boutique-watches-AI53L0SB",
+          "title": "Audemars Piguet renews itself, from watches to boutiques - Il Sole 24 ORE",
+          "excerpts": [
+            "Meanwhile, in April the brand will once again be present at a watch fair with its debut at Watches and Wonders Geneva (it had participated until 2019 when the format was different and it was called Sihh). \"We will unveil something special, which will be a tribute to watchmaking savoir-faire, but we won't be there to launch new products: we already have the AP Social Club for that,\" she points out. \"We want to present our initiatives to people who are wondering who we are, what our history is and what our contribution to watchmaking has been. The CEO confirms that no changes in distribution strategies are on the horizon: \"On the contrary, the aim is to focus even more strongly on this winning business model, which for us is directly controlling our retail channel. This year we will open more AP Houses, including one in London and one in Miami. The customer expects more and more interesting models from us, but also experiences like our Masterclasses, and services like AP Coverage, our insurance service'. Finally, with regard to the second-wrist market, which in recent years has seen the direct entry of a number of important brands, Ilaria Resta closes by anticipating: \"Towards the summer there could be news in this regard."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The historical report records the goal; the February 2026 interview says AP will focus more strongly on directly controlling its channel, and the 2025 report characterizes its distribution as mostly controlled. Together these support the continued strategy, with a caveat that full elimination of third-party retail is not established.",
+      "sources": [
+        {
+          "url": "https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html",
+          "title": "Swiss watchmaker Audemars Piguet to boost revenue by taking sales inhouse",
+          "excerpts": [
+            "ZURICH (Reuters) - Swiss watch brand Audemars Piguet wants to totally control the distribution of its luxury watches, cutting out third-party multibrand retailers, within three to five years, its head told Reuters, adding the integration would boost sales.",
+            "\"We'll accelerate the consolidation process to arrive at a totally integrated retail network,\" Chief Executive Francois-Henry Bennahmias said in reply to emailed questions. \"That should happen within three to five years."
+          ]
+        },
+        {
+          "url": "https://en.ilsole24ore.com/art/audemars-piguet-revamps-boutique-watches-AI53L0SB",
+          "title": "Audemars Piguet renews itself, from watches to boutiques - Il Sole 24 ORE",
+          "excerpts": [
+            "17 February 2026",
+            "Meanwhile, in April the brand will once again be present at a watch fair with its debut at Watches and Wonders Geneva (it had participated until 2019 when the format was different and it was called Sihh). \"We will unveil something special, which will be a tribute to watchmaking savoir-faire, but we won't be there to launch new products: we already have the AP Social Club for that,\" she points out. \"We want to present our initiatives to people who are wondering who we are, what our history is and what our contribution to watchmaking has been. The CEO confirms that no changes in distribution strategies are on the horizon: \"On the contrary, the aim is to focus even more strongly on this winning business model, which for us is directly controlling our retail channel. This year we will open more AP Houses, including one in London and one in Miami. The customer expects more and more interesting models from us, but also experiences like our Masterclasses, and services like AP Coverage, our insurance service'. Finally, with regard to the second-wrist market, which in recent years has seen the direct entry of a number of important brands, Ilaria Resta closes by anticipating: \"Towards the summer there could be news in this regard."
+          ]
+        },
+        {
+          "url": "https://www.businessoffashion.com/articles/luxury/audemars-piguet-chief-comes-out-swinging/",
+          "title": "Audemars Piguet Chief Comes Out Swinging | BoF",
+          "excerpts": [
+            "Audemars Piguet now controls most of its distribution, selling direct-to-consumer through its boutiques and what it calls AP Houses, private lounge-style spaces in cities such as London, New York and Milan."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "currentStatement",
+      "confidence": "medium",
+      "reasoning": "The Reuters story dated 6 September 2018 states AP’s goal and timing. It separately reports direct-sales benefits for watch brands, which are the basis for the margin, inventory and customer-data rationale in the statement.",
+      "sources": [
+        {
+          "url": "https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html",
+          "title": "Swiss watchmaker Audemars Piguet to boost revenue by taking sales inhouse",
+          "excerpts": [
+            "6 September 2018",
+            "* [UHR.SW](https://uk.finance.yahoo.com/quote/UHR.SW/ \"UHR.SW\")",
+            "By Silke Koltrowitz",
+            "ZURICH (Reuters) - Swiss watch brand Audemars Piguet wants to totally control the distribution of its luxury watches, cutting out third-party multibrand retailers, within three to five years, its head told Reuters, adding the integration would boost sales.",
+            "\"We'll accelerate the consolidation process to arrive at a totally integrated retail network,\" Chief Executive Francois-Henry Bennahmias said in reply to emailed questions. \"That should happen within three to five years.",
+            "Selling watches directly to customers allows brands to capture the retailer's high mark up, better manage inventory levels and gather data on end customers."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "The dated passages support the current CEO position, the 2025 description of AP’s distribution, the original 2018 plan and horizon, and the direct-sales benefits reported at that time.",
+      "sources": [
+        {
+          "url": "https://en.ilsole24ore.com/art/audemars-piguet-revamps-boutique-watches-AI53L0SB",
+          "title": "Audemars Piguet renews itself, from watches to boutiques - Il Sole 24 ORE",
+          "excerpts": [
+            "Meanwhile, in April the brand will once again be present at a watch fair with its debut at Watches and Wonders Geneva (it had participated until 2019 when the format was different and it was called Sihh). \"We will unveil something special, which will be a tribute to watchmaking savoir-faire, but we won't be there to launch new products: we already have the AP Social Club for that,\" she points out. \"We want to present our initiatives to people who are wondering who we are, what our history is and what our contribution to watchmaking has been. The CEO confirms that no changes in distribution strategies are on the horizon: \"On the contrary, the aim is to focus even more strongly on this winning business model, which for us is directly controlling our retail channel. This year we will open more AP Houses, including one in London and one in Miami. The customer expects more and more interesting models from us, but also experiences like our Masterclasses, and services like AP Coverage, our insurance service'. Finally, with regard to the second-wrist market, which in recent years has seen the direct entry of a number of important brands, Ilaria Resta closes by anticipating: \"Towards the summer there could be news in this regard."
+          ]
+        },
+        {
+          "url": "https://www.businessoffashion.com/articles/luxury/audemars-piguet-chief-comes-out-swinging/",
+          "title": "Audemars Piguet Chief Comes Out Swinging | BoF",
+          "excerpts": [
+            "Audemars Piguet now controls most of its distribution, selling direct-to-consumer through its boutiques and what it calls AP Houses, private lounge-style spaces in cities such as London, New York and Milan."
+          ]
+        },
+        {
+          "url": "https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html",
+          "title": "Swiss watchmaker Audemars Piguet to boost revenue by taking sales inhouse",
+          "excerpts": [
+            "6 September 2018",
+            "* [UHR.SW](https://uk.finance.yahoo.com/quote/UHR.SW/ \"UHR.SW\")",
+            "By Silke Koltrowitz",
+            "ZURICH (Reuters) - Swiss watch brand Audemars Piguet wants to totally control the distribution of its luxury watches, cutting out third-party multibrand retailers, within three to five years, its head told Reuters, adding the integration would boost sales.",
+            "\"We'll accelerate the consolidation process to arrive at a totally integrated retail network,\" Chief Executive Francois-Henry Bennahmias said in reply to emailed questions. \"That should happen within three to five years.",
+            "Selling watches directly to customers allows brands to capture the retailer's high mark up, better manage inventory levels and gather data on end customers."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "medium",
+      "reasoning": "The article date and the CEO’s statement identify the current retail-control direction.",
+      "sources": [
+        {
+          "url": "https://en.ilsole24ore.com/art/audemars-piguet-revamps-boutique-watches-AI53L0SB",
+          "title": "Audemars Piguet renews itself, from watches to boutiques - Il Sole 24 ORE",
+          "excerpts": [
+            "17 February 2026",
+            "Meanwhile, in April the brand will once again be present at a watch fair with its debut at Watches and Wonders Geneva (it had participated until 2019 when the format was different and it was called Sihh). \"We will unveil something special, which will be a tribute to watchmaking savoir-faire, but we won't be there to launch new products: we already have the AP Social Club for that,\" she points out. \"We want to present our initiatives to people who are wondering who we are, what our history is and what our contribution to watchmaking has been. The CEO confirms that no changes in distribution strategies are on the horizon: \"On the contrary, the aim is to focus even more strongly on this winning business model, which for us is directly controlling our retail channel. This year we will open more AP Houses, including one in London and one in Miami. The customer expects more and more interesting models from us, but also experiences like our Masterclasses, and services like AP Coverage, our insurance service'. Finally, with regard to the second-wrist market, which in recent years has seen the direct entry of a number of important brands, Ilaria Resta closes by anticipating: \"Towards the summer there could be news in this regard."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "medium",
+      "reasoning": "The article date and passage state that AP controls most distribution through its boutiques and AP Houses.",
+      "sources": [
+        {
+          "url": "https://www.businessoffashion.com/articles/luxury/audemars-piguet-chief-comes-out-swinging/",
+          "title": "Audemars Piguet Chief Comes Out Swinging | BoF",
+          "excerpts": [
+            "23 September 2025",
+            "Audemars Piguet now controls most of its distribution, selling direct-to-consumer through its boutiques and what it calls AP Houses, private lounge-style spaces in cities such as London, New York and Milan."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "medium",
+      "reasoning": "The report date and passage state the three-to-five-year distribution-control goal.",
+      "sources": [
+        {
+          "url": "https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html",
+          "title": "Swiss watchmaker Audemars Piguet to boost revenue by taking sales inhouse",
+          "excerpts": [
+            "6 September 2018",
+            "* [UHR.SW](https://uk.finance.yahoo.com/quote/UHR.SW/ \"UHR.SW\")",
+            "By Silke Koltrowitz",
+            "ZURICH (Reuters) - Swiss watch brand Audemars Piguet wants to totally control the distribution of its luxury watches, cutting out third-party multibrand retailers, within three to five years, its head told Reuters, adding the integration would boost sales.",
+            "\"We'll accelerate the consolidation process to arrive at a totally integrated retail network,\" Chief Executive Francois-Henry Bennahmias said in reply to emailed questions. \"That should happen within three to five years."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.3",
+      "confidence": "medium",
+      "reasoning": "The 2018 report date and passage describe the inventory, markup and customer-data benefits of direct sales for brands.",
+      "sources": [
+        {
+          "url": "https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html",
+          "title": "Swiss watchmaker Audemars Piguet to boost revenue by taking sales inhouse",
+          "excerpts": [
+            "6 September 2018",
+            "Selling watches directly to customers allows brands to capture the retailer's high mark up, better manage inventory levels and gather data on end customers."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.0",
+      "confidence": "medium",
+      "reasoning": "The source says AP controls most distribution but does not quantify direct versus partner channels or establish when every multibrand outlet was removed.",
+      "sources": [
+        {
+          "url": "https://www.businessoffashion.com/articles/luxury/audemars-piguet-chief-comes-out-swinging/",
+          "title": "Audemars Piguet Chief Comes Out Swinging | BoF",
+          "excerpts": [
+            "Audemars Piguet now controls most of its distribution, selling direct-to-consumer through its boutiques and what it calls AP Houses, private lounge-style spaces in cities such as London, New York and Milan."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.1",
+      "confidence": "medium",
+      "reasoning": "The article frames the stated benefits as what selling directly allows brands to do, rather than attributing each as AP’s expressly stated purpose.",
+      "sources": [
+        {
+          "url": "https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html",
+          "title": "Swiss watchmaker Audemars Piguet to boost revenue by taking sales inhouse",
+          "excerpts": [
+            "Selling watches directly to customers allows brands to capture the retailer's high mark up, better manage inventory levels and gather data on end customers."
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "verdict": "holds",
+    "answer": "The historical claim holds: Reuters reported the 2018 goal, and in February 2026 Audemars Piguet's CEO said the company would focus even more strongly on directly controlling its retail channel. However, sources describe it as controlling most distribution and do not establish that every third-party multibrand outlet was removed.",
+    "currentStatement": "Audemars Piguet set out in 2018 to integrate its retail network within 3-5 years to keep the retailer margin, control stock and own buyer data.",
+    "asOfDate": "2026-02-17",
+    "items": [
+      {
+        "statement": "In February 2026, Audemars Piguet's CEO said the company would focus even more strongly on directly controlling its retail channel.",
+        "date": "2026-02-17",
+        "sourceUrl": "https://en.ilsole24ore.com/art/audemars-piguet-revamps-boutique-watches-AI53L0SB",
+        "excerpt": "the aim is to focus even more strongly on this winning business model, which for us is directly controlling our retail channel."
+      },
+      {
+        "statement": "In September 2025, Business of Fashion reported that Audemars Piguet controlled most of its distribution through boutiques and AP Houses.",
+        "date": "2025-09-23",
+        "sourceUrl": "https://www.businessoffashion.com/articles/luxury/audemars-piguet-chief-comes-out-swinging/",
+        "excerpt": "Audemars Piguet now controls most of its distribution, selling direct-to-consumer through its boutiques and what it calls AP Houses"
+      },
+      {
+        "statement": "Reuters reported that Audemars Piguet aimed to totally control watch distribution and cut out third-party multibrand retailers within three to five years.",
+        "date": "2018-09-06",
+        "sourceUrl": "https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html",
+        "excerpt": "wants to totally control the distribution of its luxury watches, cutting out third-party multibrand retailers, within three to five years"
+      },
+      {
+        "statement": "The 2018 Reuters report said direct sales let watch brands capture retailer markup, manage inventory and gather end-customer data.",
+        "date": "2018-09-06",
+        "sourceUrl": "https://uk.finance.yahoo.com/news/swiss-watchmaker-audemars-piguet-boost-revenue-taking-sales-133221147--finance.html",
+        "excerpt": "Selling watches directly to customers allows brands to capture the retailer's high mark up, better manage inventory levels and gather data on end customers."
+      }
+    ],
+    "unresolved": [
+      "The exact share of distribution handled directly versus by partners, and whether every multibrand outlet had been removed by the promised deadline, could not be established.",
+      "Reuters described margin, inventory and customer-data benefits as general advantages of direct sales, rather than explicitly attributing all three as Audemars Piguet's own stated motives."
+    ]
+  }
+}

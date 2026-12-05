@@ -24,6 +24,7 @@ const STATUS_LABEL: Record<StatusView, string> = { pending: proposalStatus('pend
 
 export const metadata: Metadata = { title: item.label };
 
+const watchEntryId = (payload: unknown) => ((payload ?? {}) as { entry?: { id?: string } }).entry?.id ?? null;
 type OutreachOwner = { clientId: string; name: string; channel?: string; draft?: string };
 
 function panelData(found: NonNullable<Awaited<ReturnType<typeof getProposal>>>, blocked: string | null): ProposalPanelData {
@@ -56,6 +57,7 @@ function panelData(found: NonNullable<Awaited<ReturnType<typeof getProposal>>>, 
       ...(staff ? [{ href: `/team/${staff.id}`, label: staff.name }] : []),
       ...(door ? [{ href: `/transition/${door.id}`, label: door.name }] : []),
       ...(client ? [{ href: `/clients/${client.id}`, label: `${client.firstName} ${client.lastName}` }] : []),
+      ...(p.agent === 'assumption_watch' && watchEntryId(p.payload) ? [{ href: `/assumptions#${watchEntryId(p.payload)}`, label: `${watchEntryId(p.payload)} in the register` }] : []),
     ],
     rejectReasons: portal.rejectReasons.map((r) => ({ value: r, label: rejectReason(r).label })),
   };
@@ -125,28 +127,29 @@ export default async function AgentsPage({ searchParams }: { searchParams: Searc
           tabs={STATUSES.map((s) => ({ id: s, label: STATUS_LABEL[s], href: query({ status: s }), count: count(tabCount[s]) }))}
         />
         {groups.map((g) => (
-          <Card
-            key={g.id}
-            title={agent(g.id).label}
-            aside={`${count(g.pending)} awaiting · ${count(g.all - g.pending)} decided${g.stated ? ` · ${usd(g.impactUsd)} in this list` : ''}`}
-            flush
-          >
-            {g.proposals.length === 0 ? (
-              <EmptyState>
-                {view === 'pending'
-                  ? `Nothing from the ${agent(g.id).label.toLowerCase()} is awaiting a decision in ${scope}.`
-                  : `No ${view === 'decided' ? 'decided ' : ''}proposals from the ${agent(g.id).label.toLowerCase()} in ${scope}.`}
-              </EmptyState>
-            ) : (
-              <ProposalTable
-                caption={`${agent(g.id).label}: ${STATUS_LABEL[view].toLowerCase()}, by impact then confidence`}
-                proposals={g.proposals}
-                showAgent={false}
-                showRegion={!region}
-                hrefOf={(id) => query({ p: id })}
-              />
-            )}
-          </Card>
+          <div key={g.id} id={g.id} className="scroll-mt-4">
+            <Card
+              title={agent(g.id).label}
+              aside={`${count(g.pending)} awaiting · ${count(g.all - g.pending)} decided${g.stated ? ` · ${usd(g.impactUsd)} in this list` : ''}`}
+              flush
+            >
+              {g.proposals.length === 0 ? (
+                <EmptyState>
+                  {view === 'pending'
+                    ? `Nothing from the ${agent(g.id).label.toLowerCase()} is awaiting a decision in ${scope}.`
+                    : `No ${view === 'decided' ? 'decided ' : ''}proposals from the ${agent(g.id).label.toLowerCase()} in ${scope}.`}
+                </EmptyState>
+              ) : (
+                <ProposalTable
+                  caption={`${agent(g.id).label}: ${STATUS_LABEL[view].toLowerCase()}, by impact then confidence`}
+                  proposals={g.proposals}
+                  showAgent={false}
+                  showRegion={!region}
+                  hrefOf={(id) => query({ p: id })}
+                />
+              )}
+            </Card>
+          </div>
         ))}
       </div>
       {open ? <ProposalPanel key={open.proposal.id} data={panelData(open, decisionBlock(persona, open.proposal))} /> : null}

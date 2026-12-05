@@ -1,0 +1,388 @@
+{
+  "kind": "assumption_watch",
+  "taskId": "WATCH-FCT-07",
+  "topic": "FCT-07 US tariff",
+  "question": "Does this statement still hold as of today? Statement: 39% on Swiss goods from August 2025, cut to 15% under the November 2025 deal. Originally sourced from https://www.swissinfo.ch/eng/us-to-cut-tariffs-on-swiss-goods-to-15%25-in-breakthrough-deal/90335392 as of 2025-11-14. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.",
+  "links": [
+    "FCT-07"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_177ca4c7c39841d5b142d1b3b41e8091",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T16:02:10.248Z",
+  "input": "Does this statement still hold as of today? Statement: 39% on Swiss goods from August 2025, cut to 15% under the November 2025 deal. Originally sourced from https://www.swissinfo.ch/eng/us-to-cut-tariffs-on-swiss-goods-to-15%25-in-breakthrough-deal/90335392 as of 2025-11-14. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "high",
+      "reasoning": "The Federal Register issue heading explicitly dates this latest tariff notice to December 3, 2026.",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24547.htm",
+          "title": "Federal Register, Volume 91 Issue 231 (Thursday, December 3, 2026)",
+          "excerpts": [
+            "```",
+            "[Federal Register Volume 91, Number 231 (Thursday, December 3, 2026)]",
+            "[Notices]",
+            "[Pages 79348-79456]",
+            "From the Federal Register Online via the Government Publishing Office [ [www.gpo.gov](http://www.gpo.gov/) ]",
+            "[FR Doc No: 2026-24547]",
+            "[[Page 79347]]",
+            "Vol. 91",
+            "Thursday,",
+            "No. 231",
+            "December 3, 2026"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "verdict",
+      "confidence": "medium",
+      "reasoning": "The November 2025 source confirms the 39%-to-15% reduction as a historical announcement. SECO later states that the general total tariff became 12.5% in July 2026, and the December 2026 Federal Register describes a further tariff as proposed and still subject to public comment; therefore the historical statement no longer describes the current general rate.",
+      "sources": [
+        {
+          "url": "https://www.swissinfo.ch/eng/us-to-cut-tariffs-on-swiss-goods-to-15%25-in-breakthrough-deal/90335392",
+          "title": "US Agrees to Cut Swiss Tariffs to 15% After Investment Pledge - SWI swissinfo.ch",
+          "excerpts": [
+            "This content was published on November 14, 2025 - 19:04",
+            "6 minutes",
+            "(Bloomberg) — The US and Switzerland reached a preliminary trade agreement to lower tariffs on many Swiss goods including watches from 39% to 15%, in a measure of relief for the country’s beleaguered exporters.",
+            "The pending deal brings respite to Switzerland, which was hit by the highest levy the Trump administration imposed on any developed country. US Trade Representative Jamieson Greer announced the deal earlier in a television interview.",
+            "Swiss officials had been engaged in intense diplomacy since the higher rate was announced in August, pushing to get a better deal. Bloomberg News reported on Monday that Switzerland and the US were moving close to a 15% rate."
+          ]
+        },
+        {
+          "url": "https://www.seco.admin.ch/en/swiss-us-trade-relations",
+          "title": "Swiss-US trade relations",
+          "excerpts": [
+            "The legal basis for the additional 10% tariff on top of the MFN duty under Section 122 of the Trade Act of 1974 expired on 24 July 2026. On 23 July 2026, the US announced that this would be replaced by tariffs arising from the Section 301 investigation into trade in goods produced using forced labour.",
+            "This means that an additional Section 301 duty will generally apply to Swiss imports to the US as of 24 July 2026, bringing the total US tariff on Swiss goods to 12.5%. If the MFN duty is already 12.5% or higher, only the MFN duty is levied. Numerous product categories are exempt from the new additional tariffs."
+          ]
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24547.htm",
+          "title": "Federal Register, Volume 91 Issue 231 (Thursday, December 3, 2026)",
+          "excerpts": [
+            "Representative proposes that appropriate action include additional ",
+            "duties on all products of Switzerland, except as provided in this ",
+            "notice (Notice). USTR seeks public comment on the proposed action in ",
+            "the investigation and will hold a public hearing in connection with the ",
+            "proposal.",
+            "DATES: ",
+            "    January 5, 2027: To be assured of consideration, submit requests to ",
+            "appear at the hearings, along with a summary of the testimony, by this ",
+            "date.",
+            "    January 5, 2027: Submit written comments by this date.",
+            "    Pursuant to Sections 301(b) and (c), the Trade Representative ",
+            "proposes to determine that action is appropriate and that appropriate ",
+            "action to obtain the elimination of the acts, policies, and practices ",
+            "includes considering to apply on all goods of Switzerland tariffs of up ",
+            "to 15 percent, net of MFN rates and existing Section 301 tariffs, with ",
+            "exemptions for certain goods identified below.",
+            "    This proposal accounts for duties applied under other, existing ",
+            "Section 301 actions; duties applied under other, existing Section 232 ",
+            "actions listed below; ongoing consultations with Switzerland on matters ",
+            "at issue in these investigations; and commitments relevant to certain ",
+            "acts, policies, and practices addressed in the United States-",
+            "Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and ",
+            "Balanced Trade (Framework Agreement).\\2\\ Alternatively, should the ",
+            "Trade Representative find that ongoing consultations and existing ",
+            "commitments are unsatisfactory, the Trade Representative proposes to ",
+            "consider applying a tariff of up to 20 percent, net of existing Section ",
+            "301 tariffs, on all products of Switzerland, with exemptions for ",
+            "certain goods identified below. The Trade Representative invites ",
+            "comments on the proposed action and the tariff rate to be applied."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The dated November report supports the historical 39%-to-15% announcement. SECO gives the later 12.5% general total and its MFN and product-exemption qualifications, while the newer Federal Register notice labels a further rate as a proposal and sets a future comment and hearing process.",
+      "sources": [
+        {
+          "url": "https://www.swissinfo.ch/eng/us-to-cut-tariffs-on-swiss-goods-to-15%25-in-breakthrough-deal/90335392",
+          "title": "US Agrees to Cut Swiss Tariffs to 15% After Investment Pledge - SWI swissinfo.ch",
+          "excerpts": [
+            "This content was published on November 14, 2025 - 19:04",
+            "6 minutes",
+            "(Bloomberg) — The US and Switzerland reached a preliminary trade agreement to lower tariffs on many Swiss goods including watches from 39% to 15%, in a measure of relief for the country’s beleaguered exporters.",
+            "The pending deal brings respite to Switzerland, which was hit by the highest levy the Trump administration imposed on any developed country. US Trade Representative Jamieson Greer announced the deal earlier in a television interview.",
+            "Swiss officials had been engaged in intense diplomacy since the higher rate was announced in August, pushing to get a better deal. Bloomberg News reported on Monday that Switzerland and the US were moving close to a 15% rate."
+          ]
+        },
+        {
+          "url": "https://www.seco.admin.ch/en/swiss-us-trade-relations",
+          "title": "Swiss-US trade relations",
+          "excerpts": [
+            "The legal basis for the additional 10% tariff on top of the MFN duty under Section 122 of the Trade Act of 1974 expired on 24 July 2026. On 23 July 2026, the US announced that this would be replaced by tariffs arising from the Section 301 investigation into trade in goods produced using forced labour.",
+            "This means that an additional Section 301 duty will generally apply to Swiss imports to the US as of 24 July 2026, bringing the total US tariff on Swiss goods to 12.5%. If the MFN duty is already 12.5% or higher, only the MFN duty is levied. Numerous product categories are exempt from the new additional tariffs."
+          ]
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24547.htm",
+          "title": "Federal Register, Volume 91 Issue 231 (Thursday, December 3, 2026)",
+          "excerpts": [
+            "Representative proposes that appropriate action include additional ",
+            "duties on all products of Switzerland, except as provided in this ",
+            "notice (Notice). USTR seeks public comment on the proposed action in ",
+            "the investigation and will hold a public hearing in connection with the ",
+            "proposal.",
+            "DATES: ",
+            "    January 5, 2027: To be assured of consideration, submit requests to ",
+            "appear at the hearings, along with a summary of the testimony, by this ",
+            "date.",
+            "    January 5, 2027: Submit written comments by this date.",
+            "    Pursuant to Sections 301(b) and (c), the Trade Representative ",
+            "proposes to determine that action is appropriate and that appropriate ",
+            "action to obtain the elimination of the acts, policies, and practices ",
+            "includes considering to apply on all goods of Switzerland tariffs of up ",
+            "to 15 percent, net of MFN rates and existing Section 301 tariffs, with ",
+            "exemptions for certain goods identified below.",
+            "    This proposal accounts for duties applied under other, existing ",
+            "Section 301 actions; duties applied under other, existing Section 232 ",
+            "actions listed below; ongoing consultations with Switzerland on matters ",
+            "at issue in these investigations; and commitments relevant to certain ",
+            "acts, policies, and practices addressed in the United States-",
+            "Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and ",
+            "Balanced Trade (Framework Agreement).\\2\\ Alternatively, should the ",
+            "Trade Representative find that ongoing consultations and existing ",
+            "commitments are unsatisfactory, the Trade Representative proposes to ",
+            "consider applying a tariff of up to 20 percent, net of existing Section ",
+            "301 tariffs, on all products of Switzerland, with exemptions for ",
+            "certain goods identified below. The Trade Representative invites ",
+            "comments on the proposed action and the tariff rate to be applied."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "currentStatement",
+      "confidence": "medium",
+      "reasoning": "The November source supports the old framework-rate statement; the Swiss government page specifies the later 12.5% general tariff from July 24, 2026, with qualifications. The December notice supports that a subsequent possible increase remained proposed rather than a final effective rate.",
+      "sources": [
+        {
+          "url": "https://www.swissinfo.ch/eng/us-to-cut-tariffs-on-swiss-goods-to-15%25-in-breakthrough-deal/90335392",
+          "title": "US Agrees to Cut Swiss Tariffs to 15% After Investment Pledge - SWI swissinfo.ch",
+          "excerpts": [
+            "This content was published on November 14, 2025 - 19:04",
+            "6 minutes",
+            "(Bloomberg) — The US and Switzerland reached a preliminary trade agreement to lower tariffs on many Swiss goods including watches from 39% to 15%, in a measure of relief for the country’s beleaguered exporters.",
+            "The pending deal brings respite to Switzerland, which was hit by the highest levy the Trump administration imposed on any developed country. US Trade Representative Jamieson Greer announced the deal earlier in a television interview.",
+            "Swiss officials had been engaged in intense diplomacy since the higher rate was announced in August, pushing to get a better deal. Bloomberg News reported on Monday that Switzerland and the US were moving close to a 15% rate."
+          ]
+        },
+        {
+          "url": "https://www.seco.admin.ch/en/swiss-us-trade-relations",
+          "title": "Swiss-US trade relations",
+          "excerpts": [
+            "The legal basis for the additional 10% tariff on top of the MFN duty under Section 122 of the Trade Act of 1974 expired on 24 July 2026. On 23 July 2026, the US announced that this would be replaced by tariffs arising from the Section 301 investigation into trade in goods produced using forced labour.",
+            "This means that an additional Section 301 duty will generally apply to Swiss imports to the US as of 24 July 2026, bringing the total US tariff on Swiss goods to 12.5%. If the MFN duty is already 12.5% or higher, only the MFN duty is levied. Numerous product categories are exempt from the new additional tariffs."
+          ]
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24547.htm",
+          "title": "Federal Register, Volume 91 Issue 231 (Thursday, December 3, 2026)",
+          "excerpts": [
+            "Representative proposes that appropriate action include additional ",
+            "duties on all products of Switzerland, except as provided in this ",
+            "notice (Notice). USTR seeks public comment on the proposed action in ",
+            "the investigation and will hold a public hearing in connection with the ",
+            "proposal.",
+            "DATES: ",
+            "    January 5, 2027: To be assured of consideration, submit requests to ",
+            "appear at the hearings, along with a summary of the testimony, by this ",
+            "date.",
+            "    January 5, 2027: Submit written comments by this date.",
+            "    Pursuant to Sections 301(b) and (c), the Trade Representative ",
+            "proposes to determine that action is appropriate and that appropriate ",
+            "action to obtain the elimination of the acts, policies, and practices ",
+            "includes considering to apply on all goods of Switzerland tariffs of up ",
+            "to 15 percent, net of MFN rates and existing Section 301 tariffs, with ",
+            "exemptions for certain goods identified below.",
+            "    This proposal accounts for duties applied under other, existing ",
+            "Section 301 actions; duties applied under other, existing Section 232 ",
+            "actions listed below; ongoing consultations with Switzerland on matters ",
+            "at issue in these investigations; and commitments relevant to certain ",
+            "acts, policies, and practices addressed in the United States-",
+            "Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and ",
+            "Balanced Trade (Framework Agreement).\\2\\ Alternatively, should the ",
+            "Trade Representative find that ongoing consultations and existing ",
+            "commitments are unsatisfactory, the Trade Representative proposes to ",
+            "consider applying a tariff of up to 20 percent, net of existing Section ",
+            "301 tariffs, on all products of Switzerland, with exemptions for ",
+            "certain goods identified below. The Trade Representative invites ",
+            "comments on the proposed action and the tariff rate to be applied."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "The listed dated items are directly supported respectively by the December 2026 proposed-action notice, SECO’s tariff update effective July 24, 2026, and the November 14, 2025 report of the preliminary agreement.",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24547.htm",
+          "title": "Federal Register, Volume 91 Issue 231 (Thursday, December 3, 2026)",
+          "excerpts": [
+            "Representative proposes that appropriate action include additional ",
+            "duties on all products of Switzerland, except as provided in this ",
+            "notice (Notice). USTR seeks public comment on the proposed action in ",
+            "the investigation and will hold a public hearing in connection with the ",
+            "proposal.",
+            "DATES: ",
+            "    January 5, 2027: To be assured of consideration, submit requests to ",
+            "appear at the hearings, along with a summary of the testimony, by this ",
+            "date.",
+            "    January 5, 2027: Submit written comments by this date.",
+            "    Pursuant to Sections 301(b) and (c), the Trade Representative ",
+            "proposes to determine that action is appropriate and that appropriate ",
+            "action to obtain the elimination of the acts, policies, and practices ",
+            "includes considering to apply on all goods of Switzerland tariffs of up ",
+            "to 15 percent, net of MFN rates and existing Section 301 tariffs, with ",
+            "exemptions for certain goods identified below.",
+            "    This proposal accounts for duties applied under other, existing ",
+            "Section 301 actions; duties applied under other, existing Section 232 ",
+            "actions listed below; ongoing consultations with Switzerland on matters ",
+            "at issue in these investigations; and commitments relevant to certain ",
+            "acts, policies, and practices addressed in the United States-",
+            "Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and ",
+            "Balanced Trade (Framework Agreement).\\2\\ Alternatively, should the ",
+            "Trade Representative find that ongoing consultations and existing ",
+            "commitments are unsatisfactory, the Trade Representative proposes to ",
+            "consider applying a tariff of up to 20 percent, net of existing Section ",
+            "301 tariffs, on all products of Switzerland, with exemptions for ",
+            "certain goods identified below. The Trade Representative invites ",
+            "comments on the proposed action and the tariff rate to be applied."
+          ]
+        },
+        {
+          "url": "https://www.seco.admin.ch/en/swiss-us-trade-relations",
+          "title": "Swiss-US trade relations",
+          "excerpts": [
+            "The legal basis for the additional 10% tariff on top of the MFN duty under Section 122 of the Trade Act of 1974 expired on 24 July 2026. On 23 July 2026, the US announced that this would be replaced by tariffs arising from the Section 301 investigation into trade in goods produced using forced labour.",
+            "This means that an additional Section 301 duty will generally apply to Swiss imports to the US as of 24 July 2026, bringing the total US tariff on Swiss goods to 12.5%. If the MFN duty is already 12.5% or higher, only the MFN duty is levied. Numerous product categories are exempt from the new additional tariffs."
+          ]
+        },
+        {
+          "url": "https://www.swissinfo.ch/eng/us-to-cut-tariffs-on-swiss-goods-to-15%25-in-breakthrough-deal/90335392",
+          "title": "US Agrees to Cut Swiss Tariffs to 15% After Investment Pledge - SWI swissinfo.ch",
+          "excerpts": [
+            "This content was published on November 14, 2025 - 19:04",
+            "6 minutes",
+            "(Bloomberg) — The US and Switzerland reached a preliminary trade agreement to lower tariffs on many Swiss goods including watches from 39% to 15%, in a measure of relief for the country’s beleaguered exporters.",
+            "The pending deal brings respite to Switzerland, which was hit by the highest levy the Trump administration imposed on any developed country. US Trade Representative Jamieson Greer announced the deal earlier in a television interview.",
+            "Swiss officials had been engaged in intense diplomacy since the higher rate was announced in August, pushing to get a better deal. Bloomberg News reported on Monday that Switzerland and the US were moving close to a 15% rate."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "high",
+      "reasoning": "The Federal Register states that USTR proposes tariffs up to 15% net of MFN and existing Section 301 rates, and its notice lays out a public-comment and hearing process.",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24547.htm",
+          "title": "Federal Register, Volume 91 Issue 231 (Thursday, December 3, 2026)",
+          "excerpts": [
+            "Representative proposes that appropriate action include additional ",
+            "duties on all products of Switzerland, except as provided in this ",
+            "notice (Notice). USTR seeks public comment on the proposed action in ",
+            "the investigation and will hold a public hearing in connection with the ",
+            "proposal.",
+            "DATES: ",
+            "    January 5, 2027: To be assured of consideration, submit requests to ",
+            "appear at the hearings, along with a summary of the testimony, by this ",
+            "date.",
+            "    January 5, 2027: Submit written comments by this date.",
+            "    Pursuant to Sections 301(b) and (c), the Trade Representative ",
+            "proposes to determine that action is appropriate and that appropriate ",
+            "action to obtain the elimination of the acts, policies, and practices ",
+            "includes considering to apply on all goods of Switzerland tariffs of up ",
+            "to 15 percent, net of MFN rates and existing Section 301 tariffs, with ",
+            "exemptions for certain goods identified below.",
+            "    This proposal accounts for duties applied under other, existing ",
+            "Section 301 actions; duties applied under other, existing Section 232 ",
+            "actions listed below; ongoing consultations with Switzerland on matters ",
+            "at issue in these investigations; and commitments relevant to certain ",
+            "acts, policies, and practices addressed in the United States-",
+            "Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and ",
+            "Balanced Trade (Framework Agreement).\\2\\ Alternatively, should the ",
+            "Trade Representative find that ongoing consultations and existing ",
+            "commitments are unsatisfactory, the Trade Representative proposes to ",
+            "consider applying a tariff of up to 20 percent, net of existing Section ",
+            "301 tariffs, on all products of Switzerland, with exemptions for ",
+            "certain goods identified below. The Trade Representative invites ",
+            "comments on the proposed action and the tariff rate to be applied."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "high",
+      "reasoning": "SECO directly states the 12.5% total tariff generally applicable from July 24, 2026, and specifies the MFN threshold and product exemptions.",
+      "sources": [
+        {
+          "url": "https://www.seco.admin.ch/en/swiss-us-trade-relations",
+          "title": "Swiss-US trade relations",
+          "excerpts": [
+            "The legal basis for the additional 10% tariff on top of the MFN duty under Section 122 of the Trade Act of 1974 expired on 24 July 2026. On 23 July 2026, the US announced that this would be replaced by tariffs arising from the Section 301 investigation into trade in goods produced using forced labour.",
+            "This means that an additional Section 301 duty will generally apply to Swiss imports to the US as of 24 July 2026, bringing the total US tariff on Swiss goods to 12.5%. If the MFN duty is already 12.5% or higher, only the MFN duty is levied. Numerous product categories are exempt from the new additional tariffs."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "high",
+      "reasoning": "The November 14, 2025 report states that the preliminary agreement lowered tariffs on many Swiss goods from 39% to 15% and notes the higher rate had been announced in August.",
+      "sources": [
+        {
+          "url": "https://www.swissinfo.ch/eng/us-to-cut-tariffs-on-swiss-goods-to-15%25-in-breakthrough-deal/90335392",
+          "title": "US Agrees to Cut Swiss Tariffs to 15% After Investment Pledge - SWI swissinfo.ch",
+          "excerpts": [
+            "This content was published on November 14, 2025 - 19:04",
+            "6 minutes",
+            "(Bloomberg) — The US and Switzerland reached a preliminary trade agreement to lower tariffs on many Swiss goods including watches from 39% to 15%, in a measure of relief for the country’s beleaguered exporters.",
+            "The pending deal brings respite to Switzerland, which was hit by the highest levy the Trump administration imposed on any developed country. US Trade Representative Jamieson Greer announced the deal earlier in a television interview.",
+            "Swiss officials had been engaged in intense diplomacy since the higher rate was announced in August, pushing to get a better deal. Bloomberg News reported on Monday that Switzerland and the US were moving close to a 15% rate."
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "verdict": "changed",
+    "answer": "The historical 39%-to-15% account was accurate for the November 14, 2025 announcement, but the general rate changed: SECO says it became 12.5% from July 24, 2026, with MFN-only treatment where that rate is already at least 12.5% and product exemptions. On December 3, 2026, USTR was proposing tariffs of up to 15% net of MFN and existing Section 301 tariffs; the notice was still seeking comments and scheduling a hearing, so this was not a final replacement rate.",
+    "currentStatement": "The November 2025 announcement cut the 39% tariff to a 15% framework rate, but the general U.S. tariff on Swiss goods became 12.5% on July 24, 2026, subject to MFN rates and product exemptions, while a later USTR proposal of up to 15% remained under consideration as of December 3, 2026.",
+    "asOfDate": "2026-12-03",
+    "items": [
+      {
+        "statement": "On December 3, 2026, USTR proposed tariffs of up to 15% on Swiss goods, net of MFN rates and existing Section 301 tariffs.",
+        "date": "2026-12-03",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24547.htm",
+        "excerpt": "includes considering to apply on all goods of Switzerland tariffs of up to 15 percent, net of MFN rates and existing Section 301 tariffs"
+      },
+      {
+        "statement": "From July 24, 2026, the general total U.S. tariff on Swiss goods was 12.5%, except where MFN duty was already at least 12.5% or an exemption applied.",
+        "date": "2026-07-24",
+        "sourceUrl": "https://www.seco.admin.ch/en/swiss-us-trade-relations",
+        "excerpt": "bringing the total US tariff on Swiss goods to 12.5%. If the MFN duty is already 12.5% or higher, only the MFN duty is levied."
+      },
+      {
+        "statement": "On November 14, 2025, a preliminary U.S.-Swiss agreement lowered tariffs on many Swiss goods from 39% to 15%; the 39% rate had been announced in August.",
+        "date": "2025-11-14",
+        "sourceUrl": "https://www.swissinfo.ch/eng/us-to-cut-tariffs-on-swiss-goods-to-15%25-in-breakthrough-deal/90335392",
+        "excerpt": "lower tariffs on many Swiss goods including watches from 39% to 15%"
+      }
+    ],
+    "unresolved": []
+  }
+}

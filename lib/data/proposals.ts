@@ -92,6 +92,8 @@ export function approvalEffect(p: { agent: string; payload: unknown }): string {
       return 'The pairing starts today: it is added to the person\u2019s activity and their coaching plan runs from this date.';
     case 'service_coverage':
       return 'The decision is recorded on the door. Its status changes to service partner when the door exits.';
+    case 'assumption_watch':
+      return 'The register update is accepted and recorded in the audit trail. Nothing edits the register: a person changes config/assumptions.json.';
     case 'wave_gate':
       return 'The decision is recorded against the wave gate. Exit dates are part of the scenario and are not changed here.';
     default:
@@ -287,6 +289,7 @@ export async function decideProposal(d: DecisionInput): Promise<DecisionResult> 
           decidedBy: d.decidedBy,
           persona: d.persona.id,
           ...(d.decision === 'approve' ? { effect: approvalEffect(p), draftsLogged: logged, draftsEdited: edited } : {}),
+          ...(d.decision === 'approve' && p.agent === 'assumption_watch' ? { summary: 'Register update accepted' } : {}),
           effects: effects as unknown as Prisma.InputJsonValue,
         },
       },

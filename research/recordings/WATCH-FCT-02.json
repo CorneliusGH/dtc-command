@@ -1,0 +1,189 @@
+{
+  "kind": "assumption_watch",
+  "taskId": "WATCH-FCT-02",
+  "topic": "FCT-02 Global distribution",
+  "question": "Does this statement still hold as of today? Statement: 1,700+ points of sale in about 100 countries, 260+ Tudor boutiques. Originally sourced from https://thehourmarkers.com/articles/tudor-sales-and-growth-plan as of 2024-06-26. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.",
+  "links": [
+    "FCT-02"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_177ca4c7c39841d59f8ad1f4850d5634",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T15:56:26.244Z",
+  "input": "Does this statement still hold as of today? Statement: 1,700+ points of sale in about 100 countries, 260+ Tudor boutiques. Originally sourced from https://thehourmarkers.com/articles/tudor-sales-and-growth-plan as of 2024-06-26. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "high",
+      "reasoning": "The primary retail update dates the Shibuya boutique reopening to November 28, 2026, the newest dated fact used.",
+      "sources": [
+        {
+          "url": "http://prtimes.jp/main/html/rd/p/000000062.000060765.html",
+          "title": "ピンク＆ブルーのフラミンゴが彩る世界初の常設空間へ 「チューダー ブティック 渋谷」が11月28日(土)リニューアルオープン | 日本ロレックス株式会社 TUDORのプレスリリース",
+          "excerpts": [
+            "1926年の創業以来、確固たる品質と先駆性を備えた時計で世界中の挑戦者たちを支えてきたチューダー。渋谷・キャットストリートの「チューダー ブティック 渋谷」が、2026年11月28日(土)、“デアリング コンセプト”を常設ブティックとして世界初導入し、リニューアルオープンいたしました。"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "medium",
+      "reasoning": "The 2024 article supplies the worldwide figures, while the later primary update reports a specific boutique reopening without a revised global count. The recent source therefore does not establish whether the earlier worldwide figures remain current.",
+      "sources": [
+        {
+          "url": "http://prtimes.jp/main/html/rd/p/000000062.000060765.html",
+          "title": "ピンク＆ブルーのフラミンゴが彩る世界初の常設空間へ 「チューダー ブティック 渋谷」が11月28日(土)リニューアルオープン | 日本ロレックス株式会社 TUDORのプレスリリース",
+          "excerpts": [
+            "2026年11月30日 15時44分",
+            "いいね！数を読み込み中です [](https://twitter.com/intent/tweet?text=%E3%83%94%E3%83%B3%E3%82%AF%EF%BC%86%E3%83%96%E3%83%AB%E3%83%BC%E3%81%AE%E3%83%95%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B4%E3%81%8C%E5%BD%A9%E3%82%8B%E4%B8%96%E7%95%8C%E5%88%9D%E3%81%AE%E5%B8%B8%E8%A8%AD%E7%A9%BA%E9%96%93%E3%81%B8%20%E3%80%8C%E3%83%81%E3%83%A5%E3%83%BC%E3%83%80%E3%83%BC%20%E3%83%96%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF%20%E6%B8%8B%E8%B0%B7%E3%80%8D%E3%81%8C11%E6%9C%8828%E6%97%A5\\(%E5%9C%9F\\)%E3%83%AA%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%AB%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3&url=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html&via=PRTIMES_JP) [](https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html) [](https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html) [](http://prtimes.jp/im/action.php?run=html&page=releaseimage&company_id=60765&release_id=62)",
+            "1926年の創業以来、確固たる品質と先駆性を備えた時計で世界中の挑戦者たちを支えてきたチューダー。渋谷・キャットストリートの「チューダー ブティック 渋谷」が、2026年11月28日(土)、“デアリング コンセプト”を常設ブティックとして世界初導入し、リニューアルオープンいたしました。"
+          ]
+        },
+        {
+          "url": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+          "title": "Tudor Turnaround: Doubling Sales & Stellar Growth Trajectory",
+          "excerpts": [
+            "26 Jun 2024 | ... Fueled by an insatiable demand for its wares, Tudor has rapidly expanded its global footprint, with its timepieces now gracing the showcases of over 1,700 retail locations across 100 countries, including more than 260 dedicated Tudor boutiques."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "verdict",
+      "confidence": "medium",
+      "reasoning": "The dated 2024 report supports the original figures. The latest relevant primary update documents a local reopening but gives no replacement global totals, so the evidence neither verifies continued accuracy nor demonstrates a different total.",
+      "sources": [
+        {
+          "url": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+          "title": "Tudor Turnaround: Doubling Sales & Stellar Growth Trajectory",
+          "excerpts": [
+            "26 Jun 2024 | ... Fueled by an insatiable demand for its wares, Tudor has rapidly expanded its global footprint, with its timepieces now gracing the showcases of over 1,700 retail locations across 100 countries, including more than 260 dedicated Tudor boutiques."
+          ]
+        },
+        {
+          "url": "http://prtimes.jp/main/html/rd/p/000000062.000060765.html",
+          "title": "ピンク＆ブルーのフラミンゴが彩る世界初の常設空間へ 「チューダー ブティック 渋谷」が11月28日(土)リニューアルオープン | 日本ロレックス株式会社 TUDORのプレスリリース",
+          "excerpts": [
+            "2026年11月30日 15時44分",
+            "いいね！数を読み込み中です [](https://twitter.com/intent/tweet?text=%E3%83%94%E3%83%B3%E3%82%AF%EF%BC%86%E3%83%96%E3%83%AB%E3%83%BC%E3%81%AE%E3%83%95%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B4%E3%81%8C%E5%BD%A9%E3%82%8B%E4%B8%96%E7%95%8C%E5%88%9D%E3%81%AE%E5%B8%B8%E8%A8%AD%E7%A9%BA%E9%96%93%E3%81%B8%20%E3%80%8C%E3%83%81%E3%83%A5%E3%83%BC%E3%83%80%E3%83%BC%20%E3%83%96%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF%20%E6%B8%8B%E8%B0%B7%E3%80%8D%E3%81%8C11%E6%9C%8828%E6%97%A5\\(%E5%9C%9F\\)%E3%83%AA%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%AB%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3&url=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html&via=PRTIMES_JP) [](https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html) [](https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html) [](http://prtimes.jp/im/action.php?run=html&page=releaseimage&company_id=60765&release_id=62)",
+            "1926年の創業以来、確固たる品質と先駆性を備えた時計で世界中の挑戦者たちを支えてきたチューダー。渋谷・キャットストリートの「チューダー ブティック 渋谷」が、2026年11月28日(土)、“デアリング コンセプト”を常設ブティックとして世界初導入し、リニューアルオープンいたしました。"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The first source states the 2024 figures and the later primary source dates a Shibuya reopening to November 28, 2026, but that update does not state revised worldwide totals.",
+      "sources": [
+        {
+          "url": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+          "title": "Tudor Turnaround: Doubling Sales & Stellar Growth Trajectory",
+          "excerpts": [
+            "26 Jun 2024 | ... Fueled by an insatiable demand for its wares, Tudor has rapidly expanded its global footprint, with its timepieces now gracing the showcases of over 1,700 retail locations across 100 countries, including more than 260 dedicated Tudor boutiques."
+          ]
+        },
+        {
+          "url": "http://prtimes.jp/main/html/rd/p/000000062.000060765.html",
+          "title": "ピンク＆ブルーのフラミンゴが彩る世界初の常設空間へ 「チューダー ブティック 渋谷」が11月28日(土)リニューアルオープン | 日本ロレックス株式会社 TUDORのプレスリリース",
+          "excerpts": [
+            "2026年11月30日 15時44分",
+            "いいね！数を読み込み中です [](https://twitter.com/intent/tweet?text=%E3%83%94%E3%83%B3%E3%82%AF%EF%BC%86%E3%83%96%E3%83%AB%E3%83%BC%E3%81%AE%E3%83%95%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B4%E3%81%8C%E5%BD%A9%E3%82%8B%E4%B8%96%E7%95%8C%E5%88%9D%E3%81%AE%E5%B8%B8%E8%A8%AD%E7%A9%BA%E9%96%93%E3%81%B8%20%E3%80%8C%E3%83%81%E3%83%A5%E3%83%BC%E3%83%80%E3%83%BC%20%E3%83%96%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF%20%E6%B8%8B%E8%B0%B7%E3%80%8D%E3%81%8C11%E6%9C%8828%E6%97%A5\\(%E5%9C%9F\\)%E3%83%AA%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%AB%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3&url=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html&via=PRTIMES_JP) [](https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html) [](https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html) [](http://prtimes.jp/im/action.php?run=html&page=releaseimage&company_id=60765&release_id=62)",
+            "1926年の創業以来、確固たる品質と先駆性を備えた時計で世界中の挑戦者たちを支えてきたチューダー。渋谷・キャットストリートの「チューダー ブティック 渋谷」が、2026年11月28日(土)、“デアリング コンセプト”を常設ブティックとして世界初導入し、リニューアルオープンいたしました。"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "currentStatement",
+      "confidence": "medium",
+      "reasoning": "The primary update establishes that Shibuya reopened on November 28, 2026. It does not supply current worldwide totals, so the answer limits the current statement accordingly.",
+      "sources": [
+        {
+          "url": "http://prtimes.jp/main/html/rd/p/000000062.000060765.html",
+          "title": "ピンク＆ブルーのフラミンゴが彩る世界初の常設空間へ 「チューダー ブティック 渋谷」が11月28日(土)リニューアルオープン | 日本ロレックス株式会社 TUDORのプレスリリース",
+          "excerpts": [
+            "1926年の創業以来、確固たる品質と先駆性を備えた時計で世界中の挑戦者たちを支えてきたチューダー。渋谷・キャットストリートの「チューダー ブティック 渋谷」が、2026年11月28日(土)、“デアリング コンセプト”を常設ブティックとして世界初導入し、リニューアルオープンいたしました。",
+            "2026年11月30日 15時44分",
+            "いいね！数を読み込み中です [](https://twitter.com/intent/tweet?text=%E3%83%94%E3%83%B3%E3%82%AF%EF%BC%86%E3%83%96%E3%83%AB%E3%83%BC%E3%81%AE%E3%83%95%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B4%E3%81%8C%E5%BD%A9%E3%82%8B%E4%B8%96%E7%95%8C%E5%88%9D%E3%81%AE%E5%B8%B8%E8%A8%AD%E7%A9%BA%E9%96%93%E3%81%B8%20%E3%80%8C%E3%83%81%E3%83%A5%E3%83%BC%E3%83%80%E3%83%BC%20%E3%83%96%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF%20%E6%B8%8B%E8%B0%B7%E3%80%8D%E3%81%8C11%E6%9C%8828%E6%97%A5\\(%E5%9C%9F\\)%E3%83%AA%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%AB%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3&url=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html&via=PRTIMES_JP) [](https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html) [](https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fprtimes.jp%2Fmain%2Fhtml%2Frd%2Fp%2F000000062.000060765.html) [](http://prtimes.jp/im/action.php?run=html&page=releaseimage&company_id=60765&release_id=62)"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "The newer primary update supports the reopening date, while the earlier dated article supports the reported worldwide retail and boutique figures.",
+      "sources": [
+        {
+          "url": "http://prtimes.jp/main/html/rd/p/000000062.000060765.html",
+          "title": "ピンク＆ブルーのフラミンゴが彩る世界初の常設空間へ 「チューダー ブティック 渋谷」が11月28日(土)リニューアルオープン | 日本ロレックス株式会社 TUDORのプレスリリース",
+          "excerpts": [
+            "1926年の創業以来、確固たる品質と先駆性を備えた時計で世界中の挑戦者たちを支えてきたチューダー。渋谷・キャットストリートの「チューダー ブティック 渋谷」が、2026年11月28日(土)、“デアリング コンセプト”を常設ブティックとして世界初導入し、リニューアルオープンいたしました。"
+          ]
+        },
+        {
+          "url": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+          "title": "Tudor Turnaround: Doubling Sales & Stellar Growth Trajectory",
+          "excerpts": [
+            "26 Jun 2024 | ... Fueled by an insatiable demand for its wares, Tudor has rapidly expanded its global footprint, with its timepieces now gracing the showcases of over 1,700 retail locations across 100 countries, including more than 260 dedicated Tudor boutiques."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "high",
+      "reasoning": "The primary update states that the Shibuya boutique reopened on November 28, 2026.",
+      "sources": [
+        {
+          "url": "http://prtimes.jp/main/html/rd/p/000000062.000060765.html",
+          "title": "ピンク＆ブルーのフラミンゴが彩る世界初の常設空間へ 「チューダー ブティック 渋谷」が11月28日(土)リニューアルオープン | 日本ロレックス株式会社 TUDORのプレスリリース",
+          "excerpts": [
+            "1926年の創業以来、確固たる品質と先駆性を備えた時計で世界中の挑戦者たちを支えてきたチューダー。渋谷・キャットストリートの「チューダー ブティック 渋谷」が、2026年11月28日(土)、“デアリング コンセプト”を常設ブティックとして世界初導入し、リニューアルオープンいたしました。"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "medium",
+      "reasoning": "The dated report states the figures of over 1,700 retail locations, 100 countries, and more than 260 dedicated boutiques.",
+      "sources": [
+        {
+          "url": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+          "title": "Tudor Turnaround: Doubling Sales & Stellar Growth Trajectory",
+          "excerpts": [
+            "26 Jun 2024 | ... Fueled by an insatiable demand for its wares, Tudor has rapidly expanded its global footprint, with its timepieces now gracing the showcases of over 1,700 retail locations across 100 countries, including more than 260 dedicated Tudor boutiques."
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "verdict": "cannot_confirm",
+    "answer": "The June 26, 2024 report stated over 1,700 retail locations across 100 countries, including more than 260 boutiques; the latest relevant primary update records a Shibuya boutique reopening on November 28, 2026, but gives no updated worldwide totals. I therefore cannot confirm whether all three figures still hold.",
+    "currentStatement": "The latest relevant update confirms TUDOR Boutique Shibuya reopened on 2026-11-28, but current worldwide totals for points of sale, countries, and dedicated boutiques remain unestablished.",
+    "asOfDate": "2026-11-28",
+    "items": [
+      {
+        "statement": "TUDOR Boutique Shibuya reopened after renovation on November 28, 2026.",
+        "date": "2026-11-28",
+        "sourceUrl": "http://prtimes.jp/main/html/rd/p/000000062.000060765.html",
+        "excerpt": "2026年11月28日(土)、“デアリング コンセプト”を常設ブティックとして世界初導入し、リニューアルオープンいたしました。"
+      },
+      {
+        "statement": "A June 26, 2024 report said TUDOR had over 1,700 retail locations across 100 countries, including more than 260 dedicated boutiques.",
+        "date": "2024-06-26",
+        "sourceUrl": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+        "excerpt": "over 1,700 retail locations across 100 countries, including more than 260 dedicated Tudor boutiques."
+      }
+    ],
+    "unresolved": [
+      "A current worldwide total for TUDOR points of sale, countries served, and dedicated boutiques could not be established from the latest relevant published update."
+    ]
+  }
+}

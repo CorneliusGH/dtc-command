@@ -7,10 +7,13 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { assumptions, railItem, type AssumptionItem } from '@/lib/config';
 import { asOf, formatDate } from '@/lib/dates';
 import { count, formatAssumption } from '@/lib/format';
-import { systemConfidence } from '@/lib/labels';
+import { systemConfidence, watchVerdict } from '@/lib/labels';
+import { MISSING, listWatch } from '@/lib/research/read';
+import Link from 'next/link';
 
 const item = railItem('/assumptions');
 const systems = railItem('/systems');
+const agents = railItem('/agents');
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 export const metadata: Metadata = { title: item.label };
@@ -29,6 +32,7 @@ function valueCell(a: AssumptionItem) {
 
 export default function AssumptionsPage() {
   const total = assumptions.groups.reduce((t, g) => t + g.items.length, 0);
+  const watch = new Map(listWatch().map((w) => [w.entry.id, w]));
   const fromWorld = assumptions.groups.reduce((t, g) => t + g.items.filter((i) => i.world).length, 0);
   return (
     <>
@@ -48,11 +52,14 @@ export default function AssumptionsPage() {
                   { key: 'label', header: 'Entry' },
                   { key: 'value', header: g.id === 'SYS' ? 'Assumed system' : 'Value' },
                   ...(g.id === 'FCT' ? [{ key: 'source', header: 'Source' }] : []),
+                  ...(watch.size && g.items.some((a) => watch.has(a.id)) ? [{ key: 'watch', header: 'Assumption watch' }] : []),
                   ...(g.id === 'ASM' ? [{ key: 'origin', header: 'Read from' }] : []),
                   ...(g.id === 'SYS' ? [{ key: 'confidence', header: 'Confidence' }, { key: 'basis', header: 'Basis' }] : []),
                 ]}
                 rows={g.items.map((a) => {
                   const cf = systemConfidence(a.confidence ?? '');
+                  const w = watch.get(a.id);
+                  const verdict = w?.recording ? watchVerdict(w.recording.output.verdict) : null;
                   return {
                     id: a.id,
                     cells: {
@@ -72,6 +79,24 @@ export default function AssumptionsPage() {
                         </span>
                       ) : (
                         <span className="text-ink-3">No source on file</span>
+                      ),
+                      watch: !w ? null : !w.recording || !verdict ? (
+                        <span className="block min-w-40 text-ink-3">{MISSING}</span>
+                      ) : (
+                        <span className="block min-w-40">
+                          <Badge tone={verdict.tone}>{w.recording.output.verdict === 'holds' ? `✓ ${verdict.label}` : verdict.label}</Badge>
+                          <span className="mt-0.5 block text-xs text-ink-3">
+                            {`checked ${formatDate(w.recording.recordedDate)}${w.stale ? ' · stale' : ''}`}
+                            {w.recording.output.verdict === 'holds' ? null : (
+                              <>
+                                {' · '}
+                                <Link href={`${agents.href}#assumption_watch`} className="text-ink underline decoration-line-strong underline-offset-2">
+                                  {`Proposal in ${agents.label}`}
+                                </Link>
+                              </>
+                            )}
+                          </span>
+                        </span>
                       ),
                       origin: a.world ? (
                         <Badge mono title="The value is read from config/world.json, so the register and the data cannot differ">{`world.${a.world}`}</Badge>

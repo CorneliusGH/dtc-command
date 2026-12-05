@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Sparkline } from '@/components/charts/Sparkline';
 import { Badge } from '@/components/ui/Badge';
 import { Cite } from '@/components/ui/Cite';
@@ -21,6 +22,8 @@ type BridgeRowProps = {
   owner?: string;
   /** Position of the announcement in the trends. */
   mark?: number;
+  /** Recorded market signals that bear on this row: a link each, with the day it was recorded. */
+  signals?: Array<{ href: string; label: string; recorded: string }>;
 };
 
 function Panel({ tone, metric, mark }: { tone: 'legacy' | 'direct'; metric: BridgeMetric; mark?: number }) {
@@ -69,15 +72,15 @@ function Panel({ tone, metric, mark }: { tone: 'legacy' | 'direct'; metric: Brid
 }
 
 /** One row of a KPI bridge: what was measured beside what replaces it, both with their figures and trend. */
-export function BridgeRow({ id, legacy, direct, why, owner, mark }: BridgeRowProps) {
+export function BridgeRow({ id, legacy, direct, why, owner, mark, signals }: BridgeRowProps) {
   return (
-    <li className="grid grid-cols-1 border-b border-line last:border-b-0 md:grid-cols-2 xl:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1fr)_15rem]">
+    <li id={id} className="grid scroll-mt-4 grid-cols-1 border-b border-line last:border-b-0 md:grid-cols-2 xl:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1fr)_15rem]">
       <p className="border-b border-line bg-surface-2 px-3 py-1.5 font-mono text-xs text-ink-2 md:col-span-2 xl:col-span-1 xl:border-b-0 xl:py-3">{id}</p>
       <Panel tone="legacy" metric={legacy} mark={mark} />
       <div className="border-t border-line md:border-t-0 md:border-l">
         <Panel tone="direct" metric={direct} mark={mark} />
       </div>
-      {why || owner ? (
+      {why || owner || signals?.length ? (
         <div className="border-t border-line px-3 py-2.5 text-sm md:col-span-2 xl:col-span-1 xl:border-t-0 xl:border-l">
           {why ? <p className="text-ink-2">{why}</p> : null}
           {owner ? (
@@ -85,6 +88,15 @@ export function BridgeRow({ id, legacy, direct, why, owner, mark }: BridgeRowPro
               Owner <span className="text-ink">{owner}</span>
             </p>
           ) : null}
+          {signals?.map((s) => (
+            <p key={s.href} className="mt-1.5 text-xs text-ink-3">
+              Market signal{' '}
+              <Link href={s.href} className="text-ink underline decoration-line-strong underline-offset-2">
+                {s.label}
+              </Link>
+              {` · ${s.recorded}`}
+            </p>
+          ))}
         </div>
       ) : null}
     </li>

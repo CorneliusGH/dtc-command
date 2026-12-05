@@ -1,0 +1,344 @@
+{
+  "kind": "assumption_watch",
+  "taskId": "WATCH-FCT-05",
+  "topic": "FCT-05 Group-owned retail",
+  "question": "Does this statement still hold as of today? Statement: Rolex acquired Bucherer in 2023, including its US stores; the group already owns a large multi-brand Tudor retailer. Originally sourced from https://newsroom.rolex.com/about-rolex/rolex-acquires-bucherer as of 2023-08-24. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.",
+  "links": [
+    "FCT-05"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_177ca4c7c39841d5960d3fd2135def9a",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T16:00:32.050Z",
+  "input": "Does this statement still hold as of today? Statement: Rolex acquired Bucherer in 2023, including its US stores; the group already owns a large multi-brand Tudor retailer. Originally sourced from https://newsroom.rolex.com/about-rolex/rolex-acquires-bucherer as of 2023-08-24. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "medium",
+      "reasoning": "The official TUDOR retailer page currently lists the Tourneau | Bucherer group and U.S. locations; this is the latest current-state fact checked for the requested as-of date.",
+      "sources": [
+        {
+          "url": "https://www.tudorwatch.com/en/retailers/group/tourneau",
+          "title": "‭Tourneau | Bucherer‬ | Official TUDOR watch retailer",
+          "excerpts": [
+            "# ‭Tourneau | Bucherer‬ Group",
+            "‭Tourneau | Bucherer‬ is proud to be part of the worldwide network of Official TUDOR Retailers, allowed to sell and maintain TUDOR watches.",
+            "* Official Tudor watch retailer",
+            "  ## ‭BUCHERER 1888  ",
+            "  GARDEN CITY ROOSEVELT FIELD‬",
+            "  630 Old Country Road  ",
+            "  Roosevelt Field Mall, Suite 1100  ",
+            "  Garden City New York 11530  "
+          ]
+        }
+      ]
+    },
+    {
+      "field": "verdict",
+      "confidence": "medium",
+      "reasoning": "Rolex’s dated release says it had decided to acquire Bucherer and made integration conditional on regulatory approval, while Bucherer’s own history says it has been part of Rolex since 2024. That distinguishes the 2023 agreement/announcement from completed integration.",
+      "sources": [
+        {
+          "url": "https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/about-rolex/rolex-acquires-bucherer/pdf/new/rolex_bucherer_pr_en.pdf",
+          "title": "ROLEX_Bucherer_PR.indd",
+          "excerpts": [
+            "**Geneva, 24 August 2023** – Following the choice made by Jörg Bucherer, in the",
+            "absence of direct descendants, to sell his company’s business, Rolex has decided",
+            "to acquire the watch retailer, which was until now an independent entity. This move"
+          ]
+        },
+        {
+          "url": "https://www.bucherer.com/us/en/bucherer-world/company/our-history",
+          "title": "Swiss Watch & Fine Jewelry Experts since 1888 – The Bucherer Story",
+          "excerpts": [
+            "## 2024",
+            "Bucherer has been part of Rolex, the company’s longest-standing and most important partner, since 2024. This integration united two companies with a common history and vision."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The official release dates Rolex’s decision to 2023 and reports more than 100 Bucherer outlets, 48 of them distributing Tudor. Bucherer dates its integration to 2024; the European Commission record shows Bucherer had U.S. stores and Rolex was to acquire all of its shares, while TUDOR’s current locator lists Tourneau | Bucherer as an official retailer.",
+      "sources": [
+        {
+          "url": "https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/about-rolex/rolex-acquires-bucherer/pdf/new/rolex_bucherer_pr_en.pdf",
+          "title": "ROLEX_Bucherer_PR.indd",
+          "excerpts": [
+            "**Geneva, 24 August 2023** – Following the choice made by Jörg Bucherer, in the",
+            "absence of direct descendants, to sell his company’s business, Rolex has decided",
+            "to acquire the watch retailer, which was until now an independent entity. This move",
+            "has become an internationally renowned multibrand retailer, with stores located in",
+            "Switzerland, the United States, England, Germany, France, Denmark and Austria.",
+            "Bucherer accounts for more than 100 sales outlets worldwide, of which",
+            "53 distribute the Rolex brand and 48 distribute the Tudor brand. The watch retailer"
+          ]
+        },
+        {
+          "url": "https://www.bucherer.com/us/en/bucherer-world/company/our-history",
+          "title": "Swiss Watch & Fine Jewelry Experts since 1888 – The Bucherer Story",
+          "excerpts": [
+            "## 2024",
+            "Bucherer has been part of Rolex, the company’s longest-standing and most important partner, since 2024. This integration united two companies with a common history and vision."
+          ]
+        },
+        {
+          "url": "https://ec.europa.eu/competition/mergers/cases1/202503/M_11246_10452128_953_3.pdf",
+          "title": "Case M.11246 - ROLEX / BUCHERER REGULATION (EC) No 139/2004 MERGER PROCEDURE Article 6(1)(b) NON-OPPOSITION Date: 10/07/2024 In electronic form",
+          "excerpts": [
+            "### (3) Bucherer, headquartered in Switzerland, is mainly active in the retail of luxury watches and luxury jewellery. Bucherer is also active in the manufacturing and supply of luxury watches and luxury jewellery, as well as the repair and maintenance in this respect. Bucherer operates one production plant in Switzerland and several retail stores in Austria, Denmark, France, Germany, Switzerland, the United Kingdom, and the USA. Bucherer’s luxury watch brand is CFB (Carl F. Bucherer) and its jewellery brand is Bucherer Fine Jewellery. Bucherer was ultimately solely controlled by Mr. Jörg G. Bucherer until his passing on 6 November 2023. Since then, Bucherer is part of Jörg G. Bucherer’s inheritance which is subject to the contractual obligation under the Share Purchase Agreements of 23 August 2023 to carry out the Transaction.",
+            "### **2\\.**",
+            "**THE OPERATION**",
+            "### (4) Pursuant to two Share Purchase Agreements of 23 August 2023, Rolex will acquire all shares in Bucherer Holding AG and Bucherer Immobilien AG. By both Share Purchase Agreements, Rolex will ultimately acquire sole control over Bucherer. Both of these agreements are legally inter-conditional.",
+            "### (5) The Transaction therefore results in the acquisition of sole control by Rolex of Bucherer pursuant to Article 3(1)(b) of the Merger Regulation."
+          ]
+        },
+        {
+          "url": "https://www.tudorwatch.com/en/retailers/group/tourneau",
+          "title": "‭Tourneau | Bucherer‬ | Official TUDOR watch retailer",
+          "excerpts": [
+            "# ‭Tourneau | Bucherer‬ Group",
+            "‭Tourneau | Bucherer‬ is proud to be part of the worldwide network of Official TUDOR Retailers, allowed to sell and maintain TUDOR watches."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "currentStatement",
+      "confidence": "medium",
+      "reasoning": "Bucherer’s history establishes Tourneau was taken over in 2018 and that Bucherer became part of Rolex in 2024. The Commission record locates Bucherer stores in the USA and records Rolex’s acquisition of all shares; TUDOR currently lists Tourneau | Bucherer as an official retailer.",
+      "sources": [
+        {
+          "url": "https://www.bucherer.com/us/en/bucherer-world/company/our-history",
+          "title": "Swiss Watch & Fine Jewelry Experts since 1888 – The Bucherer Story",
+          "excerpts": [
+            "## 2018",
+            "In 2018, Bucherer reached another milestone in its history: its expansion into the USA. With the takeover of the renowned American watch retailer Tourneau, Bucherer grew to become the world’s largest watch and jewelry retailer.",
+            "Integration into the Rolex family",
+            "## 2024",
+            "Bucherer has been part of Rolex, the company’s longest-standing and most important partner, since 2024. This integration united two companies with a common history and vision."
+          ]
+        },
+        {
+          "url": "https://ec.europa.eu/competition/mergers/cases1/202503/M_11246_10452128_953_3.pdf",
+          "title": "Case M.11246 - ROLEX / BUCHERER REGULATION (EC) No 139/2004 MERGER PROCEDURE Article 6(1)(b) NON-OPPOSITION Date: 10/07/2024 In electronic form",
+          "excerpts": [
+            "### (3) Bucherer, headquartered in Switzerland, is mainly active in the retail of luxury watches and luxury jewellery. Bucherer is also active in the manufacturing and supply of luxury watches and luxury jewellery, as well as the repair and maintenance in this respect. Bucherer operates one production plant in Switzerland and several retail stores in Austria, Denmark, France, Germany, Switzerland, the United Kingdom, and the USA. Bucherer’s luxury watch brand is CFB (Carl F. Bucherer) and its jewellery brand is Bucherer Fine Jewellery. Bucherer was ultimately solely controlled by Mr. Jörg G. Bucherer until his passing on 6 November 2023. Since then, Bucherer is part of Jörg G. Bucherer’s inheritance which is subject to the contractual obligation under the Share Purchase Agreements of 23 August 2023 to carry out the Transaction.",
+            "### **2\\.**",
+            "**THE OPERATION**",
+            "### (4) Pursuant to two Share Purchase Agreements of 23 August 2023, Rolex will acquire all shares in Bucherer Holding AG and Bucherer Immobilien AG. By both Share Purchase Agreements, Rolex will ultimately acquire sole control over Bucherer. Both of these agreements are legally inter-conditional.",
+            "### (5) The Transaction therefore results in the acquisition of sole control by Rolex of Bucherer pursuant to Article 3(1)(b) of the Merger Regulation."
+          ]
+        },
+        {
+          "url": "https://www.tudorwatch.com/en/retailers/group/tourneau",
+          "title": "‭Tourneau | Bucherer‬ | Official TUDOR watch retailer",
+          "excerpts": [
+            "# ‭Tourneau | Bucherer‬ Group",
+            "‭Tourneau | Bucherer‬ is proud to be part of the worldwide network of Official TUDOR Retailers, allowed to sell and maintain TUDOR watches.",
+            "* Official Tudor watch retailer",
+            "  ## ‭BUCHERER 1888  ",
+            "  GARDEN CITY ROOSEVELT FIELD‬",
+            "  630 Old Country Road  ",
+            "  Roosevelt Field Mall, Suite 1100  ",
+            "  Garden City New York 11530  "
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "Each dated item is individually grounded in the corresponding first-party or reputable source cited in the list-element basis.",
+      "sources": []
+    },
+    {
+      "field": "items.0",
+      "confidence": "medium",
+      "reasoning": "TUDOR’s official locator names Tourneau | Bucherer and calls it part of the official TUDOR retailer network; the same range lists U.S. retail locations.",
+      "sources": [
+        {
+          "url": "https://www.tudorwatch.com/en/retailers/group/tourneau",
+          "title": "‭Tourneau | Bucherer‬ | Official TUDOR watch retailer",
+          "excerpts": [
+            "# ‭Tourneau | Bucherer‬ Group",
+            "‭Tourneau | Bucherer‬ is proud to be part of the worldwide network of Official TUDOR Retailers, allowed to sell and maintain TUDOR watches.",
+            "* Official Tudor watch retailer",
+            "  ## ‭BUCHERER 1888  ",
+            "  GARDEN CITY ROOSEVELT FIELD‬",
+            "  630 Old Country Road  ",
+            "  Roosevelt Field Mall, Suite 1100  ",
+            "  Garden City New York 11530  "
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "medium",
+      "reasoning": "WatchPro’s July 2026 report calls Bucherer a Rolex-owned retailer and states it then ran 40 multibrand and monobrand U.S. showrooms.",
+      "sources": [
+        {
+          "url": "https://www.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores",
+          "title": "Bucherer USA To Open Four Additional Rolex Showrooms",
+          "excerpts": [
+            "Rolex-owned retailer will expand to 44 US stores by the end of 2027",
+            "by [Rob Corder](https://www.watchpro.com/author/rob-corder/) July 29, 2026 July 29, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&url=https://www.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [FB](http://www.facebook.com/share.php?u=https://www.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [LN](http://www.linkedin.com/shareArticle?url=https://www.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [WHATSAPP](https://api.whatsapp.com/send?text=https://www.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [MAIL](mailto:?subject=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&body=https://www.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/ \"Share by Email\")",
+            "**[Bucherer](http://www.bucherer.com/) , which has been owned by Rolex since 2023, will open four new showrooms in the United States in 2026 and 2027 with the brand.**",
+            "A spokesperson for [Bucherer](https://usa.watchpro.com/?s=bucherer) told _WatchPro_ today that the first new store will be a Rolex boutique in Seattle, which will open in the fall.",
+            "This will be followed by the globally important Rolex USA flagship in New York, which will open on 5th Avenue at the end of 2026 or early 2027, with Bucherer taking over operational management.",
+            "That store will occupy a massive 43,000 square feet over four floors, making it the largest in the world.",
+            "New multi-brand showrooms are also planned to open next year in Washington, DC, and Brooklyn’s Williamsburg neighborhood in 2027.",
+            "## Bucherer USA",
+            "Bucherer currently runs 40 multibrand and monobrand showrooms across the United States, including eight in New York."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "high",
+      "reasoning": "Bucherer’s company history explicitly dates its membership in Rolex to 2024.",
+      "sources": [
+        {
+          "url": "https://www.bucherer.com/us/en/bucherer-world/company/our-history",
+          "title": "Swiss Watch & Fine Jewelry Experts since 1888 – The Bucherer Story",
+          "excerpts": [
+            "## 2024",
+            "Bucherer has been part of Rolex, the company’s longest-standing and most important partner, since 2024. This integration united two companies with a common history and vision."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.3",
+      "confidence": "high",
+      "reasoning": "The Commission decision is dated 2024-07-10; it describes Bucherer’s stores in the USA and records the acquisition of all Bucherer shares by Rolex.",
+      "sources": [
+        {
+          "url": "https://ec.europa.eu/competition/mergers/cases1/202503/M_11246_10452128_953_3.pdf",
+          "title": "Case M.11246 - ROLEX / BUCHERER REGULATION (EC) No 139/2004 MERGER PROCEDURE Article 6(1)(b) NON-OPPOSITION Date: 10/07/2024 In electronic form",
+          "excerpts": [
+            "## Article 6(1)(b) NON-OPPOSITION",
+            "## Date: 10/07/2024",
+            "## **_In electronic form on the EUR-Lex website under document number 32024M11246_**",
+            "Commission européenne/Europese Commissie, 1049 Bruxelles/Brussel, BELGIQUE/BELGIË - Tel. +32 22991111",
+            "### EUROPEAN COMMISSION",
+            "### Brussels, 10.7.2024 C(2024) 5015 final",
+            "### (3) Bucherer, headquartered in Switzerland, is mainly active in the retail of luxury watches and luxury jewellery. Bucherer is also active in the manufacturing and supply of luxury watches and luxury jewellery, as well as the repair and maintenance in this respect. Bucherer operates one production plant in Switzerland and several retail stores in Austria, Denmark, France, Germany, Switzerland, the United Kingdom, and the USA. Bucherer’s luxury watch brand is CFB (Carl F. Bucherer) and its jewellery brand is Bucherer Fine Jewellery. Bucherer was ultimately solely controlled by Mr. Jörg G. Bucherer until his passing on 6 November 2023. Since then, Bucherer is part of Jörg G. Bucherer’s inheritance which is subject to the contractual obligation under the Share Purchase Agreements of 23 August 2023 to carry out the Transaction.",
+            "### **2\\.**",
+            "**THE OPERATION**",
+            "### (4) Pursuant to two Share Purchase Agreements of 23 August 2023, Rolex will acquire all shares in Bucherer Holding AG and Bucherer Immobilien AG. By both Share Purchase Agreements, Rolex will ultimately acquire sole control over Bucherer. Both of these agreements are legally inter-conditional.",
+            "### (5) The Transaction therefore results in the acquisition of sole control by Rolex of Bucherer pursuant to Article 3(1)(b) of the Merger Regulation."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.4",
+      "confidence": "high",
+      "reasoning": "Rolex’s official release is dated 24 August 2023 and states that the group integration would take effect only after competition-authority approval.",
+      "sources": [
+        {
+          "url": "https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/about-rolex/rolex-acquires-bucherer/pdf/new/rolex_bucherer_pr_en.pdf",
+          "title": "ROLEX_Bucherer_PR.indd",
+          "excerpts": [
+            "**Geneva, 24 August 2023** – Following the choice made by Jörg Bucherer, in the",
+            "absence of direct descendants, to sell his company’s business, Rolex has decided",
+            "to acquire the watch retailer, which was until now an independent entity. This move",
+            "**Its integration into the Rolex group will be effective once the competition**",
+            "**authorities have approved the takeover transaction.**"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.5",
+      "confidence": "high",
+      "reasoning": "The official 2023 release describes Bucherer as multibrand and reports more than 100 outlets, including 48 distributing Tudor.",
+      "sources": [
+        {
+          "url": "https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/about-rolex/rolex-acquires-bucherer/pdf/new/rolex_bucherer_pr_en.pdf",
+          "title": "ROLEX_Bucherer_PR.indd",
+          "excerpts": [
+            "has become an internationally renowned multibrand retailer, with stores located in",
+            "Switzerland, the United States, England, Germany, France, Denmark and Austria.",
+            "Bucherer accounts for more than 100 sales outlets worldwide, of which",
+            "53 distribute the Rolex brand and 48 distribute the Tudor brand. The watch retailer"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.6",
+      "confidence": "high",
+      "reasoning": "Bucherer’s own history places its U.S. expansion and takeover of American retailer Tourneau under the 2018 date heading.",
+      "sources": [
+        {
+          "url": "https://www.bucherer.com/us/en/bucherer-world/company/our-history",
+          "title": "Swiss Watch & Fine Jewelry Experts since 1888 – The Bucherer Story",
+          "excerpts": [
+            "## 2018",
+            "In 2018, Bucherer reached another milestone in its history: its expansion into the USA. With the takeover of the renowned American watch retailer Tourneau, Bucherer grew to become the world’s largest watch and jewelry retailer."
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "verdict": "changed",
+    "answer": "Changed: Rolex announced its plan to acquire Bucherer on 2023-08-24, but Bucherer says it became part of Rolex in 2024, so 2023 refers to the agreement/announcement rather than completed integration. Bucherer’s U.S. stores were within the acquired business; the Bucherer/Tourneau retail group remains an official TUDOR retailer, and Rolex’s 2023 announcement reported more than 100 outlets, including 48 distributing Tudor.",
+    "currentStatement": "Rolex agreed to acquire Bucherer in 2023 and Bucherer became part of Rolex in 2024, including its U.S. retail operations; the group owns Bucherer, whose Tourneau/Bucherer network remains an official TUDOR retailer.",
+    "asOfDate": "2026-12-05",
+    "items": [
+      {
+        "statement": "TUDOR’s official locator currently identifies Tourneau | Bucherer as an official TUDOR retailer.",
+        "date": "2026-12-05",
+        "sourceUrl": "https://www.tudorwatch.com/en/retailers/group/tourneau",
+        "excerpt": "Tourneau | Bucherer is proud to be part of the worldwide network of Official TUDOR Retailers, allowed to sell and maintain TUDOR watches."
+      },
+      {
+        "statement": "On 2026-07-29, WatchPro described Bucherer as Rolex-owned and reported that it operated 40 U.S. showrooms.",
+        "date": "2026-07-29",
+        "sourceUrl": "https://www.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores",
+        "excerpt": "Rolex-owned retailer ... Bucherer currently runs 40 multibrand and monobrand showrooms across the United States."
+      },
+      {
+        "statement": "Bucherer says it has been part of Rolex since 2024.",
+        "date": "2024",
+        "sourceUrl": "https://www.bucherer.com/us/en/bucherer-world/company/our-history",
+        "excerpt": "Bucherer has been part of Rolex, the company’s longest-standing and most important partner, since 2024."
+      },
+      {
+        "statement": "The European Commission’s 2024 decision concerned Rolex’s acquisition of Bucherer, whose stores included the USA.",
+        "date": "2024-07-10",
+        "sourceUrl": "https://ec.europa.eu/competition/mergers/cases1/202503/M_11246_10452128_953_3.pdf",
+        "excerpt": "Bucherer operates ... several retail stores in ... the USA. ... Rolex will acquire all shares in Bucherer Holding AG and Bucherer Immobilien AG."
+      },
+      {
+        "statement": "On 2023-08-24, Rolex said Bucherer’s integration into the Rolex group depended on competition-authority approval.",
+        "date": "2023-08-24",
+        "sourceUrl": "https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/about-rolex/rolex-acquires-bucherer/pdf/new/rolex_bucherer_pr_en.pdf",
+        "excerpt": "Its integration into the Rolex group will be effective once the competition authorities have approved the takeover transaction."
+      },
+      {
+        "statement": "At the announcement, Rolex described Bucherer as a multibrand retailer with more than 100 outlets worldwide, 48 distributing Tudor.",
+        "date": "2023-08-24",
+        "sourceUrl": "https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/about-rolex/rolex-acquires-bucherer/pdf/new/rolex_bucherer_pr_en.pdf",
+        "excerpt": "Bucherer accounts for more than 100 sales outlets worldwide, of which 53 distribute the Rolex brand and 48 distribute the Tudor brand."
+      },
+      {
+        "statement": "Bucherer took over the American watch retailer Tourneau as it expanded into the U.S. in 2018.",
+        "date": "2018",
+        "sourceUrl": "https://www.bucherer.com/us/en/bucherer-world/company/our-history",
+        "excerpt": "With the takeover of the renowned American watch retailer Tourneau, Bucherer grew to become the world’s largest watch and jewelry retailer."
+      }
+    ],
+    "unresolved": []
+  }
+}

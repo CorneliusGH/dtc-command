@@ -83,6 +83,7 @@ export default function SystemsPage() {
                 agent: <span className="font-medium whitespace-nowrap text-ink">{agent(a.id).label}</span>,
                 reads: (
                   <span className="flex flex-wrap gap-1">
+                    {a.reads.length === 0 ? <span className="text-ink-3">Public web, recorded runs</span> : null}
                     {a.reads.map((id) => (
                       <Badge key={id} mono title={assumption(id).label}>
                         {id}

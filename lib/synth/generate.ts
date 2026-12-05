@@ -10,6 +10,7 @@ import { buildOrders, type OrderX } from './orders';
 import { buildProposals, planCoaching, type AuditRow, type CoachingPlan, type ProposalRow } from './proposals';
 import { buildStaff, isLead, leadOf, type StaffX } from './staff';
 import { WEEKS } from './util';
+import { buildWatchProposals } from './watch';
 
 export type SynthWorld = {
   regions: Prisma.RegionCreateManyInput[];
@@ -76,6 +77,9 @@ export function generateWorld(): SynthWorld {
   const regionWeeks = buildRegionWeeks(doors, orders);
   const doorWeeks = buildDoorWeeks(doors);
   const people = talentPeople(staff, book, staffWeeks);
-  const { proposals, audits } = buildProposals({ doors, staff, book, orders, people, coaching });
+  const built = buildProposals({ doors, staff, book, orders, people, coaching });
+  // Assumption watch reads the research recordings, after the world is built and numbered: it changes no seeded row.
+  const proposals = [...built.proposals, ...buildWatchProposals(built.proposals.length)];
+  const audits = built.audits;
   return { regions, doors, staff, book, orders, staffWeeks, regionWeeks, doorWeeks, activities, products, proposals, audits, coaching, people };
 }

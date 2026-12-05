@@ -187,6 +187,12 @@
         ],
         "cadence": "Monthly, after each review",
         "does": "Raises a role-fit review when the written conditions hold, with the evidence. It lists the outcome options and recommends none; leaders decide."
+      },
+      {
+        "id": "assumption_watch",
+        "reads": [],
+        "cadence": "On each recorded research run",
+        "does": "Checks each public fact in the register against current sources on the open web, from recorded research runs. Where a fact has changed or cannot be confirmed it proposes a register update with the sources; a person edits the register."
       }
     ]
   },

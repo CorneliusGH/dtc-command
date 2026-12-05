@@ -1,0 +1,164 @@
+{
+  "kind": "assumption_watch",
+  "taskId": "WATCH-FCT-06",
+  "topic": "FCT-06 Direct digital precedent",
+  "question": "Does this statement still hold as of today? Statement: Tudor opened on Tmall Luxury in China in February 2026. Originally sourced from https://jingdaily.com/intels/2026-02/06/swiss-watchmaker-tudor-debuts-on-tmall-luxury as of 2026-02-06. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.",
+  "links": [
+    "FCT-06"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_177ca4c7c39841d5aef2d74dbd21c5a5",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T15:59:05.997Z",
+  "input": "Does this statement still hold as of today? Statement: Tudor opened on Tmall Luxury in China in February 2026. Originally sourced from https://jingdaily.com/intels/2026-02/06/swiss-watchmaker-tudor-debuts-on-tmall-luxury as of 2026-02-06. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "medium",
+      "reasoning": "The May 26, 2026 Jing Daily report is the most recent cited fact used and identifies Tudor as a participant in Tmall’s 618 event.",
+      "sources": [
+        {
+          "url": "https://jingdaily.com/intels/2026-05/26/luxury-brands-set-records-on-tmall-for-2026-s-618-festival",
+          "title": "Jing Daily",
+          "excerpts": [
+            "More than 100 luxury brands have launched over 10,000 new products on Tmall for this year’s [618 shopping festival](https://jingdaily.com/trends/chinese-festivals-holidays) , with platform-exclusive items reaching a record high, according to Tmall Luxury data. In the week before the May 20 gifting season, sales of jewelry, watches, and handbags rose 70%. Tod’s collaboration with Xiao Zhan sold out within one minute. “ [China-exclusive](https://www.cosmopolitancn.com/cosmo/fashion/detail/49046) ” has emerged as a key theme, with brands including Tiffany & Co., Cartier, Piaget, Qeelin, and Tasaki launching special editions. More than 20 luxury brands — including Omega, Tudor, Mikimoto, and Vivienne Westwood — are participating in Tmall’s 618 event for the first time."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "medium",
+      "reasoning": "The cited reporting directly establishes the launch and subsequent event participation, leaving no material point unresolved for this historical claim.",
+      "sources": []
+    },
+    {
+      "field": "verdict",
+      "confidence": "medium",
+      "reasoning": "The February report says Tudor launched its first online flagship store in mainland China on Tmall Luxury Pavilion; the later May report names Tudor among participants in the platform’s 618 event. These facts support the statement rather than showing a changed fact.",
+      "sources": [
+        {
+          "url": "https://jingdaily.com/intels/2026-02/06/swiss-watchmaker-tudor-debuts-on-tmall-luxury",
+          "title": "Jing Daily",
+          "excerpts": [
+            "Swiss [watchmaker Tudor](https://jingdaily.com/brands/tudor) has launched its first online flagship store in mainland China on Tmall Luxury Pavilion. The [flagship store](https://www.cosmopolitancn.com/cosmo/detail/46779) offers nearly 100 timepieces spanning six core collections: Black Bay, Pelagos, 1926, Royal, Clair de Rose, and Ranger. The Black Bay 54 “Lagoon Blue” edition is being released exclusively on Tmall. Consumers purchasing Tudor watches through the platform will receive the same five-year international warranty offered at offline boutiques, along with standard online services such as installment payment options and customization where available."
+          ]
+        },
+        {
+          "url": "https://jingdaily.com/intels/2026-05/26/luxury-brands-set-records-on-tmall-for-2026-s-618-festival",
+          "title": "Jing Daily",
+          "excerpts": [
+            "More than 100 luxury brands have launched over 10,000 new products on Tmall for this year’s [618 shopping festival](https://jingdaily.com/trends/chinese-festivals-holidays) , with platform-exclusive items reaching a record high, according to Tmall Luxury data. In the week before the May 20 gifting season, sales of jewelry, watches, and handbags rose 70%. Tod’s collaboration with Xiao Zhan sold out within one minute. “ [China-exclusive](https://www.cosmopolitancn.com/cosmo/fashion/detail/49046) ” has emerged as a key theme, with brands including Tiffany & Co., Cartier, Piaget, Qeelin, and Tasaki launching special editions. More than 20 luxury brands — including Omega, Tudor, Mikimoto, and Vivienne Westwood — are participating in Tmall’s 618 event for the first time."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The cited February article reports the mainland-China Tmall Luxury Pavilion launch, and the May article reports later Tmall 618 participation by Tudor. The article URL places the launch report in February 2026; the later report is dated May 26, 2026.",
+      "sources": [
+        {
+          "url": "https://jingdaily.com/intels/2026-02/06/swiss-watchmaker-tudor-debuts-on-tmall-luxury",
+          "title": "Jing Daily",
+          "excerpts": [
+            "Swiss [watchmaker Tudor](https://jingdaily.com/brands/tudor) has launched its first online flagship store in mainland China on Tmall Luxury Pavilion. The [flagship store](https://www.cosmopolitancn.com/cosmo/detail/46779) offers nearly 100 timepieces spanning six core collections: Black Bay, Pelagos, 1926, Royal, Clair de Rose, and Ranger. The Black Bay 54 “Lagoon Blue” edition is being released exclusively on Tmall. Consumers purchasing Tudor watches through the platform will receive the same five-year international warranty offered at offline boutiques, along with standard online services such as installment payment options and customization where available."
+          ]
+        },
+        {
+          "url": "https://jingdaily.com/intels/2026-05/26/luxury-brands-set-records-on-tmall-for-2026-s-618-festival",
+          "title": "Jing Daily",
+          "excerpts": [
+            "More than 100 luxury brands have launched over 10,000 new products on Tmall for this year’s [618 shopping festival](https://jingdaily.com/trends/chinese-festivals-holidays) , with platform-exclusive items reaching a record high, according to Tmall Luxury data. In the week before the May 20 gifting season, sales of jewelry, watches, and handbags rose 70%. Tod’s collaboration with Xiao Zhan sold out within one minute. “ [China-exclusive](https://www.cosmopolitancn.com/cosmo/fashion/detail/49046) ” has emerged as a key theme, with brands including Tiffany & Co., Cartier, Piaget, Qeelin, and Tasaki launching special editions. More than 20 luxury brands — including Omega, Tudor, Mikimoto, and Vivienne Westwood — are participating in Tmall’s 618 event for the first time."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "currentStatement",
+      "confidence": "medium",
+      "reasoning": "The February report directly states that Tudor had launched its first online flagship store in mainland China on Tmall Luxury Pavilion.",
+      "sources": [
+        {
+          "url": "https://jingdaily.com/intels/2026-02/06/swiss-watchmaker-tudor-debuts-on-tmall-luxury",
+          "title": "Jing Daily",
+          "excerpts": [
+            "Swiss [watchmaker Tudor](https://jingdaily.com/brands/tudor) has launched its first online flagship store in mainland China on Tmall Luxury Pavilion. The [flagship store](https://www.cosmopolitancn.com/cosmo/detail/46779) offers nearly 100 timepieces spanning six core collections: Black Bay, Pelagos, 1926, Royal, Clair de Rose, and Ranger. The Black Bay 54 “Lagoon Blue” edition is being released exclusively on Tmall. Consumers purchasing Tudor watches through the platform will receive the same five-year international warranty offered at offline boutiques, along with standard online services such as installment payment options and customization where available."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "The first report supports the February launch fact, while the later report supports Tudor’s participation in Tmall’s 618 event on the date of that report.",
+      "sources": [
+        {
+          "url": "https://jingdaily.com/intels/2026-02/06/swiss-watchmaker-tudor-debuts-on-tmall-luxury",
+          "title": "Jing Daily",
+          "excerpts": [
+            "Swiss [watchmaker Tudor](https://jingdaily.com/brands/tudor) has launched its first online flagship store in mainland China on Tmall Luxury Pavilion. The [flagship store](https://www.cosmopolitancn.com/cosmo/detail/46779) offers nearly 100 timepieces spanning six core collections: Black Bay, Pelagos, 1926, Royal, Clair de Rose, and Ranger. The Black Bay 54 “Lagoon Blue” edition is being released exclusively on Tmall. Consumers purchasing Tudor watches through the platform will receive the same five-year international warranty offered at offline boutiques, along with standard online services such as installment payment options and customization where available."
+          ]
+        },
+        {
+          "url": "https://jingdaily.com/intels/2026-05/26/luxury-brands-set-records-on-tmall-for-2026-s-618-festival",
+          "title": "Jing Daily",
+          "excerpts": [
+            "More than 100 luxury brands have launched over 10,000 new products on Tmall for this year’s [618 shopping festival](https://jingdaily.com/trends/chinese-festivals-holidays) , with platform-exclusive items reaching a record high, according to Tmall Luxury data. In the week before the May 20 gifting season, sales of jewelry, watches, and handbags rose 70%. Tod’s collaboration with Xiao Zhan sold out within one minute. “ [China-exclusive](https://www.cosmopolitancn.com/cosmo/fashion/detail/49046) ” has emerged as a key theme, with brands including Tiffany & Co., Cartier, Piaget, Qeelin, and Tasaki launching special editions. More than 20 luxury brands — including Omega, Tudor, Mikimoto, and Vivienne Westwood — are participating in Tmall’s 618 event for the first time."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "medium",
+      "reasoning": "The passage directly identifies Tudor and states that it launched its first online flagship store in mainland China on Tmall Luxury Pavilion; the report is dated in February 2026.",
+      "sources": [
+        {
+          "url": "https://jingdaily.com/intels/2026-02/06/swiss-watchmaker-tudor-debuts-on-tmall-luxury",
+          "title": "Jing Daily",
+          "excerpts": [
+            "Swiss [watchmaker Tudor](https://jingdaily.com/brands/tudor) has launched its first online flagship store in mainland China on Tmall Luxury Pavilion. The [flagship store](https://www.cosmopolitancn.com/cosmo/detail/46779) offers nearly 100 timepieces spanning six core collections: Black Bay, Pelagos, 1926, Royal, Clair de Rose, and Ranger. The Black Bay 54 “Lagoon Blue” edition is being released exclusively on Tmall. Consumers purchasing Tudor watches through the platform will receive the same five-year international warranty offered at offline boutiques, along with standard online services such as installment payment options and customization where available."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "medium",
+      "reasoning": "The passage explicitly lists Tudor among the brands participating in Tmall’s 618 event for the first time; the report is dated May 26, 2026.",
+      "sources": [
+        {
+          "url": "https://jingdaily.com/intels/2026-05/26/luxury-brands-set-records-on-tmall-for-2026-s-618-festival",
+          "title": "Jing Daily",
+          "excerpts": [
+            "More than 100 luxury brands have launched over 10,000 new products on Tmall for this year’s [618 shopping festival](https://jingdaily.com/trends/chinese-festivals-holidays) , with platform-exclusive items reaching a record high, according to Tmall Luxury data. In the week before the May 20 gifting season, sales of jewelry, watches, and handbags rose 70%. Tod’s collaboration with Xiao Zhan sold out within one minute. “ [China-exclusive](https://www.cosmopolitancn.com/cosmo/fashion/detail/49046) ” has emerged as a key theme, with brands including Tiffany & Co., Cartier, Piaget, Qeelin, and Tasaki launching special editions. More than 20 luxury brands — including Omega, Tudor, Mikimoto, and Vivienne Westwood — are participating in Tmall’s 618 event for the first time."
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "verdict": "holds",
+    "answer": "Yes. Jing Daily reported in February 2026 that Tudor had launched its first online flagship store in mainland China on Tmall Luxury Pavilion; on May 26, 2026, it also reported Tudor’s participation in Tmall’s 618 event.",
+    "currentStatement": "Tudor opened its first online flagship store in mainland China on Tmall Luxury Pavilion in February 2026.",
+    "asOfDate": "2026-05-26",
+    "items": [
+      {
+        "statement": "Tudor had launched its first online flagship store in mainland China on Tmall Luxury Pavilion.",
+        "date": "2026-02",
+        "sourceUrl": "https://jingdaily.com/intels/2026-02/06/swiss-watchmaker-tudor-debuts-on-tmall-luxury",
+        "excerpt": "has launched its first online flagship store in mainland China on Tmall Luxury Pavilion."
+      },
+      {
+        "statement": "Tudor was among the luxury brands participating in Tmall’s 618 event for the first time.",
+        "date": "2026-05-26",
+        "sourceUrl": "https://jingdaily.com/intels/2026-05/26/luxury-brands-set-records-on-tmall-for-2026-s-618-festival",
+        "excerpt": "More than 20 luxury brands — including Omega, Tudor, Mikimoto, and Vivienne Westwood — are participating in Tmall’s 618 event for the first time."
+      }
+    ],
+    "unresolved": []
+  }
+}

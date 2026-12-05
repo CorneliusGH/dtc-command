@@ -1,0 +1,441 @@
+{
+  "kind": "signal",
+  "taskId": "SIG-SECONDARY",
+  "topic": "Secondary-market prices for core references",
+  "question": "What are current secondary-market price levels and 12-month trend versus retail for Tudor Black Bay 58, Black Bay and Pelagos references in the US?",
+  "links": [
+    "B12"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_f10c7f0970c24348be9eb2b49c7ecb66",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T15:56:01.881Z",
+  "input": "What are current secondary-market price levels and 12-month trend versus retail for Tudor Black Bay 58, Black Bay and Pelagos references in the US?\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "medium",
+      "reasoning": "The cited market pages state that their estimates are updated daily; the latest dynamic readings were accessed on December 5, 2026. Other explicitly dated index and model observations are earlier.",
+      "sources": [
+        {
+          "url": "https://www.loupe.watch/watch/tudor/79030n",
+          "title": "Tudor Black Bay 58 Ref. 79030N - Market Value $3,721 | 118 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "## About the Tudor Black Bay 58",
+            "How much is a Tudor Black Bay 58 Ref. 79030N worth?",
+            "The Tudor Black Bay 58 (Ref. 79030N) has a market value of $3,721, based on analysis of sold and active listings across Chrono24, eBay, and authorized dealers. Prices are updated daily. 118 active listings are currently available from $3,078. What affects the price of a Tudor Black Bay 58?"
+          ]
+        },
+        {
+          "url": "https://www.loupe.watch/watch/tudor/7941a1a0nu",
+          "title": "Tudor Black Bay Ref. 7941A1A0NU - Market Value $3,875 | 4 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "# Black Bay",
+            "Ref. 7941A1A0NU",
+            "Introduced: 2024",
+            "Market Price",
+            "$3,875",
+            "Retail Price",
+            "$5,200",
+            "1Y Performance",
+            "\\+6.6%"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "medium",
+      "reasoning": "The market methodology identifies aggregated sold and active listings from marketplaces and dealers but does not specify that the sample is restricted to U.S. transactions, so U.S.-only coverage cannot be confirmed.",
+      "sources": [
+        {
+          "url": "https://www.loupe.watch/watch/tudor/79030n",
+          "title": "Tudor Black Bay 58 Ref. 79030N - Market Value $3,721 | 118 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "## About the Tudor Black Bay 58",
+            "How much is a Tudor Black Bay 58 Ref. 79030N worth?",
+            "The Tudor Black Bay 58 (Ref. 79030N) has a market value of $3,721, based on analysis of sold and active listings across Chrono24, eBay, and authorized dealers. Prices are updated daily. 118 active listings are currently available from $3,078. What affects the price of a Tudor Black Bay 58?"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "Reference pages state their market estimate, retail comparator, and one-year performance for the Black Bay 58, Black Bay, and Pelagos examples; separate dated WatchCharts indexes and Loupe collection data provide the broader one-year movements. The paired prices show the examples are below the stated retail comparators.",
+      "sources": [
+        {
+          "url": "https://www.loupe.watch/watch/tudor/7941a1a0nu",
+          "title": "Tudor Black Bay Ref. 7941A1A0NU - Market Value $3,875 | 4 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "# Black Bay",
+            "Ref. 7941A1A0NU",
+            "Introduced: 2024",
+            "Market Price",
+            "$3,875",
+            "Retail Price",
+            "$5,200",
+            "1Y Performance",
+            "\\+6.6%"
+          ]
+        },
+        {
+          "url": "https://www.loupe.watch/watch/tudor/25600tn",
+          "title": "Tudor Pelagos Ref. 25600TN - Market Value $4,604 | 7 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "# Pelagos",
+            "Ref. 25600TN Introduced: 2015",
+            "Market Price",
+            "    $4,604",
+            "Retail Price",
+            "    $6,025",
+            "1Y Performance",
+            "    \\+10.9%"
+          ]
+        },
+        {
+          "url": "https://www.loupe.watch/watch/tudor/79030n",
+          "title": "Tudor Black Bay 58 Ref. 79030N - Market Value $3,721 | 118 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "# Black Bay 58",
+            "Ref. 79030N Introduced: 2021",
+            "Market Price",
+            "    $3,721",
+            "Retail Price",
+            "    $4,700",
+            "1Y Performance",
+            "    \\+2.1%"
+          ]
+        },
+        {
+          "url": "https://www.loupe.watch/watches/tudor/black-bay-58/m79030b0003",
+          "title": "Tudor Black Bay 58 Ref. M79030B-0003 - Market Value $3,978 | 7 Listings | Loupe",
+          "excerpts": [
+            "# Black Bay 58",
+            "Ref. M79030B-0003",
+            "Market Value",
+            "    $3,978",
+            "Retail Price",
+            "    $4,700",
+            "1Y Performance",
+            "    \\+11.4%"
+          ]
+        },
+        {
+          "url": "https://www.loupe.watch/watches/tudor/black-bay-58",
+          "title": "Tudor Black Bay 58 Prices 2026 - 22 References from $3,529 | Loupe",
+          "excerpts": [
+            "Avg 1Y Performance \\+2.2% Active Listings 276 Loupe tracks 276 active Tudor Black Bay 58 listings across Chrono24, eBay, authorized dealers, and Reddit. Market values range from $3,529 to $9,652 depending on reference, dial, and material. The average reference has appreciated 2.2% over the past 12 months."
+          ]
+        },
+        {
+          "url": "https://watchcharts.com/watches/brand_index/tudor/pelagos",
+          "title": "Tudor Pelagos Market Index | WatchCharts",
+          "excerpts": [
+            "Index value in USD • Last updated December 3, 2026 3M 6M 1Y Max Compare Download image [Download CSV](https://watchcharts.com/subscribe) Clear all Performance Summary Performance Summary Number of Watches 12 1Y Range 3,391 - 3,752 | |% CHG  |AAGR  | |1M |\\-2.7% |\\-38.7% | |3M |\\-1.9% |\\-7.9% | |6M |\\+2.3% |\\+11.7% | |1Y |\\+6.4% |\\+10.0% |"
+          ]
+        },
+        {
+          "url": "https://watchcharts.com/watches/brand_index/tudor/black+bay",
+          "title": "Tudor Black Bay Market Index | WatchCharts",
+          "excerpts": [
+            "Index value in USD • Last updated November 28, 2026 Performance Summary Performance Summary Number of Watches 30 1Y Range 3,339 - 3,853 | |% CHG  |AAGR  | |1M |\\-0.4% |\\-4.7% | |3M |\\-0.1% |\\-3.8% | |6M |\\+1.8% |\\+7.2% | |1Y |\\+13.2% |\\+13.5% |"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "Each listed fact is stated on the linked model or collection page: the daily reference estimates and retail prices, the published one-year changes, or the dated model-index performance and model count.",
+      "sources": [
+        {
+          "url": "https://www.loupe.watch/watch/tudor/7941a1a0nu",
+          "title": "Tudor Black Bay Ref. 7941A1A0NU - Market Value $3,875 | 4 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "# Black Bay",
+            "Ref. 7941A1A0NU",
+            "Introduced: 2024",
+            "Market Price",
+            "$3,875",
+            "Retail Price",
+            "$5,200",
+            "1Y Performance",
+            "\\+6.6%"
+          ]
+        },
+        {
+          "url": "https://www.loupe.watch/watch/tudor/25600tn",
+          "title": "Tudor Pelagos Ref. 25600TN - Market Value $4,604 | 7 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "# Pelagos",
+            "Ref. 25600TN Introduced: 2015",
+            "Market Price",
+            "    $4,604",
+            "Retail Price",
+            "    $6,025",
+            "1Y Performance",
+            "    \\+10.9%"
+          ]
+        },
+        {
+          "url": "https://www.loupe.watch/watch/tudor/79030n",
+          "title": "Tudor Black Bay 58 Ref. 79030N - Market Value $3,721 | 118 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "# Black Bay 58",
+            "Ref. 79030N Introduced: 2021",
+            "Market Price",
+            "    $3,721",
+            "Retail Price",
+            "    $4,700",
+            "1Y Performance",
+            "    \\+2.1%"
+          ]
+        },
+        {
+          "url": "https://www.loupe.watch/watches/tudor/black-bay-58/m79030b0003",
+          "title": "Tudor Black Bay 58 Ref. M79030B-0003 - Market Value $3,978 | 7 Listings | Loupe",
+          "excerpts": [
+            "# Black Bay 58",
+            "Ref. M79030B-0003",
+            "Market Value",
+            "    $3,978",
+            "Retail Price",
+            "    $4,700",
+            "1Y Performance",
+            "    \\+11.4%"
+          ]
+        },
+        {
+          "url": "https://www.loupe.watch/watches/tudor/black-bay-58",
+          "title": "Tudor Black Bay 58 Prices 2026 - 22 References from $3,529 | Loupe",
+          "excerpts": [
+            "Avg 1Y Performance \\+2.2% Active Listings 276 Loupe tracks 276 active Tudor Black Bay 58 listings across Chrono24, eBay, authorized dealers, and Reddit. Market values range from $3,529 to $9,652 depending on reference, dial, and material. The average reference has appreciated 2.2% over the past 12 months."
+          ]
+        },
+        {
+          "url": "https://watchcharts.com/watches/brand_index/tudor/pelagos",
+          "title": "Tudor Pelagos Market Index | WatchCharts",
+          "excerpts": [
+            "Index value in USD • Last updated December 3, 2026 3M 6M 1Y Max Compare Download image [Download CSV](https://watchcharts.com/subscribe) Clear all Performance Summary Performance Summary Number of Watches 12 1Y Range 3,391 - 3,752 | |% CHG  |AAGR  | |1M |\\-2.7% |\\-38.7% | |3M |\\-1.9% |\\-7.9% | |6M |\\+2.3% |\\+11.7% | |1Y |\\+6.4% |\\+10.0% |"
+          ]
+        },
+        {
+          "url": "https://watchcharts.com/watches/brand_index/tudor/black+bay",
+          "title": "Tudor Black Bay Market Index | WatchCharts",
+          "excerpts": [
+            "Index value in USD • Last updated November 28, 2026 Performance Summary Performance Summary Number of Watches 30 1Y Range 3,339 - 3,853 | |% CHG  |AAGR  | |1M |\\-0.4% |\\-4.7% | |3M |\\-0.1% |\\-3.8% | |6M |\\+1.8% |\\+7.2% | |1Y |\\+13.2% |\\+13.5% |"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "medium",
+      "reasoning": "The reference page directly states the model identity, market and retail prices, and one-year change.",
+      "sources": [
+        {
+          "url": "https://www.loupe.watch/watch/tudor/7941a1a0nu",
+          "title": "Tudor Black Bay Ref. 7941A1A0NU - Market Value $3,875 | 4 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "# Black Bay",
+            "Ref. 7941A1A0NU",
+            "Introduced: 2024",
+            "Market Price",
+            "$3,875",
+            "Retail Price",
+            "$5,200",
+            "1Y Performance",
+            "\\+6.6%"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "medium",
+      "reasoning": "The reference page directly states the Pelagos reference, market and retail prices, and one-year change.",
+      "sources": [
+        {
+          "url": "https://www.loupe.watch/watch/tudor/25600tn",
+          "title": "Tudor Pelagos Ref. 25600TN - Market Value $4,604 | 7 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "# Pelagos",
+            "Ref. 25600TN Introduced: 2015",
+            "Market Price",
+            "    $4,604",
+            "Retail Price",
+            "    $6,025",
+            "1Y Performance",
+            "    \\+10.9%"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "medium",
+      "reasoning": "The page directly states the Black Bay 58 reference, market and retail prices, and one-year change.",
+      "sources": [
+        {
+          "url": "https://www.loupe.watch/watch/tudor/79030n",
+          "title": "Tudor Black Bay 58 Ref. 79030N - Market Value $3,721 | 118 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "# Black Bay 58",
+            "Ref. 79030N Introduced: 2021",
+            "Market Price",
+            "    $3,721",
+            "Retail Price",
+            "    $4,700",
+            "1Y Performance",
+            "    \\+2.1%"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.3",
+      "confidence": "medium",
+      "reasoning": "The page directly states the blue Black Bay 58 reference, market and retail prices, and one-year change.",
+      "sources": [
+        {
+          "url": "https://www.loupe.watch/watches/tudor/black-bay-58/m79030b0003",
+          "title": "Tudor Black Bay 58 Ref. M79030B-0003 - Market Value $3,978 | 7 Listings | Loupe",
+          "excerpts": [
+            "# Black Bay 58",
+            "Ref. M79030B-0003",
+            "Market Value",
+            "    $3,978",
+            "Retail Price",
+            "    $4,700",
+            "1Y Performance",
+            "    \\+11.4%"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.4",
+      "confidence": "medium",
+      "reasoning": "The collection page gives the average one-year change across its tracked Black Bay 58 references.",
+      "sources": [
+        {
+          "url": "https://www.loupe.watch/watches/tudor/black-bay-58",
+          "title": "Tudor Black Bay 58 Prices 2026 - 22 References from $3,529 | Loupe",
+          "excerpts": [
+            "Avg 1Y Performance \\+2.2% Active Listings 276 Loupe tracks 276 active Tudor Black Bay 58 listings across Chrono24, eBay, authorized dealers, and Reddit. Market values range from $3,529 to $9,652 depending on reference, dial, and material. The average reference has appreciated 2.2% over the past 12 months."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.5",
+      "confidence": "medium",
+      "reasoning": "The index page identifies a 12-model Pelagos index and reports its one-year change with an update date.",
+      "sources": [
+        {
+          "url": "https://watchcharts.com/watches/brand_index/tudor/pelagos",
+          "title": "Tudor Pelagos Market Index | WatchCharts",
+          "excerpts": [
+            "Index value in USD • Last updated December 3, 2026 3M 6M 1Y Max Compare Download image [Download CSV](https://watchcharts.com/subscribe) Clear all Performance Summary Performance Summary Number of Watches 12 1Y Range 3,391 - 3,752 | |% CHG  |AAGR  | |1M |\\-2.7% |\\-38.7% | |3M |\\-1.9% |\\-7.9% | |6M |\\+2.3% |\\+11.7% | |1Y |\\+6.4% |\\+10.0% |"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.6",
+      "confidence": "medium",
+      "reasoning": "The index page identifies a 30-model Black Bay index and reports its one-year change with an update date.",
+      "sources": [
+        {
+          "url": "https://watchcharts.com/watches/brand_index/tudor/black+bay",
+          "title": "Tudor Black Bay Market Index | WatchCharts",
+          "excerpts": [
+            "Index value in USD • Last updated November 28, 2026 Performance Summary Performance Summary Number of Watches 30 1Y Range 3,339 - 3,853 | |% CHG  |AAGR  | |1M |\\-0.4% |\\-4.7% | |3M |\\-0.1% |\\-3.8% | |6M |\\+1.8% |\\+7.2% | |1Y |\\+13.2% |\\+13.5% |"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.7",
+      "confidence": "medium",
+      "reasoning": "The WatchCharts model page states both the retail comparator and the private-sale estimate with their respective dates.",
+      "sources": []
+    },
+    {
+      "field": "unresolved.0",
+      "confidence": "medium",
+      "reasoning": "The cited methodology names a cross-marketplace listing sample but provides no statement limiting the observations to U.S. transactions.",
+      "sources": [
+        {
+          "url": "https://www.loupe.watch/watch/tudor/79030n",
+          "title": "Tudor Black Bay 58 Ref. 79030N - Market Value $3,721 | 118 Listings | Loupe Price Tracker",
+          "excerpts": [
+            "## About the Tudor Black Bay 58",
+            "How much is a Tudor Black Bay 58 Ref. 79030N worth?",
+            "The Tudor Black Bay 58 (Ref. 79030N) has a market value of $3,721, based on analysis of sold and active listings across Chrono24, eBay, and authorized dealers. Prices are updated daily. 118 active listings are currently available from $3,078. What affects the price of a Tudor Black Bay 58?"
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "answer": "On pages accessed December 5, 2026, USD secondary-market estimates versus stated retail were: Black Bay 58 ref. 79030N $3,721/$4,700 (+2.1% over 12 months), Black Bay 58 ref. M79030B-0003 $3,978/$4,700 (+11.4%), Black Bay ref. 7941A1A0NU $3,875/$5,200 (+6.6%), and Pelagos ref. 25600TN $4,604/$6,025 (+10.9%); Pelagos 39 ref. 25407N was $3,951 versus $5,625 on November 21. These examples are below their cited retail prices; broader 12-month measures were +2.2% across 22 Black Bay 58 references, +13.2% for the Black Bay index, and +6.4% for the Pelagos index.",
+    "asOfDate": "2026-12-05",
+    "items": [
+      {
+        "statement": "Loupe lists the Black Bay 41 ref. 7941A1A0NU at a market price of $3,875 versus $5,200 retail, with +6.6% one-year performance.",
+        "date": "2026-12-05",
+        "sourceUrl": "https://www.loupe.watch/watch/tudor/7941a1a0nu",
+        "excerpt": "Market Price $3,875; Retail Price $5,200; 1Y Performance +6.6%."
+      },
+      {
+        "statement": "Loupe lists the Pelagos ref. 25600TN at a market price of $4,604 versus $6,025 retail, with +10.9% one-year performance.",
+        "date": "2026-12-05",
+        "sourceUrl": "https://www.loupe.watch/watch/tudor/25600tn",
+        "excerpt": "Market Price $4,604; Retail Price $6,025; 1Y Performance +10.9%."
+      },
+      {
+        "statement": "Loupe lists the Black Bay 58 ref. 79030N at a market price of $3,721 versus $4,700 retail, with +2.1% one-year performance.",
+        "date": "2026-12-05",
+        "sourceUrl": "https://www.loupe.watch/watch/tudor/79030n",
+        "excerpt": "Market Price $3,721; Retail Price $4,700; 1Y Performance +2.1%."
+      },
+      {
+        "statement": "Loupe lists the Black Bay 58 ref. M79030B-0003 at a market value of $3,978 versus $4,700 retail, with +11.4% one-year performance.",
+        "date": "2026-12-05",
+        "sourceUrl": "https://www.loupe.watch/watches/tudor/black-bay-58/m79030b0003",
+        "excerpt": "Market Value $3,978; Retail Price $4,700; 1Y Performance +11.4%."
+      },
+      {
+        "statement": "Loupe reports a 2.2% average 12-month increase across its tracked Black Bay 58 references.",
+        "date": "2026-12-05",
+        "sourceUrl": "https://www.loupe.watch/watches/tudor/black-bay-58",
+        "excerpt": "The average reference has appreciated 2.2% over the past 12 months."
+      },
+      {
+        "statement": "WatchCharts reports a 6.4% one-year increase in its 12-model Tudor Pelagos index as of December 3, 2026.",
+        "date": "2026-12-03",
+        "sourceUrl": "https://watchcharts.com/watches/brand_index/tudor/pelagos",
+        "excerpt": "1Y +6.4%"
+      },
+      {
+        "statement": "WatchCharts reports a 13.2% one-year increase in its 30-model Tudor Black Bay index as of November 28, 2026.",
+        "date": "2026-11-28",
+        "sourceUrl": "https://watchcharts.com/watches/brand_index/tudor/black+bay",
+        "excerpt": "1Y +13.2%"
+      },
+      {
+        "statement": "WatchCharts estimated the Pelagos 39 ref. 25407N at $3,951 against a $5,625 retail price on November 21, 2026.",
+        "date": "2026-11-21",
+        "sourceUrl": "https://watchcharts.com/watch_model/43942-tudor-pelagos-39-25407n/overview",
+        "excerpt": "$5,625 as of Sep 2026; $3,951 as of Nov 21, 2026."
+      }
+    ],
+    "unresolved": [
+      "The sources do not establish that the underlying secondary-market observations are limited to U.S. transactions."
+    ]
+  }
+}

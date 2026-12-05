@@ -1,0 +1,309 @@
+{
+  "kind": "signal",
+  "taskId": "SIG-DEMAND",
+  "topic": "US demand for Swiss watches",
+  "question": "What do the latest Federation of the Swiss Watch Industry export figures show for exports to the United States, by month and year-on-year change, for the most recent 6 months available?",
+  "links": [
+    "ASM-03",
+    "B01"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_f10c7f0970c243488059bfc545ed0449",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T15:49:10.170Z",
+  "input": "What do the latest Federation of the Swiss Watch Industry export figures show for exports to the United States, by month and year-on-year change, for the most recent 6 months available?\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "medium",
+      "reasoning": "The FH publication schedule identifies 19 November 2026 as the scheduled release date for October 2026 figures, which are the latest monthly results used here.",
+      "sources": [
+        {
+          "url": "https://www.fhs.swiss/eng/statistics.html",
+          "title": "Watch industry statistics | Federation of the Swiss Watch Industry FH",
+          "excerpts": [
+            "Swiss watch exports chart Trend in value based on a moving average Next results **19/11/2026** Publication schedule October 2026 19/11/2026"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "medium",
+      "reasoning": "The July release states the U.S. amount as CHF 701.3 million and a 26.5% rise, while FH’s later historical series lists CHF 701.5 million for July; the later series does not state a revised year-on-year percentage.",
+      "sources": [
+        {
+          "url": "https://www.fhs.swiss/scripts/getstat.php?file=comm_260707_a.pdf",
+          "title": "Swiss watchmaking in July 2026",
+          "excerpts": [
+            "USA 701.3 +26.5% 26.7% France 234.4 +104.6% 8.9% Japan 162.9 -3.7% 6.2% United Kingdom 161.2 +9.5% 6.1% Hong Kong 153.7 +0.5% 5.8% Singapore 150.2 +2.3% 5.7% **Total 6 markets 1,563.8 +21.7% 59.5%**"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/histo_marches_261010_a.pdf",
+          "title": "Swiss watch exports since 2000 ",
+          "excerpts": [
+            "**Jul 26** 2,628.4 153.7 701.5 133.9 162.9 69.0 109.3 150.2 234.4 104.6 161.2"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "FH’s market reports directly state the U.S. export amount and year-on-year change for May, June, August, September and October. The July release states the originally reported increase, and FH’s later historical series gives the revised July value; FH’s schedule shows October as the latest release by the stated as-of date.",
+      "sources": [
+        {
+          "url": "https://www.fhs.swiss/file/59/comm_260505_a.pdf",
+          "title": "Swiss watchmaking in May 2026",
+          "excerpts": [
+            "USA 301.5 +12.3% 14.3% France 190.7 +57.0% 9.1% United Kingdom 162.9 +24.9% 7.7% Hong Kong 162.0 +3.4% 7.7% Japan 153.2 -3.5% 7.3% China 130.1 -21.4% 6.2% **Total 6 markets 1,100.5 +9.9% 52.3%**"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/scripts/getstat.php?file=mt3_260606_a.pdf",
+          "title": "Valeur totale des exportations suisses par marchés ",
+          "excerpts": [
+            "1\\. USA **349\\.0** 309\\.7 376.6 +12.7% -7.3%"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/scripts/getstat.php?file=comm_260707_a.pdf",
+          "title": "Swiss watchmaking in July 2026",
+          "excerpts": [
+            "USA 701.3 +26.5% 26.7% France 234.4 +104.6% 8.9% Japan 162.9 -3.7% 6.2% United Kingdom 161.2 +9.5% 6.1% Hong Kong 153.7 +0.5% 5.8% Singapore 150.2 +2.3% 5.7% **Total 6 markets 1,563.8 +21.7% 59.5%**"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/histo_marches_261010_a.pdf",
+          "title": "Swiss watch exports since 2000 ",
+          "excerpts": [
+            "**Jul 26** 2,628.4 153.7 701.5 133.9 162.9 69.0 109.3 150.2 234.4 104.6 161.2"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/mt3_260808_a.pdf?previous=1",
+          "title": "Valeur totale des exportations suisses par marchés ",
+          "excerpts": [
+            "1\\. USA **197\\.5** 245\\.1 322.1 -19.4% -38.7%"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/comm_260909_a.pdf?previous=1",
+          "title": "Swiss watchmaking in September 2026",
+          "excerpts": [
+            "USA 292.9 +85.7% 13.2% France 246.5 +128.2% 11.1% Japan 177.3 +12.3% 8.0% United Kingdom 164.3 -5.2% 7.4% Hong Kong 160.5 +3.0% 7.2% China 130.1 -14.2% 5.8% **Total 6 markets 1,171.6 +29.5% 52.6%**"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/mt3_261010_a.pdf",
+          "title": "Valeur totale des exportations suisses par marchés ",
+          "excerpts": [
+            "1\\. USA **363\\.7** 226\\.1 421.7 +60.8% -13.8%"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/eng/statistics.html",
+          "title": "Watch industry statistics | Federation of the Swiss Watch Industry FH",
+          "excerpts": [
+            "October 2026 19/11/2026 November 2026 17/12/2026"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "The dated FH market tables and monthly results provide the requested monthly U.S. values and year-on-year changes. For July, the amount comes from the subsequently updated historical series, and the reported percentage comes from the July release.",
+      "sources": [
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/mt3_261010_a.pdf",
+          "title": "Valeur totale des exportations suisses par marchés ",
+          "excerpts": [
+            "1\\. USA **363\\.7** 226\\.1 421.7 +60.8% -13.8%"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/comm_260909_a.pdf?previous=1",
+          "title": "Swiss watchmaking in September 2026",
+          "excerpts": [
+            "USA 292.9 +85.7% 13.2% France 246.5 +128.2% 11.1% Japan 177.3 +12.3% 8.0% United Kingdom 164.3 -5.2% 7.4% Hong Kong 160.5 +3.0% 7.2% China 130.1 -14.2% 5.8% **Total 6 markets 1,171.6 +29.5% 52.6%**"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/mt3_260808_a.pdf?previous=1",
+          "title": "Valeur totale des exportations suisses par marchés ",
+          "excerpts": [
+            "1\\. USA **197\\.5** 245\\.1 322.1 -19.4% -38.7%"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/histo_marches_261010_a.pdf",
+          "title": "Swiss watch exports since 2000 ",
+          "excerpts": [
+            "**Jul 26** 2,628.4 153.7 701.5 133.9 162.9 69.0 109.3 150.2 234.4 104.6 161.2"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/scripts/getstat.php?file=comm_260707_a.pdf",
+          "title": "Swiss watchmaking in July 2026",
+          "excerpts": [
+            "USA 701.3 +26.5% 26.7% France 234.4 +104.6% 8.9% Japan 162.9 -3.7% 6.2% United Kingdom 161.2 +9.5% 6.1% Hong Kong 153.7 +0.5% 5.8% Singapore 150.2 +2.3% 5.7% **Total 6 markets 1,563.8 +21.7% 59.5%**"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/scripts/getstat.php?file=mt3_260606_a.pdf",
+          "title": "Valeur totale des exportations suisses par marchés ",
+          "excerpts": [
+            "1\\. USA **349\\.0** 309\\.7 376.6 +12.7% -7.3%"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/file/59/comm_260505_a.pdf",
+          "title": "Swiss watchmaking in May 2026",
+          "excerpts": [
+            "USA 301.5 +12.3% 14.3% France 190.7 +57.0% 9.1% United Kingdom 162.9 +24.9% 7.7% Hong Kong 162.0 +3.4% 7.7% Japan 153.2 -3.5% 7.3% China 130.1 -21.4% 6.2% **Total 6 markets 1,100.5 +9.9% 52.3%**"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "high",
+      "reasoning": "The FH October market table lists the U.S. amount and its year-on-year change.",
+      "sources": [
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/mt3_261010_a.pdf",
+          "title": "Valeur totale des exportations suisses par marchés ",
+          "excerpts": [
+            "1\\. USA **363\\.7** 226\\.1 421.7 +60.8% -13.8%"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "high",
+      "reasoning": "The FH September results list the U.S. amount and percentage change.",
+      "sources": [
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/comm_260909_a.pdf?previous=1",
+          "title": "Swiss watchmaking in September 2026",
+          "excerpts": [
+            "USA 292.9 +85.7% 13.2% France 246.5 +128.2% 11.1% Japan 177.3 +12.3% 8.0% United Kingdom 164.3 -5.2% 7.4% Hong Kong 160.5 +3.0% 7.2% China 130.1 -14.2% 5.8% **Total 6 markets 1,171.6 +29.5% 52.6%**"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "high",
+      "reasoning": "The FH August market table lists the U.S. amount and year-on-year change.",
+      "sources": [
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/mt3_260808_a.pdf?previous=1",
+          "title": "Valeur totale des exportations suisses par marchés ",
+          "excerpts": [
+            "1\\. USA **197\\.5** 245\\.1 322.1 -19.4% -38.7%"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.3",
+      "confidence": "medium",
+      "reasoning": "FH’s later historical table provides the revised July U.S. amount, while the contemporaneous July results state the reported 26.5% year-on-year increase with the prior unrevised amount.",
+      "sources": [
+        {
+          "url": "https://www.fhs.swiss/eng/statistics/pdf/histo_marches_261010_a.pdf",
+          "title": "Swiss watch exports since 2000 ",
+          "excerpts": [
+            "**Jul 26** 2,628.4 153.7 701.5 133.9 162.9 69.0 109.3 150.2 234.4 104.6 161.2"
+          ]
+        },
+        {
+          "url": "https://www.fhs.swiss/scripts/getstat.php?file=comm_260707_a.pdf",
+          "title": "Swiss watchmaking in July 2026",
+          "excerpts": [
+            "USA 701.3 +26.5% 26.7% France 234.4 +104.6% 8.9% Japan 162.9 -3.7% 6.2% United Kingdom 161.2 +9.5% 6.1% Hong Kong 153.7 +0.5% 5.8% Singapore 150.2 +2.3% 5.7% **Total 6 markets 1,563.8 +21.7% 59.5%**"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.4",
+      "confidence": "high",
+      "reasoning": "The FH June market table lists the U.S. amount and year-on-year change.",
+      "sources": [
+        {
+          "url": "https://www.fhs.swiss/scripts/getstat.php?file=mt3_260606_a.pdf",
+          "title": "Valeur totale des exportations suisses par marchés ",
+          "excerpts": [
+            "1\\. USA **349\\.0** 309\\.7 376.6 +12.7% -7.3%"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.5",
+      "confidence": "high",
+      "reasoning": "The FH May results list the U.S. amount and percentage change.",
+      "sources": [
+        {
+          "url": "https://www.fhs.swiss/file/59/comm_260505_a.pdf",
+          "title": "Swiss watchmaking in May 2026",
+          "excerpts": [
+            "USA 301.5 +12.3% 14.3% France 190.7 +57.0% 9.1% United Kingdom 162.9 +24.9% 7.7% Hong Kong 162.0 +3.4% 7.7% Japan 153.2 -3.5% 7.3% China 130.1 -21.4% 6.2% **Total 6 markets 1,100.5 +9.9% 52.3%**"
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "answer": "For May–October 2026, exports to the United States were CHF 301.5 million (+12.3% year on year), CHF 349.0 million (+12.7%), CHF 701.5 million (+26.5% as reported in the July release), CHF 197.5 million (−19.4%), CHF 292.9 million (+85.7%), and CHF 363.7 million (+60.8%), respectively. FH’s later historical series revises July’s amount from the original release’s CHF 701.3 million to CHF 701.5 million.",
+    "asOfDate": "2026-11-19",
+    "items": [
+      {
+        "statement": "In October 2026, Swiss watch exports to the United States were CHF 363.7 million, up 60.8% year on year.",
+        "date": "2026-10",
+        "sourceUrl": "https://www.fhs.swiss/eng/statistics/pdf/mt3_261010_a.pdf",
+        "excerpt": "USA 363.7 226.1 421.7 +60.8% -13.8%"
+      },
+      {
+        "statement": "In September 2026, Swiss watch exports to the United States were CHF 292.9 million, up 85.7% year on year.",
+        "date": "2026-09",
+        "sourceUrl": "https://www.fhs.swiss/eng/statistics/pdf/comm_260909_a.pdf?previous=1",
+        "excerpt": "USA 292.9 +85.7% 13.2%"
+      },
+      {
+        "statement": "In August 2026, Swiss watch exports to the United States were CHF 197.5 million, down 19.4% year on year.",
+        "date": "2026-08",
+        "sourceUrl": "https://www.fhs.swiss/eng/statistics/pdf/mt3_260808_a.pdf?previous=1",
+        "excerpt": "USA 197.5 245.1 322.1 -19.4% -38.7%"
+      },
+      {
+        "statement": "FH’s later historical series lists July 2026 U.S. exports at CHF 701.5 million; the July monthly release reported a 26.5% year-on-year increase with the then-current value of CHF 701.3 million.",
+        "date": "2026-07",
+        "sourceUrl": "https://www.fhs.swiss/eng/statistics/pdf/histo_marches_261010_a.pdf",
+        "excerpt": "Jul 26 2,628.4 153.7 701.5 133.9 162.9 69.0 109.3 150.2 234.4 104.6 161.2"
+      },
+      {
+        "statement": "In June 2026, Swiss watch exports to the United States were CHF 349.0 million, up 12.7% year on year.",
+        "date": "2026-06",
+        "sourceUrl": "https://www.fhs.swiss/scripts/getstat.php?file=mt3_260606_a.pdf",
+        "excerpt": "USA 349.0 309.7 376.6 +12.7% -7.3%"
+      },
+      {
+        "statement": "In May 2026, Swiss watch exports to the United States were CHF 301.5 million, up 12.3% year on year.",
+        "date": "2026-05",
+        "sourceUrl": "https://www.fhs.swiss/file/59/comm_260505_a.pdf",
+        "excerpt": "USA 301.5 +12.3% 14.3%"
+      }
+    ],
+    "unresolved": [
+      "The FH historical series updates July’s export value to CHF 701.5 million, but no later FH source located restates the year-on-year percentage alongside that revised amount."
+    ]
+  }
+}

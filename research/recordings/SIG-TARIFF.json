@@ -1,0 +1,488 @@
+{
+  "kind": "signal",
+  "taskId": "SIG-TARIFF",
+  "topic": "US tariff on Swiss watches",
+  "question": "What US tariff rate currently applies to Swiss-made watches imported into the US, what changed in the last 12 months, and what is scheduled next?",
+  "links": [
+    "FCT-07",
+    "B10"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_f10c7f0970c243488e7d439235d9833f",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T15:43:32.829Z",
+  "input": "What US tariff rate currently applies to Swiss-made watches imported into the US, what changed in the last 12 months, and what is scheduled next?\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "high",
+      "reasoning": "The Federal Register page identifies December 3, 2026 as the publication date of the most recent tariff proposal used in the answer.",
+      "sources": [
+        {
+          "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24547/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+          "title": "\n      Federal Register\n       :: \n      Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Switzerland Relating to Structural Excess Capacity and Production in Manufacturing Sectors\n    ",
+          "excerpts": [
+            "  Document Citation",
+            "      91 FR 79348",
+            "  Document Number",
+            "      2026-24547",
+            "  Document Type",
+            "      Notice",
+            "  Pages",
+            "      79348-79456",
+            "  (109 pages)",
+            "  Publication Date",
+            "      [12/03/2026](https://www.federalregister.gov/documents/2026/12/03)",
+            "  Published Content - Document Details",
+            "* Document Dates"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The USTR rule states the 12.5% combined rate threshold for Swiss products and its July 24 effective date; SECO confirms that it replaced the temporary Section 122 surcharge. The White House proclamation dates that temporary 10% surcharge, the Swiss government records the 39%-to-15% reduction, and the Federal Register describes the later proposal and January comment and hearing schedule. The HTSUS schedule shows that watch duties vary by tariff line, so the general combined rule does not establish a single rate for every watch.",
+      "sources": [
+        {
+          "url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/FLIP%20301%20Investigation%20Final%20Action%20FRN%207-23-26%20FINAL.pdf",
+          "title": "Billing Code 3390-F4 OFFICE OF THE UNITED STATES TRADE REPRESENTATIVE Docket Nos. USTR–2026–0265, USTR–2026–0266 Notice of Actions in Section 301",
+          "excerpts": [
+            "### (ii) Tariff rate of 10 percent or 12.5 percent, net of MFN rate: For",
+            "### a product of the European Union or Taiwan, where such product’s MFN tariff is less than 10 percent, the Trade Representative shall impose a section 301 tariff pursuant to these investigations so that the sum of the MFN tariff and the section 301 tariff shall be 10 percent, and where such product’s MFN tariff is greater than or equal to 10 percent, the Trade Representative shall impose a section 301 tariff of zero. For a product of Japan, Korea, or Switzerland, where such product’s MFN tariff is less than 12.5 percent, the Trade Representative shall impose a section 301 tariff pursuant to these investigations so that the sum of the MFN tariff and the tariff imposed pursuant to these investigations shall be 12.5 percent, and where such product’s MFN tariff is greater than or equal to 12.5 percent, the Trade Representative shall impose a section 301 tariff of zero. Capping total duties in this manner is feasible, consistent with the terms of the Agreements on Reciprocal Trade or similar arrangements, and appropriate to encourage these economies to fulfill commitments regarding forced labor import prohibitions or to enact and effectively enforce such a prohibition.",
+            "### (iii) 12.5 percent tariff rate: For goods of all other investigated",
+            "### **DATES:** The additional rates of duty are applicable with respect to products that are",
+            "### entered for consumption, or withdrawn from warehouse for consumption, on or after",
+            "### 12:01 a.m. eastern time on July 24, 2026, except that goods loaded onto a vessel at the",
+            "### port of loading and in transit on the final mode of transit before 12:01 a.m. eastern time",
+            "### on July 24, 2026, and entered for consumption or withdrawn from warehouse for",
+            "### consumption before 12:01 a.m. eastern time on July 28, 2026, shall not be subject to such"
+          ]
+        },
+        {
+          "url": "https://www.seco.admin.ch/en/swiss-us-trade-relations",
+          "title": "Swiss-US trade relations",
+          "excerpts": [
+            "# Swiss-US trade relations",
+            "On 24 July 2026, the US introduced new additional tariffs following an investigation under Section 301 of the Trade Act of 1974 into trade in goods produced using forced labour. A variable additional tariff of up to 12.5% will be levied on imports from Switzerland, offset by the existing most-favoured-nation (MFN) duty. For example, if the MFN duty on a product is 5%, the new additional tariff will be 7.5%. If the MFN duty is already 12.5% or higher, only the MFN duty is levied. Numerous product categories are exempt from the additional tariffs. These new additional tariffs replace the additional tariffs in force since February 2026 under Section 122 of the Trade Act of 1974, which amounted to 10% on top of the MFN duty. Existing sector-specific additional tariffs remain in force. From 31 July 2026, the US will impose additional tariffs under Section 232 on pharmaceutical products. These will not stack with the additional tariffs under Section 301.",
+            "© SECO / AI-generated"
+          ]
+        },
+        {
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/02/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems/",
+          "title": "Imposing a Temporary Import Surcharge to Address Fundamental International Payments Problems – The White House",
+          "excerpts": [
+            "18. Section 604 of the Trade Act of 1974, as amended (19 U.S.C. 2483) (section 604), authorizes the President to embody in the HTSUS the substance of statutes affecting import treatment, and actions thereunder, including the removal, modification, continuance, or imposition of any rate of duty or other import restriction.",
+            "NOW, THEREFORE, I, DONALD J. TRUMP, President of the United States of America, by the authority vested in me by the Constitution and the laws of the United States, including section 122, section 301 of title 3, United States Code, and section 604, do hereby proclaim as follows:",
+            "(1) Except as otherwise provided in this proclamation, as set forth in Annexes I and II to this proclamation, all articles imported into the United States shall be subject to a 10 percent ad valorem duty rate.  ",
+            "(2) The surcharge imposed in this proclamation shall not apply to imports of articles listed in paragraph 2 of Annex I to this proclamation and as enumerated in Annex II to this proclamation.  ",
+            "(3) Except as otherwise provided in this proclamation, the surcharge imposed in this proclamation is in addition to any other duties, taxes, fees, exactions, and charges applicable to such products.  ",
+            "(4) The surcharge imposed in this proclamation shall not apply in addition to tariffs imposed under section 232. To the extent a tariff imposed under section 232 applies to part of an import, the surcharge imposed in this proclamation shall apply to the part of the import to which section 232 tariffs do not apply but shall not apply to the part of the import to which section 232 tariffs do apply.  ",
+            "(5) The surcharge imposed in this proclamation shall be treated as a regular customs duty.  ",
+            "(6) Any article subject to the surcharge imposed in this proclamation, except those articles eligible for admission under “domestic status” as described in 19 CFR 146.43, that is subject to the surcharge imposed in this proclamation and that is admitted into a United States foreign trade zone on or after the effective date of this proclamation must be admitted as “privileged foreign status,” as described in 19 CFR 146.41, and will be subject upon entry for consumption to any ad valorem rate of duty related to the classification under the applicable HTSUS subheading.  ",
+            "(7) The HTSUS shall be modified as provided in Annex I to this proclamation. The modifications shall be effective with respect to goods entered for consumption, or withdrawn from warehouse for consumption, on or after 12:01 a.m. eastern standard time on February 24, 2026, and shall continue in effect through 12:01 a.m. eastern daylight time on July 24, 2026, unless the surcharge imposed in this proclamation is expressly suspended, modified, or terminated on an earlier date, or unless the effective period of such surcharge is extended by an Act of the Congress.  ",
+            "(8) The head of each executive department and agency (agency) is authorized to and shall take all appropriate measures within the agency’s authority to implement this proclamation. The head of each agency may, consistent with applicable law, including section 301 of title 3, United States Code, redelegate the authority to take such appropriate measures within the agency.  "
+          ]
+        },
+        {
+          "url": "https://www.admin.ch/en/newnsb/L6leIAwrwS1PWKnVDYNOY",
+          "title": "Reduction in US additional tariffs to enter into force retroactively",
+          "excerpts": [
+            "# Reduction in US additional tariffs to enter into force retroactively",
+            "Berne, 10.12.2025 — **The US is applying a tariff ceiling of 15% on imports from Switzerland. This applies retroactively from 14 November 2025. In return, Switzerland will reduce import tariffs on certain fish and agricultural products from the USA. The basis for this is the joint statement published on 14 November between Switzerland, Liechtenstein and the USA.**",
+            "With the entry into force of the new US customs regulations retroactively from 14 November 2025, the applicable US tariffs on Swiss goods will be significantly reduced. The USA will apply an across-the-board tariff ceiling of 15% on imports from Switzerland, replacing the previous additional tariff of 39%. The existing exemptions from US additional tariffs – including pharmaceuticals, certain chemicals, gold and coffee – remain in force unchanged. In addition, based on the joint statement, the US is to lift the general additional tariff on further Swiss export products, including aircraft, certain aviation-related parts, rubber products, cosmetics and generic drugs. The list will be published in the US Federal Register. Switzerland is seeking further exemptions.",
+            "Products that were subject to a tariff rate of more than 15% before 2 April 2025 will once again be subject to their original tariff rate. The sectoral US additional tariffs under Section 232, for example on steel, aluminium, cars and copper, also remain unchanged. For ongoing Section 232 investigations concerning pharmaceuticals and semiconductors, it was agreed in the joint statement that any additional sectoral tariffs imposed on Switzerland will not exceed 15%."
+          ]
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24547/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+          "title": "\n      Federal Register\n       :: \n      Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Switzerland Relating to Structural Excess Capacity and Production in Manufacturing Sectors\n    ",
+          "excerpts": [
+            "## V. Proposed Actions To Be Taken in the Investigation",
+            "Section 301(b) provides that upon determining that the acts, policies, and practices under investigation are actionable and that action is appropriate, the Trade Representative shall take all appropriate and feasible action authorized under Section 301(c), subject to the specific direction, if any, of the President regarding such action, and all other appropriate and feasible action within the power of the President, that the President may direct the Trade Representative to take under Section 301(b), to obtain the elimination of that act, policy, or practice.",
+            "Section 301(c) authorizes the Trade Representative to take certain actions for purposes of carrying out the provisions of Section 301(b). Among others, Section 301(c)(1)(B) authorizes the Trade Representative to “impose duties or other import restrictions” on the goods of the foreign country subject to the investigation.",
+            "Pursuant to Sections 301(b) and (c), the Trade Representative proposes to determine that action is appropriate and that appropriate action to obtain the elimination of the acts, policies, and practices includes considering to apply on all goods of Switzerland tariffs of up to 15 percent, net of MFN rates and existing Section 301 tariffs, with exemptions for certain goods identified below.",
+            "This proposal accounts for duties applied under other, existing Section 301 actions; duties applied under other, existing Section 232 actions listed below; ongoing consultations with Switzerland on matters at issue in these investigations; and commitments relevant to certain acts, policies, and practices addressed in the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade (Framework Agreement).  [2 ] Alternatively, should the Trade Representative find that ongoing consultations and existing commitments are unsatisfactory, the Trade Representative proposes to consider applying a tariff of up to 20 percent, net of existing Section 301 tariffs, on all products of Switzerland, with exemptions for certain goods identified below. The Trade Representative invites comments on the proposed action and the tariff rate to be applied.",
+            "The proposed exemptions include: (1) the following articles and parts currently subject to tariffs under Section 232 of the Trade Expansion Act of 1962: articles of aluminum, of steel, or of copper or derivative aluminum or steel articles; passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; parts of passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; medium- and heavy-duty vehicles; parts of medium- and heavy-duty vehicles; wood products; patented pharmaceutical articles; and semiconductor articles; (2) informational materials ( _e.g.,_ books), donations, and accompanied baggage; (3) other articles enumerated in the Annex to this Notice, which include raw materials that if subject to the proposed additional tariffs could lead to the unavailability of domestic supply; products that if subject to the proposed additional tariffs could cause economy-wide disruptions; certain products that cannot be grown or produced in sufficient quantities in the United States or obtained from other sources; and articles for which additional tariffs, in the Trade Representative's assessment, may not contribute substantially to the elimination of the investigated acts, policies, and practices described above; and (4) certain agglomerated iron ores and concentrates. ( printed page 79352)",
+            "## VI. Request for Public Comments",
+            "In accordance with Section 304(b) ( [19 U.S.C. 2414(b)](https://www.govinfo.gov/link/uscode/19/2414) ), USTR invites comments from interested persons with respect to the proposed actions to be taken in the investigations. To be assured of consideration, you must submit written comments on the proposed actions by January 5, 2027, in accordance with the instructions in section VIII below.",
+            "With respect to the proposed action, USTR invites comments regarding:",
+            "* The specific products to be subject to increased duties, including whether products should be retained or removed from the scope of the proposed action;",
+            "* The rate of duty to apply to any or all products of Switzerland, and whether adjustments to the tariff rate applied should be made to account for duties applied to certain goods of Switzerland under other, existing Section 301 actions; duties applied to certain goods of Switzerland under other, existing Section 232 actions; and commitments and the tariff rate announced as part of the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade.",
+            "* The extent to which the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade addresses issues raised in this investigation.",
+            "* Whether negotiations of a plurilateral agreement to address the issues raised in the sixteen Section 301 investigations of acts, policies, and practices related to structural excess capacity and production should be explored to address global challenges created by structural excess capacity and production and the provisions that any such agreement should contain.",
+            "In considering whether certain articles should be subject to additional duties under Section 301, USTR will consider the needs of the U.S. economy. In commenting on the inclusion or removal of particular tariff subheadings subject to the proposed action, USTR requests that comments address specifically whether the products under the tariff subheading are necessary raw materials that if subject to the proposed additional tariffs could lead to the unavailability of domestic supply; whether additional tariffs would cause serious dislocations in the supply of the products and could cause economy-wide disruptions, or other similar factors; and whether imposing additional tariffs on products under the tariff subheading would be appropriate in obtaining the elimination of the investigated acts, policies, and practices.",
+            "Additional instructions on how to submit written comments are provided in section VIII below.",
+            "## VII. Hearing Participation",
+            "The Section 301 Committee will convene public hearings beginning on January 25, 2027, in the main hearing room of the U.S. International Trade Commission, 500 E Street SW, Washington, DC 20436, beginning at 10:00 a.m. The hearings may continue, as appropriate. To testify at the hearings, you must submit a request to appear using the electronic portal at _[https://comments.ustr.gov/​s/​](https://comments.ustr.gov/s/) ,_ following the instructions in Part VIII below.",
+            "Requests to appear must include a summary of testimony, and may be accompanied by a pre-hearing submission. USTR will announce details of the hearing at a later time. All submissions must be in English. To be assured of consideration, USTR must receive your request to appear and summary of the testimony by January 5, 2027.",
+            "# SUMMARY:",
+            "The United States Trade Representative (Trade Representative) has determined that Switzerland's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade Act of 1974, as amended (Trade Act). As a result of these findings, the Trade Representative proposes that appropriate action include additional duties on all products of Switzerland, except as provided in this notice (Notice). USTR seeks public comment on the proposed action in the investigation and will hold a public hearing in connection with the proposal.",
+            "# DATES:",
+            "_January 5, 2027:_ To be assured of consideration, submit requests to appear at the hearings, along with a summary of the testimony, by this date.",
+            "_January 5, 2027:_ Submit written comments by this date.",
+            "_January 25, 2027:_ The Section 301 Committee will convene public hearings in the main hearing room of the U.S. International Trade Commission, 500 E Street SW, Washington, DC 20436, beginning at 10:00 a.m., and continuing, as appropriate.",
+            "# ADDRESSES:",
+            "Submit documents in response to this Notice, including written comments, rebuttal comments, and requests to appear through USTR's electronic portal: _[https://comments.ustr.gov/​s/​](https://comments.ustr.gov/s/) ._ The docket number for written comments and rebuttal comments is USTR-2026-0737. The docket number for requests to appear is USTR-2026-0741."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "medium",
+      "reasoning": "The official Chapter 91 schedule lists multiple watch subheadings with component-based ordinary duty rates, while the proposed-action notice specifies comment and hearing stages rather than a final effective date.",
+      "sources": [
+        {
+          "url": "https://hts.usitc.gov/reststop/file?filename=Chapter%2091&release=currentRelease",
+          "title": "Harmonized Tariff Schedule of the United States Revision 23 (2026)",
+          "excerpts": [
+            "**Harmonized Tariff Schedule of the United States Revision 23 (2026)** Annotated for Statistical Reporting Purposes XVIII 91-8",
+            "Rates of Duty Unit of Quantity Article Description Stat. Suf- fix",
+            "Heading/ Subheading 2 1 Special General Wrist watches, pocket watches and other watches, including stop watches, with case of precious metal or of metal clad with precious metal:",
+            "9101",
+            "Wrist watches, electrically operated, whether or not incorporating a stop watch facility: With mechanical display only: 9101.11 Having no jewels or only one jewel in the movement..................................................................",
+            "1/ 9101.11.40 $2.25 each + 45% on the case +80% on the strap, band or bracelet + 35% on the battery",
+            "Free (AU, BH, CL, CO, D, E, IL, JO, KR, MA, OM, P, PA, PE, R, S, SG)",
+            "51¢ each + 6.25% on the case and strap, band or bracelet + 5.3% on the battery",
+            "1/",
+            "Other.......................................................................... 1/ 9101.11.80 $3.25 each + 45% on the case +80% on the strap, band or bracelet + 35% on the battery",
+            "87¢ each + 6.25% on the case and strap, band or bracelet + 5.3% on the battery",
+            "Other: 9101.19 With opto-electronic display only............................ 9101.19.20 35% .................. Free Straps, bands or bracelets entered with watches of subheading 9101.19.20 and classifiable therewith pursuant to additional U.S. note 2 to this chapter; all the foregoing whether or not attached to such watches at the time of entry: Of textile material or of base metal, whether or not gold- or silver-plated......... 20 No.",
+            "Other............................................................. 40 No. Other................................................................... 80 No. Other, having no jewels or only one jewel in the movement..................................................................",
+            "1/ 9101.19.40 $2.25 each + 45% on the case +80% on the strap, band or bracelet + 35% on the battery",
+            "41¢ each + 5% on case and strap, band or bracelet + 4.2% on the battery",
+            "Other.......................................................................... 1/ 9101.19.80 $3.25 each + 45% on the case +80% on the strap, band or bracelet + 35% on the battery",
+            "61¢ each + 4.4% on case and strap, band or bracelet + 3.7% on the battery",
+            "Rates of Duty",
+            "1",
+            "**Harmonized Tariff Schedule of the United States Revision 23 (2026)** Annotated for Statistical Reporting Purposes XVIII 91-9",
+            "Heading/ Subheading 2 1 Special General Wrist watches, pocket watches and other watches, including stop watches, with case of precious metal or of metal clad with precious metal: (con.)"
+          ]
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24547/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+          "title": "\n      Federal Register\n       :: \n      Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Switzerland Relating to Structural Excess Capacity and Production in Manufacturing Sectors\n    ",
+          "excerpts": [
+            "## V. Proposed Actions To Be Taken in the Investigation",
+            "Section 301(b) provides that upon determining that the acts, policies, and practices under investigation are actionable and that action is appropriate, the Trade Representative shall take all appropriate and feasible action authorized under Section 301(c), subject to the specific direction, if any, of the President regarding such action, and all other appropriate and feasible action within the power of the President, that the President may direct the Trade Representative to take under Section 301(b), to obtain the elimination of that act, policy, or practice.",
+            "Section 301(c) authorizes the Trade Representative to take certain actions for purposes of carrying out the provisions of Section 301(b). Among others, Section 301(c)(1)(B) authorizes the Trade Representative to “impose duties or other import restrictions” on the goods of the foreign country subject to the investigation.",
+            "Pursuant to Sections 301(b) and (c), the Trade Representative proposes to determine that action is appropriate and that appropriate action to obtain the elimination of the acts, policies, and practices includes considering to apply on all goods of Switzerland tariffs of up to 15 percent, net of MFN rates and existing Section 301 tariffs, with exemptions for certain goods identified below.",
+            "This proposal accounts for duties applied under other, existing Section 301 actions; duties applied under other, existing Section 232 actions listed below; ongoing consultations with Switzerland on matters at issue in these investigations; and commitments relevant to certain acts, policies, and practices addressed in the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade (Framework Agreement).  [2 ] Alternatively, should the Trade Representative find that ongoing consultations and existing commitments are unsatisfactory, the Trade Representative proposes to consider applying a tariff of up to 20 percent, net of existing Section 301 tariffs, on all products of Switzerland, with exemptions for certain goods identified below. The Trade Representative invites comments on the proposed action and the tariff rate to be applied.",
+            "The proposed exemptions include: (1) the following articles and parts currently subject to tariffs under Section 232 of the Trade Expansion Act of 1962: articles of aluminum, of steel, or of copper or derivative aluminum or steel articles; passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; parts of passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; medium- and heavy-duty vehicles; parts of medium- and heavy-duty vehicles; wood products; patented pharmaceutical articles; and semiconductor articles; (2) informational materials ( _e.g.,_ books), donations, and accompanied baggage; (3) other articles enumerated in the Annex to this Notice, which include raw materials that if subject to the proposed additional tariffs could lead to the unavailability of domestic supply; products that if subject to the proposed additional tariffs could cause economy-wide disruptions; certain products that cannot be grown or produced in sufficient quantities in the United States or obtained from other sources; and articles for which additional tariffs, in the Trade Representative's assessment, may not contribute substantially to the elimination of the investigated acts, policies, and practices described above; and (4) certain agglomerated iron ores and concentrates. ( printed page 79352)",
+            "## VI. Request for Public Comments",
+            "In accordance with Section 304(b) ( [19 U.S.C. 2414(b)](https://www.govinfo.gov/link/uscode/19/2414) ), USTR invites comments from interested persons with respect to the proposed actions to be taken in the investigations. To be assured of consideration, you must submit written comments on the proposed actions by January 5, 2027, in accordance with the instructions in section VIII below.",
+            "With respect to the proposed action, USTR invites comments regarding:",
+            "* The specific products to be subject to increased duties, including whether products should be retained or removed from the scope of the proposed action;",
+            "* The rate of duty to apply to any or all products of Switzerland, and whether adjustments to the tariff rate applied should be made to account for duties applied to certain goods of Switzerland under other, existing Section 301 actions; duties applied to certain goods of Switzerland under other, existing Section 232 actions; and commitments and the tariff rate announced as part of the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade.",
+            "* The extent to which the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade addresses issues raised in this investigation.",
+            "* Whether negotiations of a plurilateral agreement to address the issues raised in the sixteen Section 301 investigations of acts, policies, and practices related to structural excess capacity and production should be explored to address global challenges created by structural excess capacity and production and the provisions that any such agreement should contain.",
+            "In considering whether certain articles should be subject to additional duties under Section 301, USTR will consider the needs of the U.S. economy. In commenting on the inclusion or removal of particular tariff subheadings subject to the proposed action, USTR requests that comments address specifically whether the products under the tariff subheading are necessary raw materials that if subject to the proposed additional tariffs could lead to the unavailability of domestic supply; whether additional tariffs would cause serious dislocations in the supply of the products and could cause economy-wide disruptions, or other similar factors; and whether imposing additional tariffs on products under the tariff subheading would be appropriate in obtaining the elimination of the investigated acts, policies, and practices.",
+            "Additional instructions on how to submit written comments are provided in section VIII below.",
+            "## VII. Hearing Participation",
+            "The Section 301 Committee will convene public hearings beginning on January 25, 2027, in the main hearing room of the U.S. International Trade Commission, 500 E Street SW, Washington, DC 20436, beginning at 10:00 a.m. The hearings may continue, as appropriate. To testify at the hearings, you must submit a request to appear using the electronic portal at _[https://comments.ustr.gov/​s/​](https://comments.ustr.gov/s/) ,_ following the instructions in Part VIII below.",
+            "Requests to appear must include a summary of testimony, and may be accompanied by a pre-hearing submission. USTR will announce details of the hearing at a later time. All submissions must be in English. To be assured of consideration, USTR must receive your request to appear and summary of the testimony by January 5, 2027.",
+            "# SUMMARY:",
+            "The United States Trade Representative (Trade Representative) has determined that Switzerland's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade Act of 1974, as amended (Trade Act). As a result of these findings, the Trade Representative proposes that appropriate action include additional duties on all products of Switzerland, except as provided in this notice (Notice). USTR seeks public comment on the proposed action in the investigation and will hold a public hearing in connection with the proposal.",
+            "# DATES:",
+            "_January 5, 2027:_ To be assured of consideration, submit requests to appear at the hearings, along with a summary of the testimony, by this date.",
+            "_January 5, 2027:_ Submit written comments by this date.",
+            "_January 25, 2027:_ The Section 301 Committee will convene public hearings in the main hearing room of the U.S. International Trade Commission, 500 E Street SW, Washington, DC 20436, beginning at 10:00 a.m., and continuing, as appropriate.",
+            "# ADDRESSES:",
+            "Submit documents in response to this Notice, including written comments, rebuttal comments, and requests to appear through USTR's electronic portal: _[https://comments.ustr.gov/​s/​](https://comments.ustr.gov/s/) ._ The docket number for written comments and rebuttal comments is USTR-2026-0737. The docket number for requests to appear is USTR-2026-0741."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "The cited primary sources date the proposed action and scheduled proceedings, the current July Section 301 rule, the interim February surcharge, and the December 2025 tariff reduction.",
+      "sources": [
+        {
+          "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24547/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+          "title": "\n      Federal Register\n       :: \n      Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Switzerland Relating to Structural Excess Capacity and Production in Manufacturing Sectors\n    ",
+          "excerpts": [
+            "## V. Proposed Actions To Be Taken in the Investigation",
+            "Section 301(b) provides that upon determining that the acts, policies, and practices under investigation are actionable and that action is appropriate, the Trade Representative shall take all appropriate and feasible action authorized under Section 301(c), subject to the specific direction, if any, of the President regarding such action, and all other appropriate and feasible action within the power of the President, that the President may direct the Trade Representative to take under Section 301(b), to obtain the elimination of that act, policy, or practice.",
+            "Section 301(c) authorizes the Trade Representative to take certain actions for purposes of carrying out the provisions of Section 301(b). Among others, Section 301(c)(1)(B) authorizes the Trade Representative to “impose duties or other import restrictions” on the goods of the foreign country subject to the investigation.",
+            "Pursuant to Sections 301(b) and (c), the Trade Representative proposes to determine that action is appropriate and that appropriate action to obtain the elimination of the acts, policies, and practices includes considering to apply on all goods of Switzerland tariffs of up to 15 percent, net of MFN rates and existing Section 301 tariffs, with exemptions for certain goods identified below.",
+            "This proposal accounts for duties applied under other, existing Section 301 actions; duties applied under other, existing Section 232 actions listed below; ongoing consultations with Switzerland on matters at issue in these investigations; and commitments relevant to certain acts, policies, and practices addressed in the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade (Framework Agreement).  [2 ] Alternatively, should the Trade Representative find that ongoing consultations and existing commitments are unsatisfactory, the Trade Representative proposes to consider applying a tariff of up to 20 percent, net of existing Section 301 tariffs, on all products of Switzerland, with exemptions for certain goods identified below. The Trade Representative invites comments on the proposed action and the tariff rate to be applied.",
+            "The proposed exemptions include: (1) the following articles and parts currently subject to tariffs under Section 232 of the Trade Expansion Act of 1962: articles of aluminum, of steel, or of copper or derivative aluminum or steel articles; passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; parts of passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; medium- and heavy-duty vehicles; parts of medium- and heavy-duty vehicles; wood products; patented pharmaceutical articles; and semiconductor articles; (2) informational materials ( _e.g.,_ books), donations, and accompanied baggage; (3) other articles enumerated in the Annex to this Notice, which include raw materials that if subject to the proposed additional tariffs could lead to the unavailability of domestic supply; products that if subject to the proposed additional tariffs could cause economy-wide disruptions; certain products that cannot be grown or produced in sufficient quantities in the United States or obtained from other sources; and articles for which additional tariffs, in the Trade Representative's assessment, may not contribute substantially to the elimination of the investigated acts, policies, and practices described above; and (4) certain agglomerated iron ores and concentrates. ( printed page 79352)",
+            "## VI. Request for Public Comments",
+            "In accordance with Section 304(b) ( [19 U.S.C. 2414(b)](https://www.govinfo.gov/link/uscode/19/2414) ), USTR invites comments from interested persons with respect to the proposed actions to be taken in the investigations. To be assured of consideration, you must submit written comments on the proposed actions by January 5, 2027, in accordance with the instructions in section VIII below.",
+            "With respect to the proposed action, USTR invites comments regarding:",
+            "* The specific products to be subject to increased duties, including whether products should be retained or removed from the scope of the proposed action;",
+            "* The rate of duty to apply to any or all products of Switzerland, and whether adjustments to the tariff rate applied should be made to account for duties applied to certain goods of Switzerland under other, existing Section 301 actions; duties applied to certain goods of Switzerland under other, existing Section 232 actions; and commitments and the tariff rate announced as part of the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade.",
+            "* The extent to which the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade addresses issues raised in this investigation.",
+            "* Whether negotiations of a plurilateral agreement to address the issues raised in the sixteen Section 301 investigations of acts, policies, and practices related to structural excess capacity and production should be explored to address global challenges created by structural excess capacity and production and the provisions that any such agreement should contain.",
+            "In considering whether certain articles should be subject to additional duties under Section 301, USTR will consider the needs of the U.S. economy. In commenting on the inclusion or removal of particular tariff subheadings subject to the proposed action, USTR requests that comments address specifically whether the products under the tariff subheading are necessary raw materials that if subject to the proposed additional tariffs could lead to the unavailability of domestic supply; whether additional tariffs would cause serious dislocations in the supply of the products and could cause economy-wide disruptions, or other similar factors; and whether imposing additional tariffs on products under the tariff subheading would be appropriate in obtaining the elimination of the investigated acts, policies, and practices.",
+            "Additional instructions on how to submit written comments are provided in section VIII below.",
+            "## VII. Hearing Participation",
+            "The Section 301 Committee will convene public hearings beginning on January 25, 2027, in the main hearing room of the U.S. International Trade Commission, 500 E Street SW, Washington, DC 20436, beginning at 10:00 a.m. The hearings may continue, as appropriate. To testify at the hearings, you must submit a request to appear using the electronic portal at _[https://comments.ustr.gov/​s/​](https://comments.ustr.gov/s/) ,_ following the instructions in Part VIII below.",
+            "Requests to appear must include a summary of testimony, and may be accompanied by a pre-hearing submission. USTR will announce details of the hearing at a later time. All submissions must be in English. To be assured of consideration, USTR must receive your request to appear and summary of the testimony by January 5, 2027.",
+            "# SUMMARY:",
+            "The United States Trade Representative (Trade Representative) has determined that Switzerland's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade Act of 1974, as amended (Trade Act). As a result of these findings, the Trade Representative proposes that appropriate action include additional duties on all products of Switzerland, except as provided in this notice (Notice). USTR seeks public comment on the proposed action in the investigation and will hold a public hearing in connection with the proposal.",
+            "# DATES:",
+            "_January 5, 2027:_ To be assured of consideration, submit requests to appear at the hearings, along with a summary of the testimony, by this date.",
+            "_January 5, 2027:_ Submit written comments by this date.",
+            "_January 25, 2027:_ The Section 301 Committee will convene public hearings in the main hearing room of the U.S. International Trade Commission, 500 E Street SW, Washington, DC 20436, beginning at 10:00 a.m., and continuing, as appropriate.",
+            "# ADDRESSES:",
+            "Submit documents in response to this Notice, including written comments, rebuttal comments, and requests to appear through USTR's electronic portal: _[https://comments.ustr.gov/​s/​](https://comments.ustr.gov/s/) ._ The docket number for written comments and rebuttal comments is USTR-2026-0737. The docket number for requests to appear is USTR-2026-0741."
+          ]
+        },
+        {
+          "url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/FLIP%20301%20Investigation%20Final%20Action%20FRN%207-23-26%20FINAL.pdf",
+          "title": "Billing Code 3390-F4 OFFICE OF THE UNITED STATES TRADE REPRESENTATIVE Docket Nos. USTR–2026–0265, USTR–2026–0266 Notice of Actions in Section 301",
+          "excerpts": [
+            "### (ii) Tariff rate of 10 percent or 12.5 percent, net of MFN rate: For",
+            "### a product of the European Union or Taiwan, where such product’s MFN tariff is less than 10 percent, the Trade Representative shall impose a section 301 tariff pursuant to these investigations so that the sum of the MFN tariff and the section 301 tariff shall be 10 percent, and where such product’s MFN tariff is greater than or equal to 10 percent, the Trade Representative shall impose a section 301 tariff of zero. For a product of Japan, Korea, or Switzerland, where such product’s MFN tariff is less than 12.5 percent, the Trade Representative shall impose a section 301 tariff pursuant to these investigations so that the sum of the MFN tariff and the tariff imposed pursuant to these investigations shall be 12.5 percent, and where such product’s MFN tariff is greater than or equal to 12.5 percent, the Trade Representative shall impose a section 301 tariff of zero. Capping total duties in this manner is feasible, consistent with the terms of the Agreements on Reciprocal Trade or similar arrangements, and appropriate to encourage these economies to fulfill commitments regarding forced labor import prohibitions or to enact and effectively enforce such a prohibition.",
+            "### (iii) 12.5 percent tariff rate: For goods of all other investigated",
+            "### **DATES:** The additional rates of duty are applicable with respect to products that are",
+            "### entered for consumption, or withdrawn from warehouse for consumption, on or after",
+            "### 12:01 a.m. eastern time on July 24, 2026, except that goods loaded onto a vessel at the",
+            "### port of loading and in transit on the final mode of transit before 12:01 a.m. eastern time",
+            "### on July 24, 2026, and entered for consumption or withdrawn from warehouse for",
+            "### consumption before 12:01 a.m. eastern time on July 28, 2026, shall not be subject to such"
+          ]
+        },
+        {
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/02/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems/",
+          "title": "Imposing a Temporary Import Surcharge to Address Fundamental International Payments Problems – The White House",
+          "excerpts": [
+            "18. Section 604 of the Trade Act of 1974, as amended (19 U.S.C. 2483) (section 604), authorizes the President to embody in the HTSUS the substance of statutes affecting import treatment, and actions thereunder, including the removal, modification, continuance, or imposition of any rate of duty or other import restriction.",
+            "NOW, THEREFORE, I, DONALD J. TRUMP, President of the United States of America, by the authority vested in me by the Constitution and the laws of the United States, including section 122, section 301 of title 3, United States Code, and section 604, do hereby proclaim as follows:",
+            "(1) Except as otherwise provided in this proclamation, as set forth in Annexes I and II to this proclamation, all articles imported into the United States shall be subject to a 10 percent ad valorem duty rate.  ",
+            "(2) The surcharge imposed in this proclamation shall not apply to imports of articles listed in paragraph 2 of Annex I to this proclamation and as enumerated in Annex II to this proclamation.  ",
+            "(3) Except as otherwise provided in this proclamation, the surcharge imposed in this proclamation is in addition to any other duties, taxes, fees, exactions, and charges applicable to such products.  ",
+            "(4) The surcharge imposed in this proclamation shall not apply in addition to tariffs imposed under section 232. To the extent a tariff imposed under section 232 applies to part of an import, the surcharge imposed in this proclamation shall apply to the part of the import to which section 232 tariffs do not apply but shall not apply to the part of the import to which section 232 tariffs do apply.  ",
+            "(5) The surcharge imposed in this proclamation shall be treated as a regular customs duty.  ",
+            "(6) Any article subject to the surcharge imposed in this proclamation, except those articles eligible for admission under “domestic status” as described in 19 CFR 146.43, that is subject to the surcharge imposed in this proclamation and that is admitted into a United States foreign trade zone on or after the effective date of this proclamation must be admitted as “privileged foreign status,” as described in 19 CFR 146.41, and will be subject upon entry for consumption to any ad valorem rate of duty related to the classification under the applicable HTSUS subheading.  ",
+            "(7) The HTSUS shall be modified as provided in Annex I to this proclamation. The modifications shall be effective with respect to goods entered for consumption, or withdrawn from warehouse for consumption, on or after 12:01 a.m. eastern standard time on February 24, 2026, and shall continue in effect through 12:01 a.m. eastern daylight time on July 24, 2026, unless the surcharge imposed in this proclamation is expressly suspended, modified, or terminated on an earlier date, or unless the effective period of such surcharge is extended by an Act of the Congress.  ",
+            "(8) The head of each executive department and agency (agency) is authorized to and shall take all appropriate measures within the agency’s authority to implement this proclamation. The head of each agency may, consistent with applicable law, including section 301 of title 3, United States Code, redelegate the authority to take such appropriate measures within the agency.  "
+          ]
+        },
+        {
+          "url": "https://www.admin.ch/en/newnsb/L6leIAwrwS1PWKnVDYNOY",
+          "title": "Reduction in US additional tariffs to enter into force retroactively",
+          "excerpts": [
+            "# Reduction in US additional tariffs to enter into force retroactively",
+            "Berne, 10.12.2025 — **The US is applying a tariff ceiling of 15% on imports from Switzerland. This applies retroactively from 14 November 2025. In return, Switzerland will reduce import tariffs on certain fish and agricultural products from the USA. The basis for this is the joint statement published on 14 November between Switzerland, Liechtenstein and the USA.**",
+            "With the entry into force of the new US customs regulations retroactively from 14 November 2025, the applicable US tariffs on Swiss goods will be significantly reduced. The USA will apply an across-the-board tariff ceiling of 15% on imports from Switzerland, replacing the previous additional tariff of 39%. The existing exemptions from US additional tariffs – including pharmaceuticals, certain chemicals, gold and coffee – remain in force unchanged. In addition, based on the joint statement, the US is to lift the general additional tariff on further Swiss export products, including aircraft, certain aviation-related parts, rubber products, cosmetics and generic drugs. The list will be published in the US Federal Register. Switzerland is seeking further exemptions.",
+            "Products that were subject to a tariff rate of more than 15% before 2 April 2025 will once again be subject to their original tariff rate. The sectoral US additional tariffs under Section 232, for example on steel, aluminium, cars and copper, also remain unchanged. For ongoing Section 232 investigations concerning pharmaceuticals and semiconductors, it was agreed in the joint statement that any additional sectoral tariffs imposed on Switzerland will not exceed 15%."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "high",
+      "reasoning": "The Federal Register notice is dated December 3, proposes the Swiss tariff treatment, and states the January 5 comments deadline and January 25 hearing.",
+      "sources": [
+        {
+          "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24547/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+          "title": "\n      Federal Register\n       :: \n      Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Switzerland Relating to Structural Excess Capacity and Production in Manufacturing Sectors\n    ",
+          "excerpts": [
+            "## V. Proposed Actions To Be Taken in the Investigation",
+            "Section 301(b) provides that upon determining that the acts, policies, and practices under investigation are actionable and that action is appropriate, the Trade Representative shall take all appropriate and feasible action authorized under Section 301(c), subject to the specific direction, if any, of the President regarding such action, and all other appropriate and feasible action within the power of the President, that the President may direct the Trade Representative to take under Section 301(b), to obtain the elimination of that act, policy, or practice.",
+            "Section 301(c) authorizes the Trade Representative to take certain actions for purposes of carrying out the provisions of Section 301(b). Among others, Section 301(c)(1)(B) authorizes the Trade Representative to “impose duties or other import restrictions” on the goods of the foreign country subject to the investigation.",
+            "Pursuant to Sections 301(b) and (c), the Trade Representative proposes to determine that action is appropriate and that appropriate action to obtain the elimination of the acts, policies, and practices includes considering to apply on all goods of Switzerland tariffs of up to 15 percent, net of MFN rates and existing Section 301 tariffs, with exemptions for certain goods identified below.",
+            "This proposal accounts for duties applied under other, existing Section 301 actions; duties applied under other, existing Section 232 actions listed below; ongoing consultations with Switzerland on matters at issue in these investigations; and commitments relevant to certain acts, policies, and practices addressed in the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade (Framework Agreement).  [2 ] Alternatively, should the Trade Representative find that ongoing consultations and existing commitments are unsatisfactory, the Trade Representative proposes to consider applying a tariff of up to 20 percent, net of existing Section 301 tariffs, on all products of Switzerland, with exemptions for certain goods identified below. The Trade Representative invites comments on the proposed action and the tariff rate to be applied.",
+            "The proposed exemptions include: (1) the following articles and parts currently subject to tariffs under Section 232 of the Trade Expansion Act of 1962: articles of aluminum, of steel, or of copper or derivative aluminum or steel articles; passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; parts of passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; medium- and heavy-duty vehicles; parts of medium- and heavy-duty vehicles; wood products; patented pharmaceutical articles; and semiconductor articles; (2) informational materials ( _e.g.,_ books), donations, and accompanied baggage; (3) other articles enumerated in the Annex to this Notice, which include raw materials that if subject to the proposed additional tariffs could lead to the unavailability of domestic supply; products that if subject to the proposed additional tariffs could cause economy-wide disruptions; certain products that cannot be grown or produced in sufficient quantities in the United States or obtained from other sources; and articles for which additional tariffs, in the Trade Representative's assessment, may not contribute substantially to the elimination of the investigated acts, policies, and practices described above; and (4) certain agglomerated iron ores and concentrates. ( printed page 79352)",
+            "## VI. Request for Public Comments",
+            "In accordance with Section 304(b) ( [19 U.S.C. 2414(b)](https://www.govinfo.gov/link/uscode/19/2414) ), USTR invites comments from interested persons with respect to the proposed actions to be taken in the investigations. To be assured of consideration, you must submit written comments on the proposed actions by January 5, 2027, in accordance with the instructions in section VIII below.",
+            "With respect to the proposed action, USTR invites comments regarding:",
+            "* The specific products to be subject to increased duties, including whether products should be retained or removed from the scope of the proposed action;",
+            "* The rate of duty to apply to any or all products of Switzerland, and whether adjustments to the tariff rate applied should be made to account for duties applied to certain goods of Switzerland under other, existing Section 301 actions; duties applied to certain goods of Switzerland under other, existing Section 232 actions; and commitments and the tariff rate announced as part of the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade.",
+            "* The extent to which the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade addresses issues raised in this investigation.",
+            "* Whether negotiations of a plurilateral agreement to address the issues raised in the sixteen Section 301 investigations of acts, policies, and practices related to structural excess capacity and production should be explored to address global challenges created by structural excess capacity and production and the provisions that any such agreement should contain.",
+            "In considering whether certain articles should be subject to additional duties under Section 301, USTR will consider the needs of the U.S. economy. In commenting on the inclusion or removal of particular tariff subheadings subject to the proposed action, USTR requests that comments address specifically whether the products under the tariff subheading are necessary raw materials that if subject to the proposed additional tariffs could lead to the unavailability of domestic supply; whether additional tariffs would cause serious dislocations in the supply of the products and could cause economy-wide disruptions, or other similar factors; and whether imposing additional tariffs on products under the tariff subheading would be appropriate in obtaining the elimination of the investigated acts, policies, and practices.",
+            "Additional instructions on how to submit written comments are provided in section VIII below.",
+            "## VII. Hearing Participation",
+            "The Section 301 Committee will convene public hearings beginning on January 25, 2027, in the main hearing room of the U.S. International Trade Commission, 500 E Street SW, Washington, DC 20436, beginning at 10:00 a.m. The hearings may continue, as appropriate. To testify at the hearings, you must submit a request to appear using the electronic portal at _[https://comments.ustr.gov/​s/​](https://comments.ustr.gov/s/) ,_ following the instructions in Part VIII below.",
+            "Requests to appear must include a summary of testimony, and may be accompanied by a pre-hearing submission. USTR will announce details of the hearing at a later time. All submissions must be in English. To be assured of consideration, USTR must receive your request to appear and summary of the testimony by January 5, 2027.",
+            "# SUMMARY:",
+            "The United States Trade Representative (Trade Representative) has determined that Switzerland's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade Act of 1974, as amended (Trade Act). As a result of these findings, the Trade Representative proposes that appropriate action include additional duties on all products of Switzerland, except as provided in this notice (Notice). USTR seeks public comment on the proposed action in the investigation and will hold a public hearing in connection with the proposal.",
+            "# DATES:",
+            "_January 5, 2027:_ To be assured of consideration, submit requests to appear at the hearings, along with a summary of the testimony, by this date.",
+            "_January 5, 2027:_ Submit written comments by this date.",
+            "_January 25, 2027:_ The Section 301 Committee will convene public hearings in the main hearing room of the U.S. International Trade Commission, 500 E Street SW, Washington, DC 20436, beginning at 10:00 a.m., and continuing, as appropriate.",
+            "# ADDRESSES:",
+            "Submit documents in response to this Notice, including written comments, rebuttal comments, and requests to appear through USTR's electronic portal: _[https://comments.ustr.gov/​s/​](https://comments.ustr.gov/s/) ._ The docket number for written comments and rebuttal comments is USTR-2026-0737. The docket number for requests to appear is USTR-2026-0741."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "high",
+      "reasoning": "The USTR notice provides the 12.5% combined threshold and says the additional duties apply from July 24, 2026.",
+      "sources": [
+        {
+          "url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/FLIP%20301%20Investigation%20Final%20Action%20FRN%207-23-26%20FINAL.pdf",
+          "title": "Billing Code 3390-F4 OFFICE OF THE UNITED STATES TRADE REPRESENTATIVE Docket Nos. USTR–2026–0265, USTR–2026–0266 Notice of Actions in Section 301",
+          "excerpts": [
+            "### (ii) Tariff rate of 10 percent or 12.5 percent, net of MFN rate: For",
+            "### a product of the European Union or Taiwan, where such product’s MFN tariff is less than 10 percent, the Trade Representative shall impose a section 301 tariff pursuant to these investigations so that the sum of the MFN tariff and the section 301 tariff shall be 10 percent, and where such product’s MFN tariff is greater than or equal to 10 percent, the Trade Representative shall impose a section 301 tariff of zero. For a product of Japan, Korea, or Switzerland, where such product’s MFN tariff is less than 12.5 percent, the Trade Representative shall impose a section 301 tariff pursuant to these investigations so that the sum of the MFN tariff and the tariff imposed pursuant to these investigations shall be 12.5 percent, and where such product’s MFN tariff is greater than or equal to 12.5 percent, the Trade Representative shall impose a section 301 tariff of zero. Capping total duties in this manner is feasible, consistent with the terms of the Agreements on Reciprocal Trade or similar arrangements, and appropriate to encourage these economies to fulfill commitments regarding forced labor import prohibitions or to enact and effectively enforce such a prohibition.",
+            "### (iii) 12.5 percent tariff rate: For goods of all other investigated",
+            "### **DATES:** The additional rates of duty are applicable with respect to products that are",
+            "### entered for consumption, or withdrawn from warehouse for consumption, on or after",
+            "### 12:01 a.m. eastern time on July 24, 2026, except that goods loaded onto a vessel at the",
+            "### port of loading and in transit on the final mode of transit before 12:01 a.m. eastern time",
+            "### on July 24, 2026, and entered for consumption or withdrawn from warehouse for",
+            "### consumption before 12:01 a.m. eastern time on July 28, 2026, shall not be subject to such"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "high",
+      "reasoning": "The presidential proclamation sets the temporary surcharge at 10% and identifies its February 24 start and July 24 scheduled end.",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/02/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems/",
+          "title": "Imposing a Temporary Import Surcharge to Address Fundamental International Payments Problems – The White House",
+          "excerpts": [
+            "18. Section 604 of the Trade Act of 1974, as amended (19 U.S.C. 2483) (section 604), authorizes the President to embody in the HTSUS the substance of statutes affecting import treatment, and actions thereunder, including the removal, modification, continuance, or imposition of any rate of duty or other import restriction.",
+            "NOW, THEREFORE, I, DONALD J. TRUMP, President of the United States of America, by the authority vested in me by the Constitution and the laws of the United States, including section 122, section 301 of title 3, United States Code, and section 604, do hereby proclaim as follows:",
+            "(1) Except as otherwise provided in this proclamation, as set forth in Annexes I and II to this proclamation, all articles imported into the United States shall be subject to a 10 percent ad valorem duty rate.  ",
+            "(2) The surcharge imposed in this proclamation shall not apply to imports of articles listed in paragraph 2 of Annex I to this proclamation and as enumerated in Annex II to this proclamation.  ",
+            "(3) Except as otherwise provided in this proclamation, the surcharge imposed in this proclamation is in addition to any other duties, taxes, fees, exactions, and charges applicable to such products.  ",
+            "(4) The surcharge imposed in this proclamation shall not apply in addition to tariffs imposed under section 232. To the extent a tariff imposed under section 232 applies to part of an import, the surcharge imposed in this proclamation shall apply to the part of the import to which section 232 tariffs do not apply but shall not apply to the part of the import to which section 232 tariffs do apply.  ",
+            "(5) The surcharge imposed in this proclamation shall be treated as a regular customs duty.  ",
+            "(6) Any article subject to the surcharge imposed in this proclamation, except those articles eligible for admission under “domestic status” as described in 19 CFR 146.43, that is subject to the surcharge imposed in this proclamation and that is admitted into a United States foreign trade zone on or after the effective date of this proclamation must be admitted as “privileged foreign status,” as described in 19 CFR 146.41, and will be subject upon entry for consumption to any ad valorem rate of duty related to the classification under the applicable HTSUS subheading.  ",
+            "(7) The HTSUS shall be modified as provided in Annex I to this proclamation. The modifications shall be effective with respect to goods entered for consumption, or withdrawn from warehouse for consumption, on or after 12:01 a.m. eastern standard time on February 24, 2026, and shall continue in effect through 12:01 a.m. eastern daylight time on July 24, 2026, unless the surcharge imposed in this proclamation is expressly suspended, modified, or terminated on an earlier date, or unless the effective period of such surcharge is extended by an Act of the Congress.  ",
+            "(8) The head of each executive department and agency (agency) is authorized to and shall take all appropriate measures within the agency’s authority to implement this proclamation. The head of each agency may, consistent with applicable law, including section 301 of title 3, United States Code, redelegate the authority to take such appropriate measures within the agency.  "
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.3",
+      "confidence": "high",
+      "reasoning": "The Swiss government states that the 15% ceiling applied retroactively from November 14 and replaced the prior 39% additional tariff.",
+      "sources": [
+        {
+          "url": "https://www.admin.ch/en/newnsb/L6leIAwrwS1PWKnVDYNOY",
+          "title": "Reduction in US additional tariffs to enter into force retroactively",
+          "excerpts": [
+            "# Reduction in US additional tariffs to enter into force retroactively",
+            "Berne, 10.12.2025 — **The US is applying a tariff ceiling of 15% on imports from Switzerland. This applies retroactively from 14 November 2025. In return, Switzerland will reduce import tariffs on certain fish and agricultural products from the USA. The basis for this is the joint statement published on 14 November between Switzerland, Liechtenstein and the USA.**",
+            "With the entry into force of the new US customs regulations retroactively from 14 November 2025, the applicable US tariffs on Swiss goods will be significantly reduced. The USA will apply an across-the-board tariff ceiling of 15% on imports from Switzerland, replacing the previous additional tariff of 39%. The existing exemptions from US additional tariffs – including pharmaceuticals, certain chemicals, gold and coffee – remain in force unchanged. In addition, based on the joint statement, the US is to lift the general additional tariff on further Swiss export products, including aircraft, certain aviation-related parts, rubber products, cosmetics and generic drugs. The list will be published in the US Federal Register. Switzerland is seeking further exemptions.",
+            "Products that were subject to a tariff rate of more than 15% before 2 April 2025 will once again be subject to their original tariff rate. The sectoral US additional tariffs under Section 232, for example on steel, aluminium, cars and copper, also remain unchanged. For ongoing Section 232 investigations concerning pharmaceuticals and semiconductors, it was agreed in the joint statement that any additional sectoral tariffs imposed on Switzerland will not exceed 15%."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.0",
+      "confidence": "medium",
+      "reasoning": "The official tariff schedule separates Chapter 91 watches into multiple subheadings and displays different component-based rates, so a model-specific total requires classification details not supplied here.",
+      "sources": [
+        {
+          "url": "https://hts.usitc.gov/reststop/file?filename=Chapter%2091&release=currentRelease",
+          "title": "Harmonized Tariff Schedule of the United States Revision 23 (2026)",
+          "excerpts": [
+            "**Harmonized Tariff Schedule of the United States Revision 23 (2026)** Annotated for Statistical Reporting Purposes XVIII 91-8",
+            "Rates of Duty Unit of Quantity Article Description Stat. Suf- fix",
+            "Heading/ Subheading 2 1 Special General Wrist watches, pocket watches and other watches, including stop watches, with case of precious metal or of metal clad with precious metal:",
+            "9101",
+            "Wrist watches, electrically operated, whether or not incorporating a stop watch facility: With mechanical display only: 9101.11 Having no jewels or only one jewel in the movement..................................................................",
+            "1/ 9101.11.40 $2.25 each + 45% on the case +80% on the strap, band or bracelet + 35% on the battery",
+            "Free (AU, BH, CL, CO, D, E, IL, JO, KR, MA, OM, P, PA, PE, R, S, SG)",
+            "51¢ each + 6.25% on the case and strap, band or bracelet + 5.3% on the battery",
+            "1/",
+            "Other.......................................................................... 1/ 9101.11.80 $3.25 each + 45% on the case +80% on the strap, band or bracelet + 35% on the battery",
+            "87¢ each + 6.25% on the case and strap, band or bracelet + 5.3% on the battery",
+            "Other: 9101.19 With opto-electronic display only............................ 9101.19.20 35% .................. Free Straps, bands or bracelets entered with watches of subheading 9101.19.20 and classifiable therewith pursuant to additional U.S. note 2 to this chapter; all the foregoing whether or not attached to such watches at the time of entry: Of textile material or of base metal, whether or not gold- or silver-plated......... 20 No.",
+            "Other............................................................. 40 No. Other................................................................... 80 No. Other, having no jewels or only one jewel in the movement..................................................................",
+            "1/ 9101.19.40 $2.25 each + 45% on the case +80% on the strap, band or bracelet + 35% on the battery",
+            "41¢ each + 5% on case and strap, band or bracelet + 4.2% on the battery",
+            "Other.......................................................................... 1/ 9101.19.80 $3.25 each + 45% on the case +80% on the strap, band or bracelet + 35% on the battery",
+            "61¢ each + 4.4% on case and strap, band or bracelet + 3.7% on the battery",
+            "Rates of Duty",
+            "1",
+            "**Harmonized Tariff Schedule of the United States Revision 23 (2026)** Annotated for Statistical Reporting Purposes XVIII 91-9",
+            "Heading/ Subheading 2 1 Special General Wrist watches, pocket watches and other watches, including stop watches, with case of precious metal or of metal clad with precious metal: (con.)"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.1",
+      "confidence": "medium",
+      "reasoning": "The notice labels the measure proposed and supplies comment and hearing dates but does not set a final tariff effective date.",
+      "sources": [
+        {
+          "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24547/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+          "title": "\n      Federal Register\n       :: \n      Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Switzerland Relating to Structural Excess Capacity and Production in Manufacturing Sectors\n    ",
+          "excerpts": [
+            "## V. Proposed Actions To Be Taken in the Investigation",
+            "Section 301(b) provides that upon determining that the acts, policies, and practices under investigation are actionable and that action is appropriate, the Trade Representative shall take all appropriate and feasible action authorized under Section 301(c), subject to the specific direction, if any, of the President regarding such action, and all other appropriate and feasible action within the power of the President, that the President may direct the Trade Representative to take under Section 301(b), to obtain the elimination of that act, policy, or practice.",
+            "Section 301(c) authorizes the Trade Representative to take certain actions for purposes of carrying out the provisions of Section 301(b). Among others, Section 301(c)(1)(B) authorizes the Trade Representative to “impose duties or other import restrictions” on the goods of the foreign country subject to the investigation.",
+            "Pursuant to Sections 301(b) and (c), the Trade Representative proposes to determine that action is appropriate and that appropriate action to obtain the elimination of the acts, policies, and practices includes considering to apply on all goods of Switzerland tariffs of up to 15 percent, net of MFN rates and existing Section 301 tariffs, with exemptions for certain goods identified below.",
+            "This proposal accounts for duties applied under other, existing Section 301 actions; duties applied under other, existing Section 232 actions listed below; ongoing consultations with Switzerland on matters at issue in these investigations; and commitments relevant to certain acts, policies, and practices addressed in the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade (Framework Agreement).  [2 ] Alternatively, should the Trade Representative find that ongoing consultations and existing commitments are unsatisfactory, the Trade Representative proposes to consider applying a tariff of up to 20 percent, net of existing Section 301 tariffs, on all products of Switzerland, with exemptions for certain goods identified below. The Trade Representative invites comments on the proposed action and the tariff rate to be applied.",
+            "The proposed exemptions include: (1) the following articles and parts currently subject to tariffs under Section 232 of the Trade Expansion Act of 1962: articles of aluminum, of steel, or of copper or derivative aluminum or steel articles; passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; parts of passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; medium- and heavy-duty vehicles; parts of medium- and heavy-duty vehicles; wood products; patented pharmaceutical articles; and semiconductor articles; (2) informational materials ( _e.g.,_ books), donations, and accompanied baggage; (3) other articles enumerated in the Annex to this Notice, which include raw materials that if subject to the proposed additional tariffs could lead to the unavailability of domestic supply; products that if subject to the proposed additional tariffs could cause economy-wide disruptions; certain products that cannot be grown or produced in sufficient quantities in the United States or obtained from other sources; and articles for which additional tariffs, in the Trade Representative's assessment, may not contribute substantially to the elimination of the investigated acts, policies, and practices described above; and (4) certain agglomerated iron ores and concentrates. ( printed page 79352)",
+            "## VI. Request for Public Comments",
+            "In accordance with Section 304(b) ( [19 U.S.C. 2414(b)](https://www.govinfo.gov/link/uscode/19/2414) ), USTR invites comments from interested persons with respect to the proposed actions to be taken in the investigations. To be assured of consideration, you must submit written comments on the proposed actions by January 5, 2027, in accordance with the instructions in section VIII below.",
+            "With respect to the proposed action, USTR invites comments regarding:",
+            "* The specific products to be subject to increased duties, including whether products should be retained or removed from the scope of the proposed action;",
+            "* The rate of duty to apply to any or all products of Switzerland, and whether adjustments to the tariff rate applied should be made to account for duties applied to certain goods of Switzerland under other, existing Section 301 actions; duties applied to certain goods of Switzerland under other, existing Section 232 actions; and commitments and the tariff rate announced as part of the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade.",
+            "* The extent to which the United States-Switzerland-Liechtenstein Framework Agreement on Reciprocal, Fair, and Balanced Trade addresses issues raised in this investigation.",
+            "* Whether negotiations of a plurilateral agreement to address the issues raised in the sixteen Section 301 investigations of acts, policies, and practices related to structural excess capacity and production should be explored to address global challenges created by structural excess capacity and production and the provisions that any such agreement should contain.",
+            "In considering whether certain articles should be subject to additional duties under Section 301, USTR will consider the needs of the U.S. economy. In commenting on the inclusion or removal of particular tariff subheadings subject to the proposed action, USTR requests that comments address specifically whether the products under the tariff subheading are necessary raw materials that if subject to the proposed additional tariffs could lead to the unavailability of domestic supply; whether additional tariffs would cause serious dislocations in the supply of the products and could cause economy-wide disruptions, or other similar factors; and whether imposing additional tariffs on products under the tariff subheading would be appropriate in obtaining the elimination of the investigated acts, policies, and practices.",
+            "Additional instructions on how to submit written comments are provided in section VIII below.",
+            "## VII. Hearing Participation",
+            "The Section 301 Committee will convene public hearings beginning on January 25, 2027, in the main hearing room of the U.S. International Trade Commission, 500 E Street SW, Washington, DC 20436, beginning at 10:00 a.m. The hearings may continue, as appropriate. To testify at the hearings, you must submit a request to appear using the electronic portal at _[https://comments.ustr.gov/​s/​](https://comments.ustr.gov/s/) ,_ following the instructions in Part VIII below.",
+            "Requests to appear must include a summary of testimony, and may be accompanied by a pre-hearing submission. USTR will announce details of the hearing at a later time. All submissions must be in English. To be assured of consideration, USTR must receive your request to appear and summary of the testimony by January 5, 2027.",
+            "# SUMMARY:",
+            "The United States Trade Representative (Trade Representative) has determined that Switzerland's acts, policies, and practices relating to structural excess capacity and production in manufacturing sectors are unreasonable and burden or restrict U.S. commerce and are therefore actionable under Section 301 of the Trade Act of 1974, as amended (Trade Act). As a result of these findings, the Trade Representative proposes that appropriate action include additional duties on all products of Switzerland, except as provided in this notice (Notice). USTR seeks public comment on the proposed action in the investigation and will hold a public hearing in connection with the proposal.",
+            "# DATES:",
+            "_January 5, 2027:_ To be assured of consideration, submit requests to appear at the hearings, along with a summary of the testimony, by this date.",
+            "_January 5, 2027:_ Submit written comments by this date.",
+            "_January 25, 2027:_ The Section 301 Committee will convene public hearings in the main hearing room of the U.S. International Trade Commission, 500 E Street SW, Washington, DC 20436, beginning at 10:00 a.m., and continuing, as appropriate.",
+            "# ADDRESSES:",
+            "Submit documents in response to this Notice, including written comments, rebuttal comments, and requests to appear through USTR's electronic portal: _[https://comments.ustr.gov/​s/​](https://comments.ustr.gov/s/) ._ The docket number for written comments and rebuttal comments is USTR-2026-0737. The docket number for requests to appear is USTR-2026-0741."
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "answer": "As of 2026-12-05, covered Swiss-origin watches generally face a 12.5% combined MFN-plus-Section 301 duty when their Column 1 MFN rate is below 12.5%; if it is at least 12.5%, Section 301 adds zero, so the exact duty for a specific watch depends on its HTSUS line. In the past year, the US replaced the prior 39% additional tariff with a 15% combined ceiling in December 2025, applied a temporary 10% Section 122 surcharge plus MFN from 2026-02-24 until 2026-07-24, then adopted the current 12.5% rule; the proposed next Section 301 action is up to 15% net of MFN and existing Section 301 tariffs, alternatively up to 20% if commitments are deemed unsatisfactory, with comments due 2027-01-05 and hearings beginning 2027-01-25, but it is not yet in force.",
+    "asOfDate": "2026-12-03",
+    "items": [
+      {
+        "statement": "On 2026-12-03, USTR published a proposal for tariffs of up to 15% on Swiss goods, net of MFN and existing Section 301 tariffs, and set comments and hearing dates for January 2027.",
+        "date": "2026-12-03",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/12/03/2026-24547/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+        "excerpt": "includes considering to apply on all goods of Switzerland tariffs of up to 15 percent, net of MFN rates and existing Section 301 tariffs"
+      },
+      {
+        "statement": "The Section 301 rule effective 2026-07-24 sets Swiss-origin goods with MFN rates below 12.5% at a 12.5% combined MFN-plus-Section 301 rate, with no Section 301 addition at or above that threshold.",
+        "date": "2026-07-24",
+        "sourceUrl": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/FLIP%20301%20Investigation%20Final%20Action%20FRN%207-23-26%20FINAL.pdf",
+        "excerpt": "the sum of the MFN tariff and the tariff imposed pursuant to these investigations shall be 12.5 percent"
+      },
+      {
+        "statement": "A temporary 10% import surcharge began on 2026-02-24 and was set to continue through 2026-07-24 unless changed or extended.",
+        "date": "2026-02-24",
+        "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/02/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems/",
+        "excerpt": "a temporary import surcharge of 10 percent ad valorem, as described below, on articles imported into the United States, effective February 24, 2026."
+      },
+      {
+        "statement": "On 2025-12-10, Switzerland reported that the US replaced its prior 39% additional tariff with a 15% tariff ceiling retroactive to 2025-11-14.",
+        "date": "2025-12-10",
+        "sourceUrl": "https://www.admin.ch/en/newnsb/L6leIAwrwS1PWKnVDYNOY",
+        "excerpt": "The US is applying a tariff ceiling of 15% on imports from Switzerland. This applies retroactively from 14 November 2025."
+      }
+    ],
+    "unresolved": [
+      "The exact total duty for a particular watch cannot be stated without its precise HTSUS subheading and product specifications, because Chapter 91 has different component-based MFN rates.",
+      "The proposed follow-on tariff has no final effective date in the notice; it remains a proposal pending comments and hearings."
+    ]
+  }
+}

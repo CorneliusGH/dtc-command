@@ -1,0 +1,448 @@
+{
+  "kind": "signal",
+  "taskId": "SIG-GROUP",
+  "topic": "Rolex group retail moves in the US",
+  "question": "What has the Rolex group (Rolex, Tudor, Bucherer) changed in its US retail footprint or certified pre-owned program in the last 24 months?",
+  "links": [
+    "FCT-05"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_f10c7f0970c24348a72772d5f218ecbe",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T15:47:44.264Z",
+  "input": "What has the Rolex group (Rolex, Tudor, Bucherer) changed in its US retail footprint or certified pre-owned program in the last 24 months?\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "medium",
+      "reasoning": "The Zadok announcement is dated November 9, 2026, the newest dated development included in the answer.",
+      "sources": [
+        {
+          "url": "https://www.einnews.com/pr_news/955642217/zadok-jewelers-launches-rolex-certified-pre-owned-program",
+          "title": "Zadok Jewelers Launches Rolex Certified Pre-Owned Program - EIN Presswire",
+          "excerpts": [
+            "AUSTIN, TX, UNITED STATES, November 9, 2026 / [EINPresswire.com](https://www.einpresswire.com/?promo=4700) / -- [Zadok Jewelers](http://zadok.com/) , the family-owned Texas jeweler, announces the launch of the Rolex Certified Pre-Owned program in partnership with Rolex. The program offers clients access to a curated selection of Rolex Certified Pre-Owned watches both online at [Zadok.com](http://zadok.com/pages/rolex-certified-pre-owned) and within a dedicated Rolex Certified Pre-Owned environment at its Austin showroom in The Domain.  ",
+            "The collection spans Professional and Classic models and includes a selection of highly sought-after references. Each timepiece offers clients the opportunity to discover Rolex watches from across the brand’s history with the assurance, service, and expertise of an Official Rolex Jeweler.  "
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "medium",
+      "reasoning": "The reported figures describe a particular retailer’s announced expansion and projected store total, not a comparable complete inventory across Rolex, Tudor, and Bucherer from which a net change can be calculated.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores",
+          "title": "Bucherer USA to open four additional Rolex showrooms",
+          "excerpts": [
+            "# Bucherer to open four additional Rolex showrooms in United States",
+            "Rolex-owned retailer will expand to 44 US stores by the end of 2027",
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) July 29, 2026 July 29, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&url=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [MAIL](mailto:?subject=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&body=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/ \"Share by Email\")",
+            "**[Bucherer](http://www.bucherer.com/) , which has been owned by Rolex since 2023, will open four new showrooms in 2026 and 2027 with the brand.**",
+            "A spokesperson for [Bucherer](https://usa.watchpro.com/?s=bucherer) told _WatchPro_ today that the first new store will be a Rolex boutique in Seattle, which will open in the fall.",
+            "This will be followed by the globally important Rolex USA flagship in New York, which will open on 5th Avenue at the end of 2026 or early 2027, with Bucherer taking over operational management.",
+            "That store will occupy a massive 43,000 square feet over four floors, making it the largest in the world.",
+            "New multi-brand showrooms are also planned to open next year in Washington, DC, and Brooklyn’s Williamsburg neighborhood in 2027."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The cited reports document recent U.S. store openings, three CPO retail additions, and Bucherer’s announced four-showroom expansion with a projected U.S. store count. Together they support the summary while distinguishing planned showrooms from completed openings.",
+      "sources": [
+        {
+          "url": "https://www.einnews.com/pr_news/955642217/zadok-jewelers-launches-rolex-certified-pre-owned-program",
+          "title": "Zadok Jewelers Launches Rolex Certified Pre-Owned Program - EIN Presswire",
+          "excerpts": [
+            "AUSTIN, TX, UNITED STATES, November 9, 2026 / [EINPresswire.com](https://www.einpresswire.com/?promo=4700) / -- [Zadok Jewelers](http://zadok.com/) , the family-owned Texas jeweler, announces the launch of the Rolex Certified Pre-Owned program in partnership with Rolex. The program offers clients access to a curated selection of Rolex Certified Pre-Owned watches both online at [Zadok.com](http://zadok.com/pages/rolex-certified-pre-owned) and within a dedicated Rolex Certified Pre-Owned environment at its Austin showroom in The Domain.  ",
+            "The collection spans Professional and Classic models and includes a selection of highly sought-after references. Each timepiece offers clients the opportunity to discover Rolex watches from across the brand’s history with the assurance, service, and expertise of an Official Rolex Jeweler.  "
+          ]
+        },
+        {
+          "url": "https://mynorthwest.com/lifestyle/washington-bellevue-rolex/4294285",
+          "title": "Luxury time arrives: Washington's first Rolex store opens in Bellevue - MyNorthwest.com",
+          "excerpts": [
+            "Luxury shoppers of the Pacific Northwest now have a new, boutique stop for their next shopping trip. The first stand-alone Rolex store in all of Washington is now open in Bellevue’s The Shops at The Bravern, the [_Puget Sound Business Journal_](https://www.bizjournals.com/seattle/news/2026/10/28/rolex-shops-at-bravern-bellevue-luxury-retail-open.html) reported.",
+            "The Swiss luxury watchmaker opened the 4,700-square-foot building in October, just before the holiday shopping season kicks off."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores",
+          "title": "Bucherer USA to open four additional Rolex showrooms",
+          "excerpts": [
+            "# Bucherer to open four additional Rolex showrooms in United States",
+            "Rolex-owned retailer will expand to 44 US stores by the end of 2027",
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) July 29, 2026 July 29, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&url=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [MAIL](mailto:?subject=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&body=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/ \"Share by Email\")",
+            "**[Bucherer](http://www.bucherer.com/) , which has been owned by Rolex since 2023, will open four new showrooms in 2026 and 2027 with the brand.**",
+            "A spokesperson for [Bucherer](https://usa.watchpro.com/?s=bucherer) told _WatchPro_ today that the first new store will be a Rolex boutique in Seattle, which will open in the fall.",
+            "This will be followed by the globally important Rolex USA flagship in New York, which will open on 5th Avenue at the end of 2026 or early 2027, with Bucherer taking over operational management.",
+            "That store will occupy a massive 43,000 square feet over four floors, making it the largest in the world.",
+            "New multi-brand showrooms are also planned to open next year in Washington, DC, and Brooklyn’s Williamsburg neighborhood in 2027."
+          ]
+        },
+        {
+          "url": "https://luxuryguideusa.com/weston-jewelers-rolex-certified-pre-owned-program",
+          "title": "Weston Jewelers Joins Global Rolex Certified Pre-Owned Program",
+          "excerpts": [
+            "# Weston Jewelers Joins Global Rolex Certified Pre-Owned Program",
+            "July 27, 2026",
+            "Photo courtesy: RCPO via Weston Jewelers.",
+            "[Weston Jewelers](https://luxuryguideusa.com/weston-jewelers-25-years-south-florida/) , a family-owned luxury jeweler serving South Florida for more than 25 years, has officially launched the Rolex Certified Pre-Owned program at its Weston Town Center location in Weston, Forida. As an Official Rolex Jeweler, the launch marks a new chapter in Weston Jewelers’ long-standing relationship with Rolex and expands its offerings for clients seeking exceptional timepieces.",
+            "“Trust means everything in our business, and joining the Rolex Certified Pre-Owned program allows us to build on the relationships we’ve established with our clients over the past 25 years,” said Ed Dikes, CEO and Co-founder of Weston Jewelers. “We’re fortunate that our clients have continued to rely on us for guidance and expertise when selecting that special piece to last a lifetime and pass down from generation to generation. This program allows us to offer clients a new way to acquire a Rolex [timepiece](https://luxuryguideusa.com/articles/fashion-accessories/?tx_category=timepieces) with confidence and the promise of a true Rolex experience.”"
+          ]
+        },
+        {
+          "url": "https://www.lvluxuryjewelers.com/journals/tudor-boutique-palazzo-opening-2026",
+          "title": "LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The  Palazzo Resort in Las Vegas",
+          "excerpts": [
+            "# LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The Palazzo Resort in Las Vegas",
+            "March 20th, 2026",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas.",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas, located in the Palazzo lobby adjacent to registration. Officially opened in November 2025, the boutique marks a new chapter for TUDOR’s presence on the Las Vegas Strip—delivering an elevated, boutique-only experience for collectors and enthusiasts alike.",
+            "The evening welcomed over 100 VIP guests to Electra Cocktail Club at The Palazzo, where attendees enjoyed specialty cocktails and explored boutique-only TUDOR editions, curated for those seeking distinctive references available exclusively through TUDOR Boutiques. The celebration was hosted by TUDOR alongside LV Luxury leadership Ezra Bekhor (CEO) and Alan Bekhor (COO & President), with Christine Sidoris (Vice President) welcoming guests for an intimate evening of hospitality, horology, and community."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques",
+          "title": "Rolex completes golden triangle of monobrand boutiques",
+          "excerpts": [
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) December 3, 2025 December 3, 2025",
+            "# Rolex completes golden triangle of monobrand boutiques",
+            "Miami Design District is the latest luxury shopping destination to welcome a major monobrand store.",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Rolex%20completes%20golden%20triangle%20of%20monobrand%20boutiques&url=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [MAIL](mailto:?subject=Rolex%20completes%20golden%20triangle%20of%20monobrand%20boutiques&body=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/ \"Share by Email\")",
+            "First was the opening of a towering Rolex boutique on Rodeo Drive by its Beverly Hills, Los Angeles, partner Gearys in December last year.",
+            "Then came London Jewelers cutting the ribbon on a boutique in the Hamptons of Long Island, NY, which housed Rolex in a converted home built by a wealthy industrialist as a holiday retreat at the end of the 19th century.",
+            "Now Miami residents have their own Rolex boutique, this time run by Luxury Swiss, which has upgraded its presence in the iconic Miami Design District.",
+            "With new boutiques in New York, California and Florida, the brand now has a golden triangle of stores in America’s corner states completed within the past 12 months.",
+            "Luxury Swiss in Miami is owned by the Holzman family, whose patriarch Seymour Holzman passed away last year. His son, Steven Holtzman, runs C.D. Peacock in Chicago, which is home to one of the largest Rolex spaces in Illinois.",
+            "The opening of a Rolex boutique in the Miami Design District is the culmination of three decades partnering with The Crown for Luxury Swiss.",
+            "“Our family is deeply grateful for over 30 years of partnership with Rolex. The opening of our new Rolex Boutique in the Miami Design District — a premier destination for art, culture, and luxury shopping — offers an exceptional Rolex experience in a space that beautifully showcases the brand’s timeless craftsmanship and heritage,” Steven Holtzman, vice chairman of Luxury Swiss, says.",
+            "The new boutique offers almost 5,000 square feet of retail space and blends the signature styling of Rolex with some nods to its host city and particularly the architecture of the Miami Design District."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/",
+          "title": "Fink's Jewelers joins Rolex Certified Pre-Owned program - WATCHPRO USA",
+          "excerpts": [
+            "Fink's joins global programme, which is now running through over 200 Rolex stores.",
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) May 16, 2025 May 16, 2025",
+            "[TW](http://twitter.com/share?text=Fink’s Jewelers joins Rolex Certified Pre-Owned program&url=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [MAIL](mailto:?subject=Fink’s Jewelers joins Rolex Certified Pre-Owned program&body=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/ \"Share by Email\")",
+            "Fink’s Jewelers is the latest retailer to join the Rolex Certified Pre-Owned program.",
+            "The jeweler has ten stores across Tennessee, Virginia, and North Carolina.",
+            "The first location to offer CPO Rolex watches will be Fink’s store in SouthPark Mall in Charlotte, NC."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "Each source directly states the dated opening, program launch, or announced expansion summarized in the corresponding item.",
+      "sources": [
+        {
+          "url": "https://www.einnews.com/pr_news/955642217/zadok-jewelers-launches-rolex-certified-pre-owned-program",
+          "title": "Zadok Jewelers Launches Rolex Certified Pre-Owned Program - EIN Presswire",
+          "excerpts": [
+            "AUSTIN, TX, UNITED STATES, November 9, 2026 / [EINPresswire.com](https://www.einpresswire.com/?promo=4700) / -- [Zadok Jewelers](http://zadok.com/) , the family-owned Texas jeweler, announces the launch of the Rolex Certified Pre-Owned program in partnership with Rolex. The program offers clients access to a curated selection of Rolex Certified Pre-Owned watches both online at [Zadok.com](http://zadok.com/pages/rolex-certified-pre-owned) and within a dedicated Rolex Certified Pre-Owned environment at its Austin showroom in The Domain.  ",
+            "The collection spans Professional and Classic models and includes a selection of highly sought-after references. Each timepiece offers clients the opportunity to discover Rolex watches from across the brand’s history with the assurance, service, and expertise of an Official Rolex Jeweler.  "
+          ]
+        },
+        {
+          "url": "https://mynorthwest.com/lifestyle/washington-bellevue-rolex/4294285",
+          "title": "Luxury time arrives: Washington's first Rolex store opens in Bellevue - MyNorthwest.com",
+          "excerpts": [
+            "Luxury shoppers of the Pacific Northwest now have a new, boutique stop for their next shopping trip. The first stand-alone Rolex store in all of Washington is now open in Bellevue’s The Shops at The Bravern, the [_Puget Sound Business Journal_](https://www.bizjournals.com/seattle/news/2026/10/28/rolex-shops-at-bravern-bellevue-luxury-retail-open.html) reported.",
+            "The Swiss luxury watchmaker opened the 4,700-square-foot building in October, just before the holiday shopping season kicks off."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores",
+          "title": "Bucherer USA to open four additional Rolex showrooms",
+          "excerpts": [
+            "# Bucherer to open four additional Rolex showrooms in United States",
+            "Rolex-owned retailer will expand to 44 US stores by the end of 2027",
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) July 29, 2026 July 29, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&url=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [MAIL](mailto:?subject=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&body=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/ \"Share by Email\")",
+            "**[Bucherer](http://www.bucherer.com/) , which has been owned by Rolex since 2023, will open four new showrooms in 2026 and 2027 with the brand.**",
+            "A spokesperson for [Bucherer](https://usa.watchpro.com/?s=bucherer) told _WatchPro_ today that the first new store will be a Rolex boutique in Seattle, which will open in the fall.",
+            "This will be followed by the globally important Rolex USA flagship in New York, which will open on 5th Avenue at the end of 2026 or early 2027, with Bucherer taking over operational management.",
+            "That store will occupy a massive 43,000 square feet over four floors, making it the largest in the world.",
+            "New multi-brand showrooms are also planned to open next year in Washington, DC, and Brooklyn’s Williamsburg neighborhood in 2027."
+          ]
+        },
+        {
+          "url": "https://luxuryguideusa.com/weston-jewelers-rolex-certified-pre-owned-program",
+          "title": "Weston Jewelers Joins Global Rolex Certified Pre-Owned Program",
+          "excerpts": [
+            "# Weston Jewelers Joins Global Rolex Certified Pre-Owned Program",
+            "July 27, 2026",
+            "Photo courtesy: RCPO via Weston Jewelers.",
+            "[Weston Jewelers](https://luxuryguideusa.com/weston-jewelers-25-years-south-florida/) , a family-owned luxury jeweler serving South Florida for more than 25 years, has officially launched the Rolex Certified Pre-Owned program at its Weston Town Center location in Weston, Forida. As an Official Rolex Jeweler, the launch marks a new chapter in Weston Jewelers’ long-standing relationship with Rolex and expands its offerings for clients seeking exceptional timepieces.",
+            "“Trust means everything in our business, and joining the Rolex Certified Pre-Owned program allows us to build on the relationships we’ve established with our clients over the past 25 years,” said Ed Dikes, CEO and Co-founder of Weston Jewelers. “We’re fortunate that our clients have continued to rely on us for guidance and expertise when selecting that special piece to last a lifetime and pass down from generation to generation. This program allows us to offer clients a new way to acquire a Rolex [timepiece](https://luxuryguideusa.com/articles/fashion-accessories/?tx_category=timepieces) with confidence and the promise of a true Rolex experience.”"
+          ]
+        },
+        {
+          "url": "https://www.lvluxuryjewelers.com/journals/tudor-boutique-palazzo-opening-2026",
+          "title": "LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The  Palazzo Resort in Las Vegas",
+          "excerpts": [
+            "# LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The Palazzo Resort in Las Vegas",
+            "March 20th, 2026",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas.",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas, located in the Palazzo lobby adjacent to registration. Officially opened in November 2025, the boutique marks a new chapter for TUDOR’s presence on the Las Vegas Strip—delivering an elevated, boutique-only experience for collectors and enthusiasts alike.",
+            "The evening welcomed over 100 VIP guests to Electra Cocktail Club at The Palazzo, where attendees enjoyed specialty cocktails and explored boutique-only TUDOR editions, curated for those seeking distinctive references available exclusively through TUDOR Boutiques. The celebration was hosted by TUDOR alongside LV Luxury leadership Ezra Bekhor (CEO) and Alan Bekhor (COO & President), with Christine Sidoris (Vice President) welcoming guests for an intimate evening of hospitality, horology, and community."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques",
+          "title": "Rolex completes golden triangle of monobrand boutiques",
+          "excerpts": [
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) December 3, 2025 December 3, 2025",
+            "# Rolex completes golden triangle of monobrand boutiques",
+            "Miami Design District is the latest luxury shopping destination to welcome a major monobrand store.",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Rolex%20completes%20golden%20triangle%20of%20monobrand%20boutiques&url=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [MAIL](mailto:?subject=Rolex%20completes%20golden%20triangle%20of%20monobrand%20boutiques&body=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/ \"Share by Email\")",
+            "First was the opening of a towering Rolex boutique on Rodeo Drive by its Beverly Hills, Los Angeles, partner Gearys in December last year.",
+            "Then came London Jewelers cutting the ribbon on a boutique in the Hamptons of Long Island, NY, which housed Rolex in a converted home built by a wealthy industrialist as a holiday retreat at the end of the 19th century.",
+            "Now Miami residents have their own Rolex boutique, this time run by Luxury Swiss, which has upgraded its presence in the iconic Miami Design District.",
+            "With new boutiques in New York, California and Florida, the brand now has a golden triangle of stores in America’s corner states completed within the past 12 months.",
+            "Luxury Swiss in Miami is owned by the Holzman family, whose patriarch Seymour Holzman passed away last year. His son, Steven Holtzman, runs C.D. Peacock in Chicago, which is home to one of the largest Rolex spaces in Illinois.",
+            "The opening of a Rolex boutique in the Miami Design District is the culmination of three decades partnering with The Crown for Luxury Swiss.",
+            "“Our family is deeply grateful for over 30 years of partnership with Rolex. The opening of our new Rolex Boutique in the Miami Design District — a premier destination for art, culture, and luxury shopping — offers an exceptional Rolex experience in a space that beautifully showcases the brand’s timeless craftsmanship and heritage,” Steven Holtzman, vice chairman of Luxury Swiss, says.",
+            "The new boutique offers almost 5,000 square feet of retail space and blends the signature styling of Rolex with some nods to its host city and particularly the architecture of the Miami Design District."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/",
+          "title": "Fink's Jewelers joins Rolex Certified Pre-Owned program - WATCHPRO USA",
+          "excerpts": [
+            "Fink's joins global programme, which is now running through over 200 Rolex stores.",
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) May 16, 2025 May 16, 2025",
+            "[TW](http://twitter.com/share?text=Fink’s Jewelers joins Rolex Certified Pre-Owned program&url=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [MAIL](mailto:?subject=Fink’s Jewelers joins Rolex Certified Pre-Owned program&body=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/ \"Share by Email\")",
+            "Fink’s Jewelers is the latest retailer to join the Rolex Certified Pre-Owned program.",
+            "The jeweler has ten stores across Tennessee, Virginia, and North Carolina.",
+            "The first location to offer CPO Rolex watches will be Fink’s store in SouthPark Mall in Charlotte, NC."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "medium",
+      "reasoning": "The November 9 announcement states that Zadok launched Rolex CPO and names its online channel and Austin Domain showroom.",
+      "sources": [
+        {
+          "url": "https://www.einnews.com/pr_news/955642217/zadok-jewelers-launches-rolex-certified-pre-owned-program",
+          "title": "Zadok Jewelers Launches Rolex Certified Pre-Owned Program - EIN Presswire",
+          "excerpts": [
+            "AUSTIN, TX, UNITED STATES, November 9, 2026 / [EINPresswire.com](https://www.einpresswire.com/?promo=4700) / -- [Zadok Jewelers](http://zadok.com/) , the family-owned Texas jeweler, announces the launch of the Rolex Certified Pre-Owned program in partnership with Rolex. The program offers clients access to a curated selection of Rolex Certified Pre-Owned watches both online at [Zadok.com](http://zadok.com/pages/rolex-certified-pre-owned) and within a dedicated Rolex Certified Pre-Owned environment at its Austin showroom in The Domain.  ",
+            "The collection spans Professional and Classic models and includes a selection of highly sought-after references. Each timepiece offers clients the opportunity to discover Rolex watches from across the brand’s history with the assurance, service, and expertise of an Official Rolex Jeweler.  "
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "medium",
+      "reasoning": "The report identifies Bellevue as Washington’s first stand-alone Rolex store and says the 4,700-square-foot location opened in October.",
+      "sources": [
+        {
+          "url": "https://mynorthwest.com/lifestyle/washington-bellevue-rolex/4294285",
+          "title": "Luxury time arrives: Washington's first Rolex store opens in Bellevue - MyNorthwest.com",
+          "excerpts": [
+            "Luxury shoppers of the Pacific Northwest now have a new, boutique stop for their next shopping trip. The first stand-alone Rolex store in all of Washington is now open in Bellevue’s The Shops at The Bravern, the [_Puget Sound Business Journal_](https://www.bizjournals.com/seattle/news/2026/10/28/rolex-shops-at-bravern-bellevue-luxury-retail-open.html) reported.",
+            "The Swiss luxury watchmaker opened the 4,700-square-foot building in October, just before the holiday shopping season kicks off."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "medium",
+      "reasoning": "WatchPro reports four planned showrooms, their named locations, and a projection of 44 U.S. stores by the end of 2027.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores",
+          "title": "Bucherer USA to open four additional Rolex showrooms",
+          "excerpts": [
+            "# Bucherer to open four additional Rolex showrooms in United States",
+            "Rolex-owned retailer will expand to 44 US stores by the end of 2027",
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) July 29, 2026 July 29, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&url=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [MAIL](mailto:?subject=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&body=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/ \"Share by Email\")",
+            "**[Bucherer](http://www.bucherer.com/) , which has been owned by Rolex since 2023, will open four new showrooms in 2026 and 2027 with the brand.**",
+            "A spokesperson for [Bucherer](https://usa.watchpro.com/?s=bucherer) told _WatchPro_ today that the first new store will be a Rolex boutique in Seattle, which will open in the fall.",
+            "This will be followed by the globally important Rolex USA flagship in New York, which will open on 5th Avenue at the end of 2026 or early 2027, with Bucherer taking over operational management.",
+            "That store will occupy a massive 43,000 square feet over four floors, making it the largest in the world.",
+            "New multi-brand showrooms are also planned to open next year in Washington, DC, and Brooklyn’s Williamsburg neighborhood in 2027."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.3",
+      "confidence": "medium",
+      "reasoning": "The article is dated July 27, 2026 and says Weston Jewelers launched Rolex CPO at its Weston Town Center location.",
+      "sources": [
+        {
+          "url": "https://luxuryguideusa.com/weston-jewelers-rolex-certified-pre-owned-program",
+          "title": "Weston Jewelers Joins Global Rolex Certified Pre-Owned Program",
+          "excerpts": [
+            "# Weston Jewelers Joins Global Rolex Certified Pre-Owned Program",
+            "July 27, 2026",
+            "Photo courtesy: RCPO via Weston Jewelers.",
+            "[Weston Jewelers](https://luxuryguideusa.com/weston-jewelers-25-years-south-florida/) , a family-owned luxury jeweler serving South Florida for more than 25 years, has officially launched the Rolex Certified Pre-Owned program at its Weston Town Center location in Weston, Forida. As an Official Rolex Jeweler, the launch marks a new chapter in Weston Jewelers’ long-standing relationship with Rolex and expands its offerings for clients seeking exceptional timepieces.",
+            "“Trust means everything in our business, and joining the Rolex Certified Pre-Owned program allows us to build on the relationships we’ve established with our clients over the past 25 years,” said Ed Dikes, CEO and Co-founder of Weston Jewelers. “We’re fortunate that our clients have continued to rely on us for guidance and expertise when selecting that special piece to last a lifetime and pass down from generation to generation. This program allows us to offer clients a new way to acquire a Rolex [timepiece](https://luxuryguideusa.com/articles/fashion-accessories/?tx_category=timepieces) with confidence and the promise of a true Rolex experience.”"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.4",
+      "confidence": "medium",
+      "reasoning": "LV Luxury’s announcement identifies the Palazzo Resort TUDOR boutique and states that it officially opened in November 2025.",
+      "sources": [
+        {
+          "url": "https://www.lvluxuryjewelers.com/journals/tudor-boutique-palazzo-opening-2026",
+          "title": "LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The  Palazzo Resort in Las Vegas",
+          "excerpts": [
+            "# LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The Palazzo Resort in Las Vegas",
+            "March 20th, 2026",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas.",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas, located in the Palazzo lobby adjacent to registration. Officially opened in November 2025, the boutique marks a new chapter for TUDOR’s presence on the Las Vegas Strip—delivering an elevated, boutique-only experience for collectors and enthusiasts alike.",
+            "The evening welcomed over 100 VIP guests to Electra Cocktail Club at The Palazzo, where attendees enjoyed specialty cocktails and explored boutique-only TUDOR editions, curated for those seeking distinctive references available exclusively through TUDOR Boutiques. The celebration was hosted by TUDOR alongside LV Luxury leadership Ezra Bekhor (CEO) and Alan Bekhor (COO & President), with Christine Sidoris (Vice President) welcoming guests for an intimate evening of hospitality, horology, and community."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.5",
+      "confidence": "medium",
+      "reasoning": "The December 2025 report says Miami residents had a Rolex boutique operated by Luxury Swiss and describes its retail space.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques",
+          "title": "Rolex completes golden triangle of monobrand boutiques",
+          "excerpts": [
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) December 3, 2025 December 3, 2025",
+            "# Rolex completes golden triangle of monobrand boutiques",
+            "Miami Design District is the latest luxury shopping destination to welcome a major monobrand store.",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Rolex%20completes%20golden%20triangle%20of%20monobrand%20boutiques&url=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/) [MAIL](mailto:?subject=Rolex%20completes%20golden%20triangle%20of%20monobrand%20boutiques&body=https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques/ \"Share by Email\")",
+            "First was the opening of a towering Rolex boutique on Rodeo Drive by its Beverly Hills, Los Angeles, partner Gearys in December last year.",
+            "Then came London Jewelers cutting the ribbon on a boutique in the Hamptons of Long Island, NY, which housed Rolex in a converted home built by a wealthy industrialist as a holiday retreat at the end of the 19th century.",
+            "Now Miami residents have their own Rolex boutique, this time run by Luxury Swiss, which has upgraded its presence in the iconic Miami Design District.",
+            "With new boutiques in New York, California and Florida, the brand now has a golden triangle of stores in America’s corner states completed within the past 12 months.",
+            "Luxury Swiss in Miami is owned by the Holzman family, whose patriarch Seymour Holzman passed away last year. His son, Steven Holtzman, runs C.D. Peacock in Chicago, which is home to one of the largest Rolex spaces in Illinois.",
+            "The opening of a Rolex boutique in the Miami Design District is the culmination of three decades partnering with The Crown for Luxury Swiss.",
+            "“Our family is deeply grateful for over 30 years of partnership with Rolex. The opening of our new Rolex Boutique in the Miami Design District — a premier destination for art, culture, and luxury shopping — offers an exceptional Rolex experience in a space that beautifully showcases the brand’s timeless craftsmanship and heritage,” Steven Holtzman, vice chairman of Luxury Swiss, says.",
+            "The new boutique offers almost 5,000 square feet of retail space and blends the signature styling of Rolex with some nods to its host city and particularly the architecture of the Miami Design District."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.6",
+      "confidence": "medium",
+      "reasoning": "The May 16, 2025 report identifies Fink’s as a CPO program entrant and names its Charlotte SouthPark Mall location as the first CPO outlet.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/",
+          "title": "Fink's Jewelers joins Rolex Certified Pre-Owned program - WATCHPRO USA",
+          "excerpts": [
+            "Fink's joins global programme, which is now running through over 200 Rolex stores.",
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) May 16, 2025 May 16, 2025",
+            "[TW](http://twitter.com/share?text=Fink’s Jewelers joins Rolex Certified Pre-Owned program&url=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/) [MAIL](mailto:?subject=Fink’s Jewelers joins Rolex Certified Pre-Owned program&body=https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/ \"Share by Email\")",
+            "Fink’s Jewelers is the latest retailer to join the Rolex Certified Pre-Owned program.",
+            "The jeweler has ten stores across Tennessee, Virginia, and North Carolina.",
+            "The first location to offer CPO Rolex watches will be Fink’s store in SouthPark Mall in Charlotte, NC."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.0",
+      "confidence": "medium",
+      "reasoning": "The cited expansion report gives an expected Bucherer store total but does not provide a complete baseline or combined inventory for all three brands, leaving the overall net change unresolved.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores",
+          "title": "Bucherer USA to open four additional Rolex showrooms",
+          "excerpts": [
+            "# Bucherer to open four additional Rolex showrooms in United States",
+            "Rolex-owned retailer will expand to 44 US stores by the end of 2027",
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) July 29, 2026 July 29, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&url=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/) [MAIL](mailto:?subject=Bucherer%20to%20open%20four%20additional%20Rolex%20showrooms%20in%20United%20States&body=https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores/ \"Share by Email\")",
+            "**[Bucherer](http://www.bucherer.com/) , which has been owned by Rolex since 2023, will open four new showrooms in 2026 and 2027 with the brand.**",
+            "A spokesperson for [Bucherer](https://usa.watchpro.com/?s=bucherer) told _WatchPro_ today that the first new store will be a Rolex boutique in Seattle, which will open in the fall.",
+            "This will be followed by the globally important Rolex USA flagship in New York, which will open on 5th Avenue at the end of 2026 or early 2027, with Bucherer taking over operational management.",
+            "That store will occupy a massive 43,000 square feet over four floors, making it the largest in the world.",
+            "New multi-brand showrooms are also planned to open next year in Washington, DC, and Brooklyn’s Williamsburg neighborhood in 2027."
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "answer": "Within the period, documented additions include Rolex boutiques in Miami (December 2025) and Bellevue (October 2026), a TUDOR boutique in Las Vegas (opened November 2025), and CPO offerings at Fink’s in Charlotte, Weston Jewelers, and Zadok in Austin/online. Bucherer also announced four further Rolex showrooms planned for 2026–27 in Seattle, Manhattan, Washington, D.C., and Brooklyn, projecting 44 U.S. stores by the end of 2027; the sources do not establish the net change across all three brands.",
+    "asOfDate": "2026-11-09",
+    "items": [
+      {
+        "statement": "Zadok Jewelers launched Rolex Certified Pre-Owned online and in a dedicated environment at its Austin showroom in The Domain.",
+        "date": "2026-11-09",
+        "sourceUrl": "https://www.einnews.com/pr_news/955642217/zadok-jewelers-launches-rolex-certified-pre-owned-program",
+        "excerpt": "within a dedicated Rolex Certified Pre-Owned environment at its Austin showroom in The Domain."
+      },
+      {
+        "statement": "Rolex opened a 4,700-square-foot store in Bellevue in October 2026, its first stand-alone store in Washington state.",
+        "date": "2026-10",
+        "sourceUrl": "https://mynorthwest.com/lifestyle/washington-bellevue-rolex/4294285",
+        "excerpt": "opened the 4,700-square-foot building in October"
+      },
+      {
+        "statement": "Bucherer announced four additional U.S. Rolex showrooms planned for 2026–27, projecting 44 U.S. stores by the end of 2027.",
+        "date": "2026-07-29",
+        "sourceUrl": "https://usa.watchpro.com/bucherer-usa-to-open-four-additional-rolex-stores",
+        "excerpt": "will open four new showrooms in 2026 and 2027 with the brand."
+      },
+      {
+        "statement": "Weston Jewelers launched Rolex Certified Pre-Owned at its Weston Town Center location in Weston, Florida.",
+        "date": "2026-07-27",
+        "sourceUrl": "https://luxuryguideusa.com/weston-jewelers-rolex-certified-pre-owned-program",
+        "excerpt": "officially launched the Rolex Certified Pre-Owned program at its Weston Town Center location in Weston"
+      },
+      {
+        "statement": "A new TUDOR boutique at The Palazzo Resort in Las Vegas officially opened in November 2025.",
+        "date": "2025-11",
+        "sourceUrl": "https://www.lvluxuryjewelers.com/journals/tudor-boutique-palazzo-opening-2026",
+        "excerpt": "Officially opened in November 2025, the boutique marks a new chapter for TUDOR’s presence on the Las Vegas Strip"
+      },
+      {
+        "statement": "Rolex added a Miami Design District boutique run by Luxury Swiss, reported open by December 3, 2025.",
+        "date": "2025-12-03",
+        "sourceUrl": "https://usa.watchpro.com/rolex-completes-golden-triangle-of-boutiques",
+        "excerpt": "Now Miami residents have their own Rolex boutique, this time run by Luxury Swiss"
+      },
+      {
+        "statement": "Fink’s Jewelers joined the Rolex CPO program, with its Charlotte SouthPark Mall store identified as its first CPO location.",
+        "date": "2025-05-16",
+        "sourceUrl": "https://usa.watchpro.com/ten-door-jeweller-joins-rolex-certified-pre-owned-programme/",
+        "excerpt": "The first location to offer CPO Rolex watches will be Fink’s store in SouthPark Mall in Charlotte, NC."
+      }
+    ],
+    "unresolved": [
+      "A comprehensive net change in U.S. locations across Rolex, Tudor, and Bucherer could not be established from these sources."
+    ]
+  }
+}

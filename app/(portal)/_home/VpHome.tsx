@@ -7,7 +7,10 @@ import { Cite, citeOf } from '@/components/ui/Cite';
 import { DataTable } from '@/components/ui/DataTable';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { StatTile } from '@/components/ui/StatTile';
-import { world } from '@/lib/config';
+import Link from 'next/link';
+import { BearsOn, Recorded } from '@/components/blocks/SignalCard';
+import { railItem, research, world } from '@/lib/config';
+import { MISSING, listSignals } from '@/lib/research/read';
 import { getNationalKpis } from '@/lib/data/home';
 import { listProposals } from '@/lib/data/proposals';
 import { getChannelEconomics, getChannelScopes, getWavePlan } from '@/lib/data/transition';
@@ -16,6 +19,7 @@ import { DIRECT_MARGIN_PCT, LEGACY_MARGIN_PCT } from '@/lib/economics';
 import { change, count, pct, usd, usdBare } from '@/lib/format';
 
 const TOP_PROPOSALS = 5;
+const signalsItem = railItem('/signals');
 
 export async function VpHome() {
   const [kpis, econ, scopes, plan, pending] = await Promise.all([
@@ -120,6 +124,35 @@ export async function VpHome() {
         flush
       >
         <WavePlanTable plan={plan} />
+      </Card>
+
+      <Card
+        title={signalsItem.label}
+        aside={
+          <Link href={signalsItem.href} className="text-ink underline decoration-line-strong underline-offset-2">
+            {`All ${count(research.tasks.signals.length)} signals`}
+          </Link>
+        }
+        flush
+      >
+        <ul className="divide-y divide-line">
+          {listSignals()
+            .slice(0, research.homeSignals)
+            .map((s) => (
+              <li key={s.id} className="px-3 py-2.5 text-sm">
+                <p className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  <Link href={`${signalsItem.href}#${s.id}`} className="font-semibold text-ink underline decoration-line-strong underline-offset-2">
+                    {s.topic}
+                  </Link>
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-3">
+                    <BearsOn links={s.links} />
+                    {s.recording ? <Recorded date={s.recording.recordedDate} stale={s.stale} /> : null}
+                  </span>
+                </p>
+                <p className={s.recording ? 'mt-1 line-clamp-2 text-ink-2' : 'mt-1 text-ink-3'}>{s.recording ? s.recording.output.answer : MISSING}</p>
+              </li>
+            ))}
+        </ul>
       </Card>
 
       <Card title={`Top ${TOP_PROPOSALS} pending proposals by impact`} aside={`${count(pending.length)} awaiting a decision`} flush>

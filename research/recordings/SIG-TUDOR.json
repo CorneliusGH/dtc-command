@@ -1,0 +1,220 @@
+{
+  "kind": "signal",
+  "taskId": "SIG-TUDOR",
+  "topic": "Tudor public news",
+  "question": "What has Tudor announced publicly in the last 12 months about US boutiques, retail partners, e-commerce, pricing or digital owner services?",
+  "links": [
+    "FCT-01",
+    "FCT-04",
+    "FCT-06"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_f10c7f0970c2434880b83358541a7633",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T15:55:12.621Z",
+  "input": "What has Tudor announced publicly in the last 12 months about US boutiques, retail partners, e-commerce, pricing or digital owner services?\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "medium",
+      "reasoning": "The latest-dated relevant published item in the evidence is National Jeweler’s report dated 2026-12-05, which describes Tudor’s presence in the Honolulu retail location.",
+      "sources": [
+        {
+          "url": "https://nationaljeweler.com/articles/14784-ben-bridge-debuts-new-honolulu-boutique",
+          "title": "Ben Bridge Debuts New Honolulu Boutique | National Jeweler",
+          "excerpts": [
+            "Fittingly, the Tudor section incorporates elements inspired by Hawaiian surf culture, including a branded surfboard display, and highlights its dive watches, like the Tudor “Black Bay.”"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "National Jeweler documents Tudor’s inclusion in a Ben Bridge Honolulu store; LV Luxury’s release gives the Las Vegas boutique’s opening month; WatchPro reports both the 2026 U.S. average price increase and the earlier model-dependent preview.",
+      "sources": [
+        {
+          "url": "https://nationaljeweler.com/articles/14784-ben-bridge-debuts-new-honolulu-boutique",
+          "title": "Ben Bridge Debuts New Honolulu Boutique | National Jeweler",
+          "excerpts": [
+            "The 3,300-square-foot space opened Feb. 27, and features Ben Bridge’s signature collections alongside Longines, Tudor, and Zenith.  "
+          ]
+        },
+        {
+          "url": "https://www.lvluxuryjewelers.com/journals/tudor-boutique-palazzo-opening-2026",
+          "title": "LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The Palazzo Resort in Las Vegas",
+          "excerpts": [
+            "# LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The Palazzo Resort in Las Vegas",
+            "March 20th, 2026",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas.",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas, located in the Palazzo lobby adjacent to registration. Officially opened in November 2025, the boutique marks a new chapter for TUDOR’s presence on the Las Vegas Strip—delivering an elevated, boutique-only experience for collectors and enthusiasts alike."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/rolex-audemars-piguet-and-tudor-increase-prices/",
+          "title": "Rolex, Audemars Piguet and Tudor increase prices",
+          "excerpts": [
+            "Tudor has increased prices for 2026 by an average of 5.6% in the United States and, surprisingly, by a slightly higher 5.6% in the UK."
+          ]
+        },
+        {
+          "url": "https://www.watchpro.com/exclusive-tudor-limits-2026-price-rises-to-4-8/",
+          "title": "EXCLUSIVE: Tudor Limits 2026 Price Rises To 4-8%",
+          "excerpts": [
+            "# EXCLUSIVE: Tudor limits 2026 price rises to 4-8%",
+            "Simple steel watches rise by 4.5% but gold and more complex chronographs are hiked by more.",
+            "by [Rob Corder](https://www.watchpro.com/author/rob-corder/) December 23, 2025 December 23, 2025"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "low",
+      "reasoning": "The dated sources establishing the U.S. store and pricing developments do not establish a dated U.S. e-commerce expansion or new digital owner service during the requested period.",
+      "sources": []
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "The cited passages directly give the Honolulu store’s opening date and Tudor presence, the reported U.S. price increase and advance model-level price details, and the November 2025 opening of the Las Vegas boutique.",
+      "sources": [
+        {
+          "url": "https://nationaljeweler.com/articles/14784-ben-bridge-debuts-new-honolulu-boutique",
+          "title": "Ben Bridge Debuts New Honolulu Boutique | National Jeweler",
+          "excerpts": [
+            "The 3,300-square-foot space opened Feb. 27, and features Ben Bridge’s signature collections alongside Longines, Tudor, and Zenith.  "
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/rolex-audemars-piguet-and-tudor-increase-prices/",
+          "title": "Rolex, Audemars Piguet and Tudor increase prices",
+          "excerpts": [
+            "Tudor has increased prices for 2026 by an average of 5.6% in the United States and, surprisingly, by a slightly higher 5.6% in the UK."
+          ]
+        },
+        {
+          "url": "https://www.watchpro.com/exclusive-tudor-limits-2026-price-rises-to-4-8/",
+          "title": "EXCLUSIVE: Tudor Limits 2026 Price Rises To 4-8%",
+          "excerpts": [
+            "# EXCLUSIVE: Tudor limits 2026 price rises to 4-8%",
+            "Simple steel watches rise by 4.5% but gold and more complex chronographs are hiked by more.",
+            "by [Rob Corder](https://www.watchpro.com/author/rob-corder/) December 23, 2025 December 23, 2025"
+          ]
+        },
+        {
+          "url": "https://www.lvluxuryjewelers.com/journals/tudor-boutique-palazzo-opening-2026",
+          "title": "LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The Palazzo Resort in Las Vegas",
+          "excerpts": [
+            "# LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The Palazzo Resort in Las Vegas",
+            "March 20th, 2026",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas.",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas, located in the Palazzo lobby adjacent to registration. Officially opened in November 2025, the boutique marks a new chapter for TUDOR’s presence on the Las Vegas Strip—delivering an elevated, boutique-only experience for collectors and enthusiasts alike."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "medium",
+      "reasoning": "The passage states that the Honolulu store opened Feb. 27 and lists Tudor among the brands carried.",
+      "sources": [
+        {
+          "url": "https://nationaljeweler.com/articles/14784-ben-bridge-debuts-new-honolulu-boutique",
+          "title": "Ben Bridge Debuts New Honolulu Boutique | National Jeweler",
+          "excerpts": [
+            "The 3,300-square-foot space opened Feb. 27, and features Ben Bridge’s signature collections alongside Longines, Tudor, and Zenith.  "
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "medium",
+      "reasoning": "WatchPro states that Tudor’s 2026 U.S. prices increased by an average of 5.6%.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/rolex-audemars-piguet-and-tudor-increase-prices/",
+          "title": "Rolex, Audemars Piguet and Tudor increase prices",
+          "excerpts": [
+            "Tudor has increased prices for 2026 by an average of 5.6% in the United States and, surprisingly, by a slightly higher 5.6% in the UK."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "medium",
+      "reasoning": "The report dated Dec. 23 gives a 4.5% planned rise for simple steel watches and says gold and more complex chronographs would rise more.",
+      "sources": [
+        {
+          "url": "https://www.watchpro.com/exclusive-tudor-limits-2026-price-rises-to-4-8/",
+          "title": "EXCLUSIVE: Tudor Limits 2026 Price Rises To 4-8%",
+          "excerpts": [
+            "# EXCLUSIVE: Tudor limits 2026 price rises to 4-8%",
+            "Simple steel watches rise by 4.5% but gold and more complex chronographs are hiked by more.",
+            "by [Rob Corder](https://www.watchpro.com/author/rob-corder/) December 23, 2025 December 23, 2025"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.3",
+      "confidence": "medium",
+      "reasoning": "The release says the Las Vegas boutique had opened in November 2025 and identifies LV Luxury and Tudor as hosts of its grand-opening event.",
+      "sources": [
+        {
+          "url": "https://www.lvluxuryjewelers.com/journals/tudor-boutique-palazzo-opening-2026",
+          "title": "LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The Palazzo Resort in Las Vegas",
+          "excerpts": [
+            "# LV Luxury and TUDOR Celebrate Grand Opening of New TUDOR Boutique at The Palazzo Resort in Las Vegas",
+            "March 20th, 2026",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas.",
+            "LV Luxury and TUDOR hosted a grand opening celebration on February 11, 2026, honoring the debut of the new TUDOR Boutique at The Palazzo Resort Las Vegas, located in the Palazzo lobby adjacent to registration. Officially opened in November 2025, the boutique marks a new chapter for TUDOR’s presence on the Las Vegas Strip—delivering an elevated, boutique-only experience for collectors and enthusiasts alike."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.0",
+      "confidence": "low",
+      "reasoning": "The evidence reviewed supports the retail and price facts but provides no dated announcement establishing a U.S. e-commerce expansion or digital owner-service launch.",
+      "sources": []
+    }
+  ],
+  "output": {
+    "answer": "U.S. retail developments included a Ben Bridge Honolulu store with Tudor among its watch brands (opened Feb. 27, 2026) and the Palazzo Tudor boutique in Las Vegas, which LV Luxury and Tudor reported had opened in November 2025; WatchPro reported a 5.6% average U.S. price rise for 2026, after previewing model-dependent increases. I could not establish a dated U.S. e-commerce expansion or digital owner-service announcement in the period.",
+    "asOfDate": "2026-12-05",
+    "items": [
+      {
+        "statement": "Ben Bridge’s Ala Moana store in Honolulu opened on Feb. 27, 2026, with Tudor among the watch brands it carried.",
+        "date": "2026-02-27",
+        "sourceUrl": "https://nationaljeweler.com/articles/14784-ben-bridge-debuts-new-honolulu-boutique",
+        "excerpt": "The 3,300-square-foot space opened Feb. 27, and features Ben Bridge’s signature collections alongside Longines, Tudor, and Zenith."
+      },
+      {
+        "statement": "WatchPro reported that Tudor’s U.S. prices for 2026 rose by an average of 5.6%.",
+        "date": "2026-01-01",
+        "sourceUrl": "https://usa.watchpro.com/rolex-audemars-piguet-and-tudor-increase-prices/",
+        "excerpt": "Tudor has increased prices for 2026 by an average of 5.6% in the United States"
+      },
+      {
+        "statement": "WatchPro’s Dec. 23, 2025 preview said simple-steel Tudor watches would rise 4.5% in the new year, with gold and more complex chronographs increasing more.",
+        "date": "2025-12-23",
+        "sourceUrl": "https://www.watchpro.com/exclusive-tudor-limits-2026-price-rises-to-4-8/",
+        "excerpt": "Simple steel watches rise by 4.5% but gold and more complex chronographs are hiked by more."
+      },
+      {
+        "statement": "A March 2026 release from LV Luxury and Tudor said the Palazzo boutique in Las Vegas had officially opened in November 2025.",
+        "date": "2025-11",
+        "sourceUrl": "https://www.lvluxuryjewelers.com/journals/tudor-boutique-palazzo-opening-2026",
+        "excerpt": "Officially opened in November 2025, the boutique marks a new chapter for TUDOR’s presence on the Las Vegas Strip"
+      }
+    ],
+    "unresolved": [
+      "I could not establish a dated U.S. e-commerce expansion or digital owner-service announcement in the period."
+    ]
+  }
+}

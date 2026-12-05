@@ -1,0 +1,387 @@
+{
+  "kind": "assumption_watch",
+  "taskId": "WATCH-FCT-09",
+  "topic": "FCT-09 Peer client platform",
+  "question": "Does this statement still hold as of today? Statement: Richemont consolidated 25+ data sources into a client golden record on Salesforce, with a boutique app and myTrailhead training. Originally sourced from https://www.salesforce.com/de/customer-stories/richemont/ as of 2026. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.",
+  "links": [
+    "FCT-09"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_177ca4c7c39841d5b2e9203760e34ac6",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T16:03:54.788Z",
+  "input": "Does this statement still hold as of today? Statement: Richemont consolidated 25+ data sources into a client golden record on Salesforce, with a boutique app and myTrailhead training. Originally sourced from https://www.salesforce.com/de/customer-stories/richemont/ as of 2026. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "high",
+      "reasoning": "Salesforce's active-retirements page is expressly dated November 16, 2026, the newest dated fact used.",
+      "sources": [
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=000381744&type=1",
+          "title": "Salesforce Active Product & Feature Retirements | Salesforce Help",
+          "excerpts": [
+            "Publish Date: Nov 16, 2026",
+            "Description",
+            "**Updated** **November 16, 2026**",
+            "At Salesforce, we know that customer success is built on trust. We are committed to providing our customers with visibility into our product and feature retirement announcements and [philosophy](https://help.salesforce.com/s/articleView?id=000387126&type=1) to continue building trust. This page lists active Salesforce product and features in the retirement stage. Retirements in the end-of-renewal (EOR) phase will appear here only after the EOR date has passed. Each retirement listed on this page has been reviewed by our legal team and determined to have a customer impact. Retirements not listed here are communicated through release notes, help articles, or targeted emails."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "medium",
+      "reasoning": "Salesforce gives only a general, subscription-specific service end for myTrailhead; its Richemont case study describes the implementation but does not establish Richemont's current subscription status or migration.",
+      "sources": [
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=002475099&language=en_US",
+          "title": "Sales Enablement Retirement | Salesforce Help",
+          "excerpts": [
+            "Salesforce is retiring Sales Enablement (also known as Enablement Sites and myTrailhead) and will continue to honor your existing subscription until your product service end date.",
+            "Sales Enablement is a product that allows you to d eliver your company’s unique enablement content through a branded experience powered by the Trailhead online learning platform.",
+            "### **Why is Salesforce retiring Sales Enablement?**",
+            "Salesforce is focusing development on our outcomes-based [Enablement](https://www.salesforce.com/products/sales-enablement/) product (also called Sales Programs).",
+            "### **What does this change mean for me?**",
+            "You can use Sales Enablement until your current subscription ends, and we’re committed to maintenance and support during your subscription."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/de/customer-stories/richemont",
+          "title": "Richemont wird mit Salesforce zum Trailblazer bei Luxusgütern",
+          "excerpts": [
+            "2019 startete das Unternehmen unter dem Namen „Elevate“ eine Initiative zur Konsolidierung von über 25 Datenquellen für die konzernweite Vereinheitlichung seiner Prozesse. „Wir wollten die Effizienz steigern, indem wir den Kunden ins Zentrum unseres Betriebsmodells stellen und dabei genügend Flexibilität bewahren. Jede Maison muss sich anpassen können und jedem Kunden ein einzigartiges Erlebnis bieten, das für ihn personalisiert ist und trotzdem der Marken-DNA treu bleibt“, erklärt Meyer.",
+            "Die CRM-Kernplattform von Richemont baut auf der Service Cloud auf, und die Kundeninteraktionen werden mithilfe der Marketing Cloud optimiert. Der Konzern verwendet MyTrailhead, um die Mitarbeiter fortzubilden, die Nutzerakzeptanz zu fördern und die Plattformnutzung durch die Mitarbeiter zu erhöhen. „Das ‚Elevate‘-Programm bedeutete für unsere Mitarbeiter eine grosse Veränderung. Wir wussten, dass eine erfolgreiche Transformation nur möglich war, wenn wir unsere Mitarbeiter während der gesamten Umstellung unterstützen“, fügt Meyer hinzu. „MyTrailhead eignet sich dafür hervorragend.“",
+            "Als Teil von „Elevate“ führte Richemont einen speziellen Arbeitsbereich für Akzeptanz und Schulung ein, um Mitarbeiter in fünf wichtigen Funktionen mit den Vorteilen des Programms und der Rolle, die es für das Unternehmenswachstum spielt, vertraut zu machen. In jeder Maison wurden spezielle Konzernsponsoren und Exekutivausschüsse eingerichtet. MyTrailhead wird von einem dedizierten Produktteam im „Elevate“-Kernteam verwaltet, das eine einzigartige Kombination von Marketing- und IT-Talenten vereint. Manche der Mitglieder verfügen über langjährige Konzernerfahrung, andere sind neu und haben die aktuellen digitalen Kompetenzen, die für eine erfolgreiche Transformation benötigt werden."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "verdict",
+      "confidence": "medium",
+      "reasoning": "The first-party Richemont case study supports the historical implementation, while the newer first-party Salesforce retirement notices make current myTrailhead status customer-specific and provide no evidence about Richemont's own account. The complete current claim therefore cannot be confirmed or definitively contradicted.",
+      "sources": [
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=000381744&type=1",
+          "title": "Salesforce Active Product & Feature Retirements | Salesforce Help",
+          "excerpts": [
+            "**Updated** **November 16, 2026**",
+            "At Salesforce, we know that customer success is built on trust. We are committed to providing our customers with visibility into our product and feature retirement announcements and [philosophy](https://help.salesforce.com/s/articleView?id=000387126&type=1) to continue building trust. This page lists active Salesforce product and features in the retirement stage. Retirements in the end-of-renewal (EOR) phase will appear here only after the EOR date has passed. Each retirement listed on this page has been reviewed by our legal team and determined to have a customer impact. Retirements not listed here are communicated through release notes, help articles, or targeted emails."
+          ]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=002475099&language=en_US",
+          "title": "Sales Enablement Retirement | Salesforce Help",
+          "excerpts": [
+            "Salesforce is retiring Sales Enablement (also known as Enablement Sites and myTrailhead) and will continue to honor your existing subscription until your product service end date.",
+            "Sales Enablement is a product that allows you to d eliver your company’s unique enablement content through a branded experience powered by the Trailhead online learning platform.",
+            "### **Why is Salesforce retiring Sales Enablement?**",
+            "Salesforce is focusing development on our outcomes-based [Enablement](https://www.salesforce.com/products/sales-enablement/) product (also called Sales Programs).",
+            "### **What does this change mean for me?**",
+            "You can use Sales Enablement until your current subscription ends, and we’re committed to maintenance and support during your subscription."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/de/customer-stories/richemont",
+          "title": "Richemont wird mit Salesforce zum Trailblazer bei Luxusgütern",
+          "excerpts": [
+            "2019 startete das Unternehmen unter dem Namen „Elevate“ eine Initiative zur Konsolidierung von über 25 Datenquellen für die konzernweite Vereinheitlichung seiner Prozesse. „Wir wollten die Effizienz steigern, indem wir den Kunden ins Zentrum unseres Betriebsmodells stellen und dabei genügend Flexibilität bewahren. Jede Maison muss sich anpassen können und jedem Kunden ein einzigartiges Erlebnis bieten, das für ihn personalisiert ist und trotzdem der Marken-DNA treu bleibt“, erklärt Meyer.",
+            "Die CRM-Kernplattform von Richemont baut auf der Service Cloud auf, und die Kundeninteraktionen werden mithilfe der Marketing Cloud optimiert. Der Konzern verwendet MyTrailhead, um die Mitarbeiter fortzubilden, die Nutzerakzeptanz zu fördern und die Plattformnutzung durch die Mitarbeiter zu erhöhen. „Das ‚Elevate‘-Programm bedeutete für unsere Mitarbeiter eine grosse Veränderung. Wir wussten, dass eine erfolgreiche Transformation nur möglich war, wenn wir unsere Mitarbeiter während der gesamten Umstellung unterstützen“, fügt Meyer hinzu. „MyTrailhead eignet sich dafür hervorragend.“",
+            "Als Teil von „Elevate“ führte Richemont einen speziellen Arbeitsbereich für Akzeptanz und Schulung ein, um Mitarbeiter in fünf wichtigen Funktionen mit den Vorteilen des Programms und der Rolle, die es für das Unternehmenswachstum spielt, vertraut zu machen. In jeder Maison wurden spezielle Konzernsponsoren und Exekutivausschüsse eingerichtet. MyTrailhead wird von einem dedizierten Produktteam im „Elevate“-Kernteam verwaltet, das eine einzigartige Kombination von Marketing- und IT-Talenten vereint. Manche der Mitglieder verfügen über langjährige Konzernerfahrung, andere sind neu und haben die aktuellen digitalen Kompetenzen, die für eine erfolgreiche Transformation benötigt werden."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The dated Richemont story reports the four original deployment elements. Later Salesforce retirement guidance, dated October 3 and November 16, 2026, says the product is retiring and that customer access continues only until the applicable subscription end, without disclosing Richemont's status.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/de/customer-stories/richemont/?bc=DB",
+          "title": "Richemont wird mit Salesforce zum Trailblazer bei Luxusgütern",
+          "excerpts": [
+            "25 Datenquellen aggregiert Richemont bietet Kunden dank Salesforce Luxus-Einkaufserlebnisse ... Der Konzern verwendet MyTrailhead, um die Mitarbeiter fortzubilden, die Nutzerakzeptanz zu fördern und die Plattformnutzung durch die Mitarbeiter zu erhöhen. ... „MyTrailhead eignet sich dafür hervorragend.“ ... Ein Beispiel: Die Service Cloud bringt Kundendaten von verschiedenen Kontaktpunkten in einem sogenannten „Golden Record“ zusammen. Die gesamte Kundenhistorie wird in einem Datensatz erfasst. ... Wenn neue Kunden heute eine Boutique betreten, haben sie sich vielleicht schon registriert und eine Wunschliste geschrieben. ... Die Mitarbeiter arbeiten mit einer speziellen App"
+          ]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=002475099&language=en_US",
+          "title": "Sales Enablement Retirement | Salesforce Help",
+          "excerpts": [
+            "Publish Date: Oct 3, 2026",
+            "Description",
+            "Salesforce is retiring Sales Enablement (also known as Enablement Sites and myTrailhead) and will continue to honor your existing subscription until your product service end date.",
+            "Sales Enablement is a product that allows you to d eliver your company’s unique enablement content through a branded experience powered by the Trailhead online learning platform.",
+            "### **Why is Salesforce retiring Sales Enablement?**",
+            "Salesforce is focusing development on our outcomes-based [Enablement](https://www.salesforce.com/products/sales-enablement/) product (also called Sales Programs).",
+            "### **What does this change mean for me?**",
+            "You can use Sales Enablement until your current subscription ends, and we’re committed to maintenance and support during your subscription."
+          ]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=000381744&type=1",
+          "title": "Salesforce Active Product & Feature Retirements | Salesforce Help",
+          "excerpts": [
+            "Publish Date: Nov 16, 2026",
+            "Description",
+            "**Updated** **November 16, 2026**",
+            "At Salesforce, we know that customer success is built on trust. We are committed to providing our customers with visibility into our product and feature retirement announcements and [philosophy](https://help.salesforce.com/s/articleView?id=000387126&type=1) to continue building trust. This page lists active Salesforce product and features in the retirement stage. Retirements in the end-of-renewal (EOR) phase will appear here only after the EOR date has passed. Each retirement listed on this page has been reviewed by our legal team and determined to have a customer impact. Retirements not listed here are communicated through release notes, help articles, or targeted emails."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "currentStatement",
+      "confidence": "medium",
+      "reasoning": "The Richemont case study supports the historic integration, customer record, boutique app, and training details. Salesforce's later notice establishes retirement but says subscriptions remain active until their own end dates, so the sources do not establish Richemont's present use.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/de/customer-stories/richemont",
+          "title": "Richemont wird mit Salesforce zum Trailblazer bei Luxusgütern",
+          "excerpts": [
+            "2019 startete das Unternehmen unter dem Namen „Elevate“ eine Initiative zur Konsolidierung von über 25 Datenquellen für die konzernweite Vereinheitlichung seiner Prozesse. „Wir wollten die Effizienz steigern, indem wir den Kunden ins Zentrum unseres Betriebsmodells stellen und dabei genügend Flexibilität bewahren. Jede Maison muss sich anpassen können und jedem Kunden ein einzigartiges Erlebnis bieten, das für ihn personalisiert ist und trotzdem der Marken-DNA treu bleibt“, erklärt Meyer.",
+            "Die CRM-Kernplattform von Richemont baut auf der Service Cloud auf, und die Kundeninteraktionen werden mithilfe der Marketing Cloud optimiert. Der Konzern verwendet MyTrailhead, um die Mitarbeiter fortzubilden, die Nutzerakzeptanz zu fördern und die Plattformnutzung durch die Mitarbeiter zu erhöhen. „Das ‚Elevate‘-Programm bedeutete für unsere Mitarbeiter eine grosse Veränderung. Wir wussten, dass eine erfolgreiche Transformation nur möglich war, wenn wir unsere Mitarbeiter während der gesamten Umstellung unterstützen“, fügt Meyer hinzu. „MyTrailhead eignet sich dafür hervorragend.“",
+            "Als Teil von „Elevate“ führte Richemont einen speziellen Arbeitsbereich für Akzeptanz und Schulung ein, um Mitarbeiter in fünf wichtigen Funktionen mit den Vorteilen des Programms und der Rolle, die es für das Unternehmenswachstum spielt, vertraut zu machen. In jeder Maison wurden spezielle Konzernsponsoren und Exekutivausschüsse eingerichtet. MyTrailhead wird von einem dedizierten Produktteam im „Elevate“-Kernteam verwaltet, das eine einzigartige Kombination von Marketing- und IT-Talenten vereint. Manche der Mitglieder verfügen über langjährige Konzernerfahrung, andere sind neu und haben die aktuellen digitalen Kompetenzen, die für eine erfolgreiche Transformation benötigt werden.",
+            "Ein Beispiel: Die Service Cloud bringt Kundendaten von verschiedenen Kontaktpunkten in einem sogenannten „Golden Record“ zusammen. Die gesamte Kundenhistorie wird in einem Datensatz erfasst. So haben Mitarbeiter im Verkauf und im Kontaktzentrum, die intern als „Botschafter“ bezeichnet werden, alle Informationen zur Hand, mit denen sie Kunden persönlich bedienen und Probleme schneller lösen können.",
+            "Die Mitarbeiter arbeiten mit einer speziellen App, die auf der Salesforce Plattform basiert. „Die App ist nutzerfreundlich und informiert Mitarbeiter über Bestand und Preise, sodass sie Kundenfragen gleich im Geschäft schnell und genau beantworten können“, erklärt Meyer.",
+            "Verkaufsmitarbeiter haben Zugriff auf den „Golden Record“ des Kunden und sehen die neusten Bestellungen, die Kunden online oder in Boutiquen auf der ganzen Welt aufgegeben haben. So wird der Datensatz immer aufschlussreicher."
+          ]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=002475099&language=en_US",
+          "title": "Sales Enablement Retirement | Salesforce Help",
+          "excerpts": [
+            "Salesforce is retiring Sales Enablement (also known as Enablement Sites and myTrailhead) and will continue to honor your existing subscription until your product service end date.",
+            "Sales Enablement is a product that allows you to d eliver your company’s unique enablement content through a branded experience powered by the Trailhead online learning platform.",
+            "### **Why is Salesforce retiring Sales Enablement?**",
+            "Salesforce is focusing development on our outcomes-based [Enablement](https://www.salesforce.com/products/sales-enablement/) product (also called Sales Programs).",
+            "### **What does this change mean for me?**",
+            "You can use Sales Enablement until your current subscription ends, and we’re committed to maintenance and support during your subscription."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "These dated facts are directly reported in Salesforce's retirement list, retirement notice, and Richemont customer story; the customer-story search record supplies its January 30, 2023 publication date and excerpts.",
+      "sources": [
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=000381744&type=1",
+          "title": "Salesforce Active Product & Feature Retirements | Salesforce Help",
+          "excerpts": [
+            "Publish Date: Nov 16, 2026",
+            "Description",
+            "**Updated** **November 16, 2026**",
+            "At Salesforce, we know that customer success is built on trust. We are committed to providing our customers with visibility into our product and feature retirement announcements and [philosophy](https://help.salesforce.com/s/articleView?id=000387126&type=1) to continue building trust. This page lists active Salesforce product and features in the retirement stage. Retirements in the end-of-renewal (EOR) phase will appear here only after the EOR date has passed. Each retirement listed on this page has been reviewed by our legal team and determined to have a customer impact. Retirements not listed here are communicated through release notes, help articles, or targeted emails."
+          ]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=002475099&language=en_US",
+          "title": "Sales Enablement Retirement | Salesforce Help",
+          "excerpts": [
+            "Publish Date: Oct 3, 2026",
+            "Description",
+            "Salesforce is retiring Sales Enablement (also known as Enablement Sites and myTrailhead) and will continue to honor your existing subscription until your product service end date.",
+            "Sales Enablement is a product that allows you to d eliver your company’s unique enablement content through a branded experience powered by the Trailhead online learning platform.",
+            "### **Why is Salesforce retiring Sales Enablement?**",
+            "Salesforce is focusing development on our outcomes-based [Enablement](https://www.salesforce.com/products/sales-enablement/) product (also called Sales Programs).",
+            "### **What does this change mean for me?**",
+            "You can use Sales Enablement until your current subscription ends, and we’re committed to maintenance and support during your subscription."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/de/customer-stories/richemont/?bc=DB",
+          "title": "Richemont wird mit Salesforce zum Trailblazer bei Luxusgütern",
+          "excerpts": [
+            "25 Datenquellen aggregiert Richemont bietet Kunden dank Salesforce Luxus-Einkaufserlebnisse ... Der Konzern verwendet MyTrailhead, um die Mitarbeiter fortzubilden, die Nutzerakzeptanz zu fördern und die Plattformnutzung durch die Mitarbeiter zu erhöhen. ... „MyTrailhead eignet sich dafür hervorragend.“ ... Ein Beispiel: Die Service Cloud bringt Kundendaten von verschiedenen Kontaktpunkten in einem sogenannten „Golden Record“ zusammen. Die gesamte Kundenhistorie wird in einem Datensatz erfasst. ... Wenn neue Kunden heute eine Boutique betreten, haben sie sich vielleicht schon registriert und eine Wunschliste geschrieben. ... Die Mitarbeiter arbeiten mit einer speziellen App"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "high",
+      "reasoning": "Salesforce dated the active retirement inventory November 16, 2026, and the row identifies Sales Enablement with order-end-date timing.",
+      "sources": [
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=000381744&type=1",
+          "title": "Salesforce Active Product & Feature Retirements | Salesforce Help",
+          "excerpts": [
+            "Publish Date: Nov 16, 2026",
+            "Description",
+            "**Updated** **November 16, 2026**",
+            "At Salesforce, we know that customer success is built on trust. We are committed to providing our customers with visibility into our product and feature retirement announcements and [philosophy](https://help.salesforce.com/s/articleView?id=000387126&type=1) to continue building trust. This page lists active Salesforce product and features in the retirement stage. Retirements in the end-of-renewal (EOR) phase will appear here only after the EOR date has passed. Each retirement listed on this page has been reviewed by our legal team and determined to have a customer impact. Retirements not listed here are communicated through release notes, help articles, or targeted emails.",
+            "|[Conga Quote and Invoice Generation](https://help.salesforce.com/s/articleView?id=005317711&type=1) |Order End Date |",
+            "|[Admin Assist](https://help.salesforce.com/apex/HTViewSolution?urlname=Admin-Assist-Feature-Retirement&language=en_US) |Order End Date |",
+            "|[Sales Enablement](https://help.salesforce.com/s/articleView?id=002475099&type=1) |Order End Date |",
+            "|[Work.com Employee Service](https://help.salesforce.com/s/articleView?id=005465453&type=1) \\- New for Nov |Order End Date |",
+            "|[AI Agent for Employees (IT & HR Service)](https://help.salesforce.com/s/articleView?id=005465207&type=1) \\- New for Nov |Order End Date |"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "high",
+      "reasoning": "Salesforce's notice says myTrailhead is retiring and existing subscribers can continue until their product service end date.",
+      "sources": [
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=002475099&language=en_US",
+          "title": "Sales Enablement Retirement | Salesforce Help",
+          "excerpts": [
+            "Publish Date: Oct 3, 2026",
+            "Description",
+            "Salesforce is retiring Sales Enablement (also known as Enablement Sites and myTrailhead) and will continue to honor your existing subscription until your product service end date.",
+            "Sales Enablement is a product that allows you to d eliver your company’s unique enablement content through a branded experience powered by the Trailhead online learning platform.",
+            "### **Why is Salesforce retiring Sales Enablement?**",
+            "Salesforce is focusing development on our outcomes-based [Enablement](https://www.salesforce.com/products/sales-enablement/) product (also called Sales Programs).",
+            "### **What does this change mean for me?**",
+            "You can use Sales Enablement until your current subscription ends, and we’re committed to maintenance and support during your subscription."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "high",
+      "reasoning": "The case study attributes the Elevate initiative to 2019 and explicitly says it sought to consolidate more than 25 sources; the dated search record identifies the customer-story publication as January 30, 2023.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/de/customer-stories/richemont/?bc=DB",
+          "title": "Richemont wird mit Salesforce zum Trailblazer bei Luxusgütern",
+          "excerpts": [
+            "25 Datenquellen aggregiert Richemont bietet Kunden dank Salesforce Luxus-Einkaufserlebnisse ... Der Konzern verwendet MyTrailhead, um die Mitarbeiter fortzubilden, die Nutzerakzeptanz zu fördern und die Plattformnutzung durch die Mitarbeiter zu erhöhen. ... „MyTrailhead eignet sich dafür hervorragend.“ ... Ein Beispiel: Die Service Cloud bringt Kundendaten von verschiedenen Kontaktpunkten in einem sogenannten „Golden Record“ zusammen. Die gesamte Kundenhistorie wird in einem Datensatz erfasst. ... Wenn neue Kunden heute eine Boutique betreten, haben sie sich vielleicht schon registriert und eine Wunschliste geschrieben. ... Die Mitarbeiter arbeiten mit einer speziellen App"
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/de/customer-stories/richemont",
+          "title": "Richemont wird mit Salesforce zum Trailblazer bei Luxusgütern",
+          "excerpts": [
+            "2019 startete das Unternehmen unter dem Namen „Elevate“ eine Initiative zur Konsolidierung von über 25 Datenquellen für die konzernweite Vereinheitlichung seiner Prozesse. „Wir wollten die Effizienz steigern, indem wir den Kunden ins Zentrum unseres Betriebsmodells stellen und dabei genügend Flexibilität bewahren. Jede Maison muss sich anpassen können und jedem Kunden ein einzigartiges Erlebnis bieten, das für ihn personalisiert ist und trotzdem der Marken-DNA treu bleibt“, erklärt Meyer."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.3",
+      "confidence": "high",
+      "reasoning": "The customer story directly states that Service Cloud unifies customer data from multiple touchpoints into a Golden Record.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/de/customer-stories/richemont",
+          "title": "Richemont wird mit Salesforce zum Trailblazer bei Luxusgütern",
+          "excerpts": [
+            "Ein Beispiel: Die Service Cloud bringt Kundendaten von verschiedenen Kontaktpunkten in einem sogenannten „Golden Record“ zusammen. Die gesamte Kundenhistorie wird in einem Datensatz erfasst. So haben Mitarbeiter im Verkauf und im Kontaktzentrum, die intern als „Botschafter“ bezeichnet werden, alle Informationen zur Hand, mit denen sie Kunden persönlich bedienen und Probleme schneller lösen können."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.4",
+      "confidence": "high",
+      "reasoning": "The case study directly describes MyTrailhead as a tool to train employees and encourage platform adoption.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/de/customer-stories/richemont",
+          "title": "Richemont wird mit Salesforce zum Trailblazer bei Luxusgütern",
+          "excerpts": [
+            "Die CRM-Kernplattform von Richemont baut auf der Service Cloud auf, und die Kundeninteraktionen werden mithilfe der Marketing Cloud optimiert. Der Konzern verwendet MyTrailhead, um die Mitarbeiter fortzubilden, die Nutzerakzeptanz zu fördern und die Plattformnutzung durch die Mitarbeiter zu erhöhen. „Das ‚Elevate‘-Programm bedeutete für unsere Mitarbeiter eine grosse Veränderung. Wir wussten, dass eine erfolgreiche Transformation nur möglich war, wenn wir unsere Mitarbeiter während der gesamten Umstellung unterstützen“, fügt Meyer hinzu. „MyTrailhead eignet sich dafür hervorragend.“"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.5",
+      "confidence": "high",
+      "reasoning": "The case study says staff use an app based on the Salesforce Platform, within the section about the boutique experience.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/de/customer-stories/richemont",
+          "title": "Richemont wird mit Salesforce zum Trailblazer bei Luxusgütern",
+          "excerpts": [
+            "Die Mitarbeiter arbeiten mit einer speziellen App, die auf der Salesforce Plattform basiert. „Die App ist nutzerfreundlich und informiert Mitarbeiter über Bestand und Preise, sodass sie Kundenfragen gleich im Geschäft schnell und genau beantworten können“, erklärt Meyer."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.0",
+      "confidence": "medium",
+      "reasoning": "The sources identify only general subscription-specific end-of-service terms and a historical Richemont implementation, leaving Richemont's current use or transition unstated.",
+      "sources": [
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=002475099&language=en_US",
+          "title": "Sales Enablement Retirement | Salesforce Help",
+          "excerpts": [
+            "Salesforce is retiring Sales Enablement (also known as Enablement Sites and myTrailhead) and will continue to honor your existing subscription until your product service end date.",
+            "Sales Enablement is a product that allows you to d eliver your company’s unique enablement content through a branded experience powered by the Trailhead online learning platform.",
+            "### **Why is Salesforce retiring Sales Enablement?**",
+            "Salesforce is focusing development on our outcomes-based [Enablement](https://www.salesforce.com/products/sales-enablement/) product (also called Sales Programs).",
+            "### **What does this change mean for me?**",
+            "You can use Sales Enablement until your current subscription ends, and we’re committed to maintenance and support during your subscription."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/de/customer-stories/richemont",
+          "title": "Richemont wird mit Salesforce zum Trailblazer bei Luxusgütern",
+          "excerpts": [
+            "2019 startete das Unternehmen unter dem Namen „Elevate“ eine Initiative zur Konsolidierung von über 25 Datenquellen für die konzernweite Vereinheitlichung seiner Prozesse. „Wir wollten die Effizienz steigern, indem wir den Kunden ins Zentrum unseres Betriebsmodells stellen und dabei genügend Flexibilität bewahren. Jede Maison muss sich anpassen können und jedem Kunden ein einzigartiges Erlebnis bieten, das für ihn personalisiert ist und trotzdem der Marken-DNA treu bleibt“, erklärt Meyer.",
+            "Die CRM-Kernplattform von Richemont baut auf der Service Cloud auf, und die Kundeninteraktionen werden mithilfe der Marketing Cloud optimiert. Der Konzern verwendet MyTrailhead, um die Mitarbeiter fortzubilden, die Nutzerakzeptanz zu fördern und die Plattformnutzung durch die Mitarbeiter zu erhöhen. „Das ‚Elevate‘-Programm bedeutete für unsere Mitarbeiter eine grosse Veränderung. Wir wussten, dass eine erfolgreiche Transformation nur möglich war, wenn wir unsere Mitarbeiter während der gesamten Umstellung unterstützen“, fügt Meyer hinzu. „MyTrailhead eignet sich dafür hervorragend.“",
+            "Als Teil von „Elevate“ führte Richemont einen speziellen Arbeitsbereich für Akzeptanz und Schulung ein, um Mitarbeiter in fünf wichtigen Funktionen mit den Vorteilen des Programms und der Rolle, die es für das Unternehmenswachstum spielt, vertraut zu machen. In jeder Maison wurden spezielle Konzernsponsoren und Exekutivausschüsse eingerichtet. MyTrailhead wird von einem dedizierten Produktteam im „Elevate“-Kernteam verwaltet, das eine einzigartige Kombination von Marketing- und IT-Talenten vereint. Manche der Mitglieder verfügen über langjährige Konzernerfahrung, andere sind neu und haben die aktuellen digitalen Kompetenzen, die für eine erfolgreiche Transformation benötigt werden."
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "verdict": "cannot_confirm",
+    "answer": "The full statement cannot be confirmed as Richemont's current setup: Salesforce's January 30, 2023 case study reports more than 25 data sources, a Golden Record, a boutique app, and myTrailhead training. Salesforce said on October 3, 2026 that myTrailhead is retiring, and its November 16, 2026 retirement list gives an order-end-date schedule; neither source establishes Richemont's subscription end date or whether it migrated.",
+    "currentStatement": "Salesforce's 2023 case study reports Richemont's 25-plus-source integration, Golden Record, boutique app, and myTrailhead training, but Richemont's current use is unverified while myTrailhead is being retired on customer-specific order-end dates.",
+    "asOfDate": "2026-11-16",
+    "items": [
+      {
+        "statement": "As of November 16, 2026, Salesforce listed Sales Enablement (myTrailhead) among products retiring at the order end date.",
+        "date": "2026-11-16",
+        "sourceUrl": "https://help.salesforce.com/s/articleView?id=000381744&type=1",
+        "excerpt": "Order End Date"
+      },
+      {
+        "statement": "Salesforce announced that Sales Enablement (myTrailhead) is retiring, while existing subscriptions remain honored until each product service end date.",
+        "date": "2026-10-03",
+        "sourceUrl": "https://help.salesforce.com/s/articleView?id=002475099&language=en_US",
+        "excerpt": "will continue to honor your existing subscription until your product service end date."
+      },
+      {
+        "statement": "Salesforce's Richemont case study says the 2019 Elevate initiative aimed to consolidate more than 25 data sources.",
+        "date": "2023-01-30",
+        "sourceUrl": "https://www.salesforce.com/de/customer-stories/richemont",
+        "excerpt": "Konsolidierung von über 25 Datenquellen"
+      },
+      {
+        "statement": "The case study says Richemont's Service Cloud brought customer data from different touchpoints into a Golden Record.",
+        "date": "2023-01-30",
+        "sourceUrl": "https://www.salesforce.com/de/customer-stories/richemont",
+        "excerpt": "Die Service Cloud bringt Kundendaten von verschiedenen Kontaktpunkten in einem sogenannten „Golden Record“ zusammen."
+      },
+      {
+        "statement": "The case study says Richemont used MyTrailhead to train employees and support adoption of the platform.",
+        "date": "2023-01-30",
+        "sourceUrl": "https://www.salesforce.com/de/customer-stories/richemont",
+        "excerpt": "Der Konzern verwendet MyTrailhead, um die Mitarbeiter fortzubilden, die Nutzerakzeptanz zu fördern und die Plattformnutzung durch die Mitarbeiter zu erhöhen."
+      },
+      {
+        "statement": "The case study says boutique employees used a dedicated app based on the Salesforce Platform.",
+        "date": "2023-01-30",
+        "sourceUrl": "https://www.salesforce.com/de/customer-stories/richemont",
+        "excerpt": "Die Mitarbeiter arbeiten mit einer speziellen App, die auf der Salesforce Plattform basiert."
+      }
+    ],
+    "unresolved": [
+      "Richemont's current use of the Salesforce client record and boutique app, and its myTrailhead subscription end date or migration, are not established by the published sources."
+    ]
+  }
+}

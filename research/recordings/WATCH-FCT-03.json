@@ -1,0 +1,360 @@
+{
+  "kind": "assumption_watch",
+  "taskId": "WATCH-FCT-03",
+  "topic": "FCT-03 Revenue estimates conflict",
+  "question": "Does this statement still hold as of today? Statement: Analyst estimates range from about CHF 360M-460M (2024-2025 table) to about CHF 625M (2023 estimate). Tudor does not disclose. The tool uses a US slice, not a global figure. Originally sourced from https://www.thehourmarkers.com/articles/morgan-stanley-luxeconsult-ninth-annual-swiss-watcher-2025 as of 2025. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.",
+  "links": [
+    "FCT-03"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_177ca4c7c39841d59060252cb1f1e6c7",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T16:00:07.284Z",
+  "input": "Does this statement still hold as of today? Statement: Analyst estimates range from about CHF 360M-460M (2024-2025 table) to about CHF 625M (2023 estimate). Tudor does not disclose. The tool uses a US slice, not a global figure. Originally sourced from https://www.thehourmarkers.com/articles/morgan-stanley-luxeconsult-ninth-annual-swiss-watcher-2025 as of 2025. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "high",
+      "reasoning": "The cited WatchPro article is dated March 2, 2026, the latest dated source used for this assessment.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/swatch-group-considers-suing-morgan-stanley",
+          "title": "Swatch Group considers legal action against Morgan Stanley",
+          "excerpts": [
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) March 2, 2026 March 2, 2026"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "medium",
+      "reasoning": "The two sources give distinct 2023 estimates, and the direct no-disclosure statement is from 2025; no source identifies the tool mentioned in the statement or establishes its later scope or a later official disclosure.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/swatch-group-considers-suing-morgan-stanley",
+          "title": "Swatch Group considers legal action against Morgan Stanley",
+          "excerpts": [
+            "For example, the first published report for 2024 estimated Tudor’s turnover at CHF 360 million, a dramatic drop from the CHF 545 million estimated for 2023. In the 2025 report, Tudor’s sales are up to CHF 460 million."
+          ]
+        },
+        {
+          "url": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+          "title": "Tudor Turnaround: Doubling Sales & Stellar Growth Trajectory",
+          "excerpts": [
+            "Sales have more than doubled since 2017, soaring well above the CHF 500 million ($566 million) threshold and accounting for approximately 5% of the Rolex Group's industry-leading CHF 10.6 billion revenue, according to analysts at Morgan Stanley and LuxeConsult. Remarkably, Tudor was hailed as \"one of the fastest-growing brands\" throughout the pandemic years, posting a staggering 23% compound annual growth rate from 2019 to 2023, with sales for the latter year estimated at around 625 million francs. Current production is pegged at approximately 300,000 watches annually with offerings that span a diverse range of price points, from around CHF 1,800 to just over CHF 7,000."
+          ]
+        },
+        {
+          "url": "https://www.ft.com/content/c655429d-dcb8-4e7a-b72e-50deca72d40e",
+          "title": "Tudor’s CEO: ‘We decided to put some money on the table’",
+          "excerpts": [
+            "While Pirson disputes those estimates, Tudor does not disclose any official sales figures. A spokesperson said: “The Morgan Stanley report is not at all an accurate reflection of Tudor’s performance for the 2024 fiscal year. We do not share figures or key insights with any company or organisation.”"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "verdict",
+      "confidence": "medium",
+      "reasoning": "Later coverage says the 2024 estimate was restated upward to CHF 450 million while retaining CHF 460 million for 2025, so the 2024–2025 summary at CHF 360–460 million does not reflect the restatement.",
+      "sources": [
+        {
+          "url": "https://www.hodinkee.com/articles/with-rolex-and-cartier-in-another-league-a-deep-dive-on-whos-making-gains-and-whos-feeling-pain-in-t",
+          "title": "Business News: Rolex And Cartier Are In Another League – A Deep Dive On The Pains And Gains In Morgan Stanley's \"Swiss Watcher\" Report - Hodinkee",
+          "excerpts": [
+            "Not all the strong brand performance was at the ultra-high end, however. Tudor sales rose by 2% to CHF 460 million in 2025 as the Rolex sister brand reduced its exposure to China with a shift in model lines. The analysts also revised and restated Tudor's performance in 2024 to sales of CHF 450 million from the previous estimate of CHF 360 million.  "
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/swatch-group-considers-suing-morgan-stanley",
+          "title": "Swatch Group considers legal action against Morgan Stanley",
+          "excerpts": [
+            "For example, the first published report for 2024 estimated Tudor’s turnover at CHF 360 million, a dramatic drop from the CHF 545 million estimated for 2023. In the 2025 report, Tudor’s sales are up to CHF 460 million."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The cited report coverage gives CHF 460 million for 2025 and a restated CHF 450 million for 2024; another report describes the initial CHF 360 million 2024 estimate and CHF 545 million for 2023, while a separate article gives CHF 625 million for 2023. The Financial Times reported no official Tudor sales figures in May 2025, and the unidentified tool claim cannot be checked.",
+      "sources": [
+        {
+          "url": "https://www.hodinkee.com/articles/with-rolex-and-cartier-in-another-league-a-deep-dive-on-whos-making-gains-and-whos-feeling-pain-in-t",
+          "title": "Business News: Rolex And Cartier Are In Another League – A Deep Dive On The Pains And Gains In Morgan Stanley's \"Swiss Watcher\" Report - Hodinkee",
+          "excerpts": [
+            "Not all the strong brand performance was at the ultra-high end, however. Tudor sales rose by 2% to CHF 460 million in 2025 as the Rolex sister brand reduced its exposure to China with a shift in model lines. The analysts also revised and restated Tudor's performance in 2024 to sales of CHF 450 million from the previous estimate of CHF 360 million.  "
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/swatch-group-considers-suing-morgan-stanley",
+          "title": "Swatch Group considers legal action against Morgan Stanley",
+          "excerpts": [
+            "For example, the first published report for 2024 estimated Tudor’s turnover at CHF 360 million, a dramatic drop from the CHF 545 million estimated for 2023. In the 2025 report, Tudor’s sales are up to CHF 460 million."
+          ]
+        },
+        {
+          "url": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+          "title": "Tudor Turnaround: Doubling Sales & Stellar Growth Trajectory",
+          "excerpts": [
+            "Sales have more than doubled since 2017, soaring well above the CHF 500 million ($566 million) threshold and accounting for approximately 5% of the Rolex Group's industry-leading CHF 10.6 billion revenue, according to analysts at Morgan Stanley and LuxeConsult. Remarkably, Tudor was hailed as \"one of the fastest-growing brands\" throughout the pandemic years, posting a staggering 23% compound annual growth rate from 2019 to 2023, with sales for the latter year estimated at around 625 million francs. Current production is pegged at approximately 300,000 watches annually with offerings that span a diverse range of price points, from around CHF 1,800 to just over CHF 7,000."
+          ]
+        },
+        {
+          "url": "https://www.ft.com/content/c655429d-dcb8-4e7a-b72e-50deca72d40e",
+          "title": "Tudor’s CEO: ‘We decided to put some money on the table’",
+          "excerpts": [
+            "While Pirson disputes those estimates, Tudor does not disclose any official sales figures. A spokesperson said: “The Morgan Stanley report is not at all an accurate reflection of Tudor’s performance for the 2024 fiscal year. We do not share figures or key insights with any company or organisation.”"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "currentStatement",
+      "confidence": "medium",
+      "reasoning": "The latest cited estimate is CHF 460 million for 2025, with the prior 2024 estimate restated from CHF 360 million to CHF 450 million; separate sources disagree on Tudor's 2023 estimate. The cited FT statement supports the reported non-disclosure only as of May 2025.",
+      "sources": [
+        {
+          "url": "https://www.hodinkee.com/articles/with-rolex-and-cartier-in-another-league-a-deep-dive-on-whos-making-gains-and-whos-feeling-pain-in-t",
+          "title": "Business News: Rolex And Cartier Are In Another League – A Deep Dive On The Pains And Gains In Morgan Stanley's \"Swiss Watcher\" Report - Hodinkee",
+          "excerpts": [
+            "Not all the strong brand performance was at the ultra-high end, however. Tudor sales rose by 2% to CHF 460 million in 2025 as the Rolex sister brand reduced its exposure to China with a shift in model lines. The analysts also revised and restated Tudor's performance in 2024 to sales of CHF 450 million from the previous estimate of CHF 360 million.  "
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/swatch-group-considers-suing-morgan-stanley",
+          "title": "Swatch Group considers legal action against Morgan Stanley",
+          "excerpts": [
+            "For example, the first published report for 2024 estimated Tudor’s turnover at CHF 360 million, a dramatic drop from the CHF 545 million estimated for 2023. In the 2025 report, Tudor’s sales are up to CHF 460 million."
+          ]
+        },
+        {
+          "url": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+          "title": "Tudor Turnaround: Doubling Sales & Stellar Growth Trajectory",
+          "excerpts": [
+            "Sales have more than doubled since 2017, soaring well above the CHF 500 million ($566 million) threshold and accounting for approximately 5% of the Rolex Group's industry-leading CHF 10.6 billion revenue, according to analysts at Morgan Stanley and LuxeConsult. Remarkably, Tudor was hailed as \"one of the fastest-growing brands\" throughout the pandemic years, posting a staggering 23% compound annual growth rate from 2019 to 2023, with sales for the latter year estimated at around 625 million francs. Current production is pegged at approximately 300,000 watches annually with offerings that span a diverse range of price points, from around CHF 1,800 to just over CHF 7,000."
+          ]
+        },
+        {
+          "url": "https://www.ft.com/content/c655429d-dcb8-4e7a-b72e-50deca72d40e",
+          "title": "Tudor’s CEO: ‘We decided to put some money on the table’",
+          "excerpts": [
+            "While Pirson disputes those estimates, Tudor does not disclose any official sales figures. A spokesperson said: “The Morgan Stanley report is not at all an accurate reflection of Tudor’s performance for the 2024 fiscal year. We do not share figures or key insights with any company or organisation.”"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "The six dated facts are directly stated in the Financial Times, Hodinkee, WatchPro, and The Hour Markers excerpts. They cover the latest sales estimates, the 2024 restatement and original estimate, the inconsistent 2023 estimates, and the official-disclosure statement.",
+      "sources": [
+        {
+          "url": "https://www.ft.com/content/c655429d-dcb8-4e7a-b72e-50deca72d40e",
+          "title": "Tudor’s CEO: ‘We decided to put some money on the table’",
+          "excerpts": [
+            "While Pirson disputes those estimates, Tudor does not disclose any official sales figures. A spokesperson said: “The Morgan Stanley report is not at all an accurate reflection of Tudor’s performance for the 2024 fiscal year. We do not share figures or key insights with any company or organisation.”"
+          ]
+        },
+        {
+          "url": "https://www.hodinkee.com/articles/with-rolex-and-cartier-in-another-league-a-deep-dive-on-whos-making-gains-and-whos-feeling-pain-in-t",
+          "title": "Business News: Rolex And Cartier Are In Another League – A Deep Dive On The Pains And Gains In Morgan Stanley's \"Swiss Watcher\" Report - Hodinkee",
+          "excerpts": [
+            "Not all the strong brand performance was at the ultra-high end, however. Tudor sales rose by 2% to CHF 460 million in 2025 as the Rolex sister brand reduced its exposure to China with a shift in model lines. The analysts also revised and restated Tudor's performance in 2024 to sales of CHF 450 million from the previous estimate of CHF 360 million.  "
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/swatch-group-considers-suing-morgan-stanley",
+          "title": "Swatch Group considers legal action against Morgan Stanley",
+          "excerpts": [
+            "For example, the first published report for 2024 estimated Tudor’s turnover at CHF 360 million, a dramatic drop from the CHF 545 million estimated for 2023. In the 2025 report, Tudor’s sales are up to CHF 460 million."
+          ]
+        },
+        {
+          "url": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+          "title": "Tudor Turnaround: Doubling Sales & Stellar Growth Trajectory",
+          "excerpts": [
+            "Sales have more than doubled since 2017, soaring well above the CHF 500 million ($566 million) threshold and accounting for approximately 5% of the Rolex Group's industry-leading CHF 10.6 billion revenue, according to analysts at Morgan Stanley and LuxeConsult. Remarkably, Tudor was hailed as \"one of the fastest-growing brands\" throughout the pandemic years, posting a staggering 23% compound annual growth rate from 2019 to 2023, with sales for the latter year estimated at around 625 million francs. Current production is pegged at approximately 300,000 watches annually with offerings that span a diverse range of price points, from around CHF 1,800 to just over CHF 7,000."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "medium",
+      "reasoning": "The FT passage directly says Tudor does not disclose official sales figures.",
+      "sources": [
+        {
+          "url": "https://www.ft.com/content/c655429d-dcb8-4e7a-b72e-50deca72d40e",
+          "title": "Tudor’s CEO: ‘We decided to put some money on the table’",
+          "excerpts": [
+            "While Pirson disputes those estimates, Tudor does not disclose any official sales figures. A spokesperson said: “The Morgan Stanley report is not at all an accurate reflection of Tudor’s performance for the 2024 fiscal year. We do not share figures or key insights with any company or organisation.”"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "medium",
+      "reasoning": "Hodinkee states the estimated 2025 Tudor sales figure.",
+      "sources": [
+        {
+          "url": "https://www.hodinkee.com/articles/with-rolex-and-cartier-in-another-league-a-deep-dive-on-whos-making-gains-and-whos-feeling-pain-in-t",
+          "title": "Business News: Rolex And Cartier Are In Another League – A Deep Dive On The Pains And Gains In Morgan Stanley's \"Swiss Watcher\" Report - Hodinkee",
+          "excerpts": [
+            "Not all the strong brand performance was at the ultra-high end, however. Tudor sales rose by 2% to CHF 460 million in 2025 as the Rolex sister brand reduced its exposure to China with a shift in model lines. The analysts also revised and restated Tudor's performance in 2024 to sales of CHF 450 million from the previous estimate of CHF 360 million.  "
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "medium",
+      "reasoning": "Hodinkee explicitly gives the restated 2024 estimate and its previous value.",
+      "sources": [
+        {
+          "url": "https://www.hodinkee.com/articles/with-rolex-and-cartier-in-another-league-a-deep-dive-on-whos-making-gains-and-whos-feeling-pain-in-t",
+          "title": "Business News: Rolex And Cartier Are In Another League – A Deep Dive On The Pains And Gains In Morgan Stanley's \"Swiss Watcher\" Report - Hodinkee",
+          "excerpts": [
+            "Not all the strong brand performance was at the ultra-high end, however. Tudor sales rose by 2% to CHF 460 million in 2025 as the Rolex sister brand reduced its exposure to China with a shift in model lines. The analysts also revised and restated Tudor's performance in 2024 to sales of CHF 450 million from the previous estimate of CHF 360 million.  "
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.3",
+      "confidence": "medium",
+      "reasoning": "WatchPro identifies the initial estimate for 2024 as CHF 360 million.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/swatch-group-considers-suing-morgan-stanley",
+          "title": "Swatch Group considers legal action against Morgan Stanley",
+          "excerpts": [
+            "For example, the first published report for 2024 estimated Tudor’s turnover at CHF 360 million, a dramatic drop from the CHF 545 million estimated for 2023. In the 2025 report, Tudor’s sales are up to CHF 460 million."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.4",
+      "confidence": "medium",
+      "reasoning": "WatchPro reports the CHF 545 million 2023 estimate.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/swatch-group-considers-suing-morgan-stanley",
+          "title": "Swatch Group considers legal action against Morgan Stanley",
+          "excerpts": [
+            "For example, the first published report for 2024 estimated Tudor’s turnover at CHF 360 million, a dramatic drop from the CHF 545 million estimated for 2023. In the 2025 report, Tudor’s sales are up to CHF 460 million."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.5",
+      "confidence": "medium",
+      "reasoning": "The June 2024 article gives an approximate CHF 625 million estimate for 2023.",
+      "sources": [
+        {
+          "url": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+          "title": "Tudor Turnaround: Doubling Sales & Stellar Growth Trajectory",
+          "excerpts": [
+            "Sales have more than doubled since 2017, soaring well above the CHF 500 million ($566 million) threshold and accounting for approximately 5% of the Rolex Group's industry-leading CHF 10.6 billion revenue, according to analysts at Morgan Stanley and LuxeConsult. Remarkably, Tudor was hailed as \"one of the fastest-growing brands\" throughout the pandemic years, posting a staggering 23% compound annual growth rate from 2019 to 2023, with sales for the latter year estimated at around 625 million francs. Current production is pegged at approximately 300,000 watches annually with offerings that span a diverse range of price points, from around CHF 1,800 to just over CHF 7,000."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.0",
+      "confidence": "medium",
+      "reasoning": "The cited sources state different estimates for the same 2023 sales period, so a single figure cannot be selected as established.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/swatch-group-considers-suing-morgan-stanley",
+          "title": "Swatch Group considers legal action against Morgan Stanley",
+          "excerpts": [
+            "For example, the first published report for 2024 estimated Tudor’s turnover at CHF 360 million, a dramatic drop from the CHF 545 million estimated for 2023. In the 2025 report, Tudor’s sales are up to CHF 460 million."
+          ]
+        },
+        {
+          "url": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+          "title": "Tudor Turnaround: Doubling Sales & Stellar Growth Trajectory",
+          "excerpts": [
+            "Sales have more than doubled since 2017, soaring well above the CHF 500 million ($566 million) threshold and accounting for approximately 5% of the Rolex Group's industry-leading CHF 10.6 billion revenue, according to analysts at Morgan Stanley and LuxeConsult. Remarkably, Tudor was hailed as \"one of the fastest-growing brands\" throughout the pandemic years, posting a staggering 23% compound annual growth rate from 2019 to 2023, with sales for the latter year estimated at around 625 million francs. Current production is pegged at approximately 300,000 watches annually with offerings that span a diverse range of price points, from around CHF 1,800 to just over CHF 7,000."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.1",
+      "confidence": "low",
+      "reasoning": "The statement does not name the tool, and the available evidence does not connect a particular tool or geographic slice to it.",
+      "sources": []
+    },
+    {
+      "field": "unresolved.2",
+      "confidence": "medium",
+      "reasoning": "The Financial Times makes the no-disclosure statement in a 2025 article, but the cited evidence does not establish whether Tudor later disclosed figures.",
+      "sources": [
+        {
+          "url": "https://www.ft.com/content/c655429d-dcb8-4e7a-b72e-50deca72d40e",
+          "title": "Tudor’s CEO: ‘We decided to put some money on the table’",
+          "excerpts": [
+            "While Pirson disputes those estimates, Tudor does not disclose any official sales figures. A spokesperson said: “The Morgan Stanley report is not at all an accurate reflection of Tudor’s performance for the 2024 fiscal year. We do not share figures or key insights with any company or organisation.”"
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "verdict": "changed",
+    "answer": "Changed: the latest cited Swiss Watcher coverage estimates 2025 Tudor sales at CHF 460 million and says the 2024 estimate was revised from CHF 360 million to CHF 450 million; reported 2023 estimates conflict at CHF 545 million and CHF 625 million. The Financial Times said on May 9, 2025 that Tudor did not disclose official sales figures, but the unnamed tool's U.S.-only/global scope and any later disclosure remain unverified.",
+    "currentStatement": "The latest cited coverage estimates Tudor's 2025 sales at CHF 460 million and revises 2024 to CHF 450 million rather than CHF 360 million, while sources give conflicting 2023 estimates of CHF 545 million and CHF 625 million; Tudor's non-disclosure was last explicitly reported in May 2025, and the unidentified tool's geographic scope remains unverified.",
+    "asOfDate": "2026-03-02",
+    "items": [
+      {
+        "statement": "The Financial Times reported that Tudor did not disclose any official sales figures.",
+        "date": "2025-05-09",
+        "sourceUrl": "https://www.ft.com/content/c655429d-dcb8-4e7a-b72e-50deca72d40e",
+        "excerpt": "While Pirson disputes those estimates, Tudor does not disclose any official sales figures."
+      },
+      {
+        "statement": "Morgan Stanley and LuxeConsult estimated Tudor sales at CHF 460 million in 2025.",
+        "date": "2025",
+        "sourceUrl": "https://www.hodinkee.com/articles/with-rolex-and-cartier-in-another-league-a-deep-dive-on-whos-making-gains-and-whos-feeling-pain-in-t",
+        "excerpt": "Tudor sales rose by 2% to CHF 460 million in 2025"
+      },
+      {
+        "statement": "The 2024 Tudor sales estimate was revised to CHF 450 million from CHF 360 million.",
+        "date": "2024",
+        "sourceUrl": "https://www.hodinkee.com/articles/with-rolex-and-cartier-in-another-league-a-deep-dive-on-whos-making-gains-and-whos-feeling-pain-in-t",
+        "excerpt": "The analysts also revised and restated Tudor's performance in 2024 to sales of CHF 450 million from the previous estimate of CHF 360 million."
+      },
+      {
+        "statement": "A report cited by WatchPro gave the initial 2024 Tudor turnover estimate as CHF 360 million.",
+        "date": "2024",
+        "sourceUrl": "https://usa.watchpro.com/swatch-group-considers-suing-morgan-stanley",
+        "excerpt": "the first published report for 2024 estimated Tudor’s turnover at CHF 360 million"
+      },
+      {
+        "statement": "WatchPro reported a Morgan Stanley estimate of CHF 545 million for Tudor in 2023.",
+        "date": "2023",
+        "sourceUrl": "https://usa.watchpro.com/swatch-group-considers-suing-morgan-stanley",
+        "excerpt": "from the CHF 545 million estimated for 2023."
+      },
+      {
+        "statement": "A June 2024 article reported an analyst estimate of about CHF 625 million in Tudor sales for 2023.",
+        "date": "2023",
+        "sourceUrl": "https://www.thehourmarkers.com/articles/tudor-sales-and-growth-plan",
+        "excerpt": "sales for the latter year estimated at around 625 million francs."
+      }
+    ],
+    "unresolved": [
+      "Published sources disagree on Tudor's 2023 analyst estimate: CHF 545 million and CHF 625 million.",
+      "The statement does not identify the tool, so its claimed U.S.-only slice versus global coverage cannot be verified.",
+      "The latest explicit statement that Tudor does not disclose official sales is dated May 9, 2025; whether this changed later could not be established."
+    ]
+  }
+}

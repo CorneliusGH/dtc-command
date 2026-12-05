@@ -1,0 +1,666 @@
+{
+  "kind": "signal",
+  "taskId": "SIG-PEERS",
+  "topic": "Peer watch brands going direct in the US",
+  "question": "Which Swiss luxury watch brands have opened brand-owned boutiques, brand e-commerce or reduced authorized-dealer doors in the US in the last 24 months? Name the brand, the move and the date.",
+  "links": [
+    "FCT-08"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_f10c7f0970c24348a3f5012f6215456f",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T15:52:14.636Z",
+  "input": "Which Swiss luxury watch brands have opened brand-owned boutiques, brand e-commerce or reduced authorized-dealer doors in the US in the last 24 months? Name the brand, the move and the date.\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "medium",
+      "reasoning": "The latest dated event in the cited set is the Rolex Bellevue grand opening on October 27, 2026.",
+      "sources": [
+        {
+          "url": "https://bellevuebeacon.com/articles/rolex-opens-washington-s-only-standalone-boutique-in-bellevue-mvu22wj9",
+          "title": "Rolex opens Washington's only standalone boutique in Bellevue | Bellevue Beacon",
+          "excerpts": [
+            "By Bellevue Beacon staff · November 2, 2026 · 2 min read",
+            "A metal-bracelet wristwatch resting on a dark polished surface under warm spotlight. The Bellevue opening fits a broader push. Since 2024, Rolex has opened boutiques in Tampa, Jacksonville, Atlanta, Plano, Texas, the Miami Design District, Montreal's Royalmount, Beverly Hills' Rodeo Drive and London's Old Bond Street, the Downtown Bellevue Network reported. AI-generated illustration / Surround Sound Media",
+            "Rolex celebrated the grand opening of Washington's only standalone boutique Tuesday, Oct. 27, at The Shops at The Bravern in Downtown Bellevue.",
+            "The 4,700-square-foot store at 11111 NE 8th St. opened its doors Oct. 8, according to the [Downtown Bellevue Network](https://downtownbellevue.com/2026/10/09/rolex-boutique-opens-bravern-downtown-bellevue/) . The grand opening followed about three weeks later. It's the first in the state.",
+            "The store sits on The Bravern's main level near Gucci and two storefronts from Omega's boutique. It fills the space formerly occupied by Wolford, an Austrian luxury brand that had been at The Bravern since the shopping center opened in September 2009. The storefront adjoins the former Neiman Marcus store, which closed in 2020.",
+            "Rolex filed permits with the City of Bellevue for the boutique in December 2025."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The sources report a direct U.S. e-commerce launch by Blancpain and U.S. single-brand boutique openings for the named Swiss watchmakers. Some reports explicitly identify retail-partner involvement, so the evidence supports the openings but not a blanket claim that every store is directly owned by its brand.",
+      "sources": [
+        {
+          "url": "https://bellevuebeacon.com/articles/rolex-opens-washington-s-only-standalone-boutique-in-bellevue-mvu22wj9",
+          "title": "Rolex opens Washington's only standalone boutique in Bellevue | Bellevue Beacon",
+          "excerpts": [
+            "By Bellevue Beacon staff · November 2, 2026 · 2 min read",
+            "A metal-bracelet wristwatch resting on a dark polished surface under warm spotlight. The Bellevue opening fits a broader push. Since 2024, Rolex has opened boutiques in Tampa, Jacksonville, Atlanta, Plano, Texas, the Miami Design District, Montreal's Royalmount, Beverly Hills' Rodeo Drive and London's Old Bond Street, the Downtown Bellevue Network reported. AI-generated illustration / Surround Sound Media",
+            "Rolex celebrated the grand opening of Washington's only standalone boutique Tuesday, Oct. 27, at The Shops at The Bravern in Downtown Bellevue.",
+            "The 4,700-square-foot store at 11111 NE 8th St. opened its doors Oct. 8, according to the [Downtown Bellevue Network](https://downtownbellevue.com/2026/10/09/rolex-boutique-opens-bravern-downtown-bellevue/) . The grand opening followed about three weeks later. It's the first in the state.",
+            "The store sits on The Bravern's main level near Gucci and two storefronts from Omega's boutique. It fills the space formerly occupied by Wolford, an Austrian luxury brand that had been at The Bravern since the shopping center opened in September 2009. The storefront adjoins the former Neiman Marcus store, which closed in 2020.",
+            "Rolex filed permits with the City of Bellevue for the boutique in December 2025."
+          ]
+        },
+        {
+          "url": "https://www.genevasealgallery.com/events/hublot-grand-opening",
+          "title": "Hublot Chicago Boutique Grand Opening — Geneva Seal Gallery",
+          "excerpts": [
+            "# Hublot Chicago Boutique Grand Opening",
+            "[Events](https://www.genevasealgallery.com/events/category/Events) [Hublot](https://www.genevasealgallery.com/events/category/Hublot) [Grand Opening](https://www.genevasealgallery.com/events/category/Grand%20Opening)",
+            "Aug 18",
+            "Written by [Olivia Bustamante](https://www.genevasealgallery.com/events?author=66d0ba622b962f2a793ea374)",
+            "On August 18, Hublot celebrated the grand opening of its new Chicago boutique in the heart of Fulton Market.",
+            "The evening brought together clients, friends, and partners for an official ribbon cutting and first look inside the new space, a dedicated Chicago destination for Hublot’s distinctive approach to contemporary Swiss watchmaking. Thank you to everyone who joined us in marking the opening of Hublot Chicago and an exciting new chapter in Fulton Market."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store",
+          "title": "Omega builds on record year with new boutique in Austin",
+          "excerpts": [
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) March 12, 2026 March 12, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Omega%20builds%20on%20record%20year%20with%20new%20boutique%20in%20Austin&url=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [MAIL](mailto:?subject=Omega%20builds%20on%20record%20year%20with%20new%20boutique%20in%20Austin&body=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/ \"Share by Email\")",
+            "Omega may have its challenges globally, but its USA delivered its fifth consecutive year of record sales in 2025, according to Arnaud Michon, Swatch Group and Omega US president, thanks to the success of new watches launched that year and the opening of four new boutiques.",
+            "The company plans to extend that winning streak with its latest store welcoming customers this month in Austin, Texas.",
+            "It is located within Austin’s Domain Northside, a mid-market mall that is also home to boutiques for Breitling and TAG Heuer."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening",
+          "title": "Vacheron Constantin expands US presence with New Jersey boutique opening",
+          "excerpts": [
+            "by [May Garland](https://usa.watchpro.com/author/may-garland/) March 3, 2026 March 3, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [MAIL](mailto:?subject=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&body=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/ \"Share by Email\")",
+            "**Vacheron Constantin has unveiled a new boutique at The Mall at Short Hills, reinforcing its long-standing ties with America.**",
+            "The boutique is operated by London Jewelers which, in addition to Vacheron Constantin, showcases exclusive designs from its own London Collection. The retailer also presents an extensive portfolio of leading brands, including Rolex, Patek Philippe and Tudor, alongside a fine jewelry offering within the same mall, located in one of New Jersey’s most affluent enclaves.",
+            "Founded in 1755 and recognized as the world’s oldest watch manufacture in continuous production, Vacheron Constantin continues a relationship with the US that dates back to 1832 with this latest opening.",
+            "The boutique houses the complete [Vacheron Constantin](https://www.vacheron-constantin.com/gb/en/home.html?utm_source=google&utm_source_platform=SA360&utm_medium=cpc&utm_campaign=A-VACHQ-UK-EN-BRAND_PURE_EXACT-PROL-FY25-WAT-MULTICOLLECTION-SN-AUC-PU-LXA-GG-BR-RICMS3GAUSM&utm_id=1749267359&gclsrc=aw.ds&gad_source=1&gad_campaignid=1749267359&gbraid=0AAAAADj0cpJ9IvhuWfn_Zp9ETMA0YmuJ8&gclid=CjwKCAiAqprNBhB6EiwAMe3yhhqEsYNKzv2FO4TF_lhUcakk3jVeKm6MoEN0g9sqldgGCUMbkdtgURoCIiwQAvD_BwE) timepiece collection, spanning simple models to high complications, alongside exclusive pieces available only in-store.",
+            "“We are thrilled to announce the opening of our new Vacheron Constantin boutique at The Mall at Short Hills, a premier luxury shopping destination in New Jersey,” said Alexander Schmiedt, brand president of Vacheron Constantin Americas.",
+            "“Recognizing the region’s discerning watch connoisseurs, we are excited to fully share the heritage, craftsmanship and technical excellence for which Vacheron Constantin is renowned. We warmly invite all enthusiasts to discover what makes Vacheron Constantin so unique,” he added."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores",
+          "title": "Vacheron Constantin Opens Boutiques In Atlanta and Palm Beach",
+          "excerpts": [
+            "by [Ella Kirby](https://usa.watchpro.com/author/ella-kirby/) December 17, 2025 December 17, 2025",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Vacheron%20Constantin%20opens%20new%20boutiques%20in%20Atlanta%20and%20Palm%20Beach&url=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [MAIL](mailto:?subject=Vacheron%20Constantin%20opens%20new%20boutiques%20in%20Atlanta%20and%20Palm%20Beach&body=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/ \"Share by Email\")",
+            "Vacheron Constantin has opened two new US boutiques in Atlanta and Palm Beach, strengthening its retail presence in America which dates back to 1832, when the company established its first agent in New York.",
+            "The new Atlanta boutique is located inside Phipps Plaza, one of the city’s leading luxury shopping destinations. The space has been designed to reflect VC’s heritage while referencing the cultural backdrop of Atlanta, particularly its legendary connection to soul music.",
+            "Interior details include acoustic-inspired wall coverings, a VIP lounge made to feel like recording studios, a custom carpet undulating with soundwaves, and decorative elements linked to Abbey Road Studios – one of the maison’s long-standing artistic partnerships.",
+            "This new boutique presents the full Vacheron Constantin collection, from mainstay models to high complications, alongside boutique-exclusive pieces. Collections on display include Patrimony, Traditionnelle, Overseas, Fiftysix, Égérie, Métiers d’Art and Historiques, as well as iconic designs such as the American 1921 and The 222.",
+            "Clients also have access to a customization area offering a wide choice of straps, materials and stitching options.",
+            "Alexander Schmiedt, Brand President of Vacheron Constantin Americas: “Atlanta has long had a discerning pool of watch connoisseurs and, with this opening, we are thrilled to be able to fully share the heritage, craftsmanship and dedication to technical excellence that Vacheron Constantin is known for.”",
+            "VC has also recently opened a new boutique in Palm Beach, located on Worth Avenue. The store manages to combine the refined aesthetic inherent to Swiss watchmaking with the laid-back beachiness of Florida via sand-toned stone flooring, light-colored wood accents and splashes of ocean blue.",
+            "Like Atlanta, the Palm Beach boutique also houses the complete Vacheron Constantin watch collection, including boutique-exclusive models, and offers a tailored client experience."
+          ]
+        },
+        {
+          "url": "https://www.blancpain.com/en-us/news/blancpain-introduces-new-shopping-experience-united-states-blancpain-e-boutique",
+          "title": "Blancpain Introduces New Shopping Experience in the United States: The Blancpain E-Boutique | Blancpain",
+          "excerpts": [
+            "The Brand",
+            "\\- 06 November 2025",
+            "# Blancpain Introduces New Shopping Experience in the United States: The Blancpain E-Boutique",
+            "Blancpain is proud to announce the launch of its new e-commerce platform in the United States — the Blancpain E-Boutique, now available at www.blancpain.com. For the first time, clients in the U.S. can purchase Blancpain’s most iconic timepieces online while immersing themselves in the Blancpain universe from the comfort of home.",
+            "Blancpain E-Boutique US",
+            "The new e-Boutique offers an elevated, user-friendly experience inspired by the exceptional service offered at the physical boutiques. Online, clients can create a personalized profile, giving them control over how they engage with the Brand digitally and how they receive updates and news. The platform also featured streamlined order tracking, faster checkout, and the ability to view their cart and saved items from any device.",
+            "Clients will discover a seamless and luxurious digital shopping experience from a curated selection of the Manufacture’s most celebrated timepieces including the Villeret, Fifty Fathoms, Air Command, and Ladybird collections. Timepieces purchased through the e-Boutique will ship next-day delivery or Blancpain sur Mesure Delivery. Blancpain Sur Mesure Delivery is a unique service where the timepiece will be hand-delivered by a Blancpain expert."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique",
+          "title": "Ulysse Nardin opens flagship US boutique in Silicon Valley - WATCHPRO USA",
+          "excerpts": [
+            "by [Ella Kirby](https://usa.watchpro.com/author/ella-kirby/) March 21, 2025 March 21, 2025",
+            "# Ulysse Nardin opens flagship US boutique in Silicon Valley",
+            "The brand moves into The Villa Menlo Park as its first and only store in the Americas",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [MAIL](mailto:?subject=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&body=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/ \"Share by Email\")",
+            "Ulysse Nardin has opened its first and only stand-alone American store at The Villa Menlo Park in Silicon Valley.",
+            "Partnering with Stephen Silver Fine Jewelry, this new flagship location marks a significant expansion of the brand’s global presence, joining existing boutiques in Geneva, Dubai, and Shanghai.",
+            "MENLO PARK, CA – March 18 – Atmosphere at Ulysse Nardin Boutique Opening at The Villa Menlo Park on March 18th 2025 at The Villa Menlo Park in Menlo Park, CA (Photo – Drew Altizer)",
+            "Yesterday’s official opening featured a ribbon-cutting ceremony attended by Ulysse Nardin Chairman and CEO Patrick Pruniaux, President of Ulysse Nardin Americas François-Xavier Hotier, and Stephen Silver Fine Jewelry President Jared Silver."
+          ]
+        },
+        {
+          "url": "https://www.jckonline.com/editorial-article/h-moser-first-us-boutique",
+          "title": "H. Moser Opens First U.S. Boutique - JCK",
+          "excerpts": [
+            "**By [Rob Bates](https://www.jckonline.com/writer/rob-bates/)** | February 13, 2025",
+            "Swiss watch brand H. Moser & Cie. has opened its first U.S. boutique, in Menlo Park, Calif.",
+            "The store is located at the Villa Menlo Park shopping center in the heart of Silicon Valley. It was developed in collaboration with Menlo Park–based Stephen Silver Fine Jewelry."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "medium",
+      "reasoning": "The closure report combines the UK, U.S. and continental Europe and says the closures were overwhelmingly in the UK, without establishing a particular U.S. dealer-door reduction. Other cited reporting describes retailer or partnership involvement for several branded boutiques, so ownership is not established uniformly.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/monobrand-watch-boutique-closures-accelerate",
+          "title": "EXCLUSIVE: Monobrand watch boutique closures accelerate - WATCHPRO USA",
+          "excerpts": [
+            "## Watches of Switzerland Group Watch Boutique Closures",
+            "As WatchPro reported in March, between April 2024 and September 2025, Watches of Switzerland Group, alone, reduced its retail network from 223 showrooms across the UK, USA and Continental Europe to 195.",
+            "Of those 28 store closures, 15 of them were monobrand stores, overwhelmingly in the UK."
+          ]
+        },
+        {
+          "url": "https://www.jckonline.com/editorial-article/h-moser-first-us-boutique",
+          "title": "H. Moser Opens First U.S. Boutique - JCK",
+          "excerpts": [
+            "**By [Rob Bates](https://www.jckonline.com/writer/rob-bates/)** | February 13, 2025",
+            "Swiss watch brand H. Moser & Cie. has opened its first U.S. boutique, in Menlo Park, Calif.",
+            "The store is located at the Villa Menlo Park shopping center in the heart of Silicon Valley. It was developed in collaboration with Menlo Park–based Stephen Silver Fine Jewelry."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique",
+          "title": "Ulysse Nardin opens flagship US boutique in Silicon Valley - WATCHPRO USA",
+          "excerpts": [
+            "by [Ella Kirby](https://usa.watchpro.com/author/ella-kirby/) March 21, 2025 March 21, 2025",
+            "# Ulysse Nardin opens flagship US boutique in Silicon Valley",
+            "The brand moves into The Villa Menlo Park as its first and only store in the Americas",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [MAIL](mailto:?subject=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&body=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/ \"Share by Email\")",
+            "Ulysse Nardin has opened its first and only stand-alone American store at The Villa Menlo Park in Silicon Valley.",
+            "Partnering with Stephen Silver Fine Jewelry, this new flagship location marks a significant expansion of the brand’s global presence, joining existing boutiques in Geneva, Dubai, and Shanghai.",
+            "MENLO PARK, CA – March 18 – Atmosphere at Ulysse Nardin Boutique Opening at The Villa Menlo Park on March 18th 2025 at The Villa Menlo Park in Menlo Park, CA (Photo – Drew Altizer)",
+            "Yesterday’s official opening featured a ribbon-cutting ceremony attended by Ulysse Nardin Chairman and CEO Patrick Pruniaux, President of Ulysse Nardin Americas François-Xavier Hotier, and Stephen Silver Fine Jewelry President Jared Silver."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening",
+          "title": "Vacheron Constantin expands US presence with New Jersey boutique opening",
+          "excerpts": [
+            "by [May Garland](https://usa.watchpro.com/author/may-garland/) March 3, 2026 March 3, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [MAIL](mailto:?subject=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&body=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/ \"Share by Email\")",
+            "**Vacheron Constantin has unveiled a new boutique at The Mall at Short Hills, reinforcing its long-standing ties with America.**",
+            "The boutique is operated by London Jewelers which, in addition to Vacheron Constantin, showcases exclusive designs from its own London Collection. The retailer also presents an extensive portfolio of leading brands, including Rolex, Patek Philippe and Tudor, alongside a fine jewelry offering within the same mall, located in one of New Jersey’s most affluent enclaves.",
+            "Founded in 1755 and recognized as the world’s oldest watch manufacture in continuous production, Vacheron Constantin continues a relationship with the US that dates back to 1832 with this latest opening.",
+            "The boutique houses the complete [Vacheron Constantin](https://www.vacheron-constantin.com/gb/en/home.html?utm_source=google&utm_source_platform=SA360&utm_medium=cpc&utm_campaign=A-VACHQ-UK-EN-BRAND_PURE_EXACT-PROL-FY25-WAT-MULTICOLLECTION-SN-AUC-PU-LXA-GG-BR-RICMS3GAUSM&utm_id=1749267359&gclsrc=aw.ds&gad_source=1&gad_campaignid=1749267359&gbraid=0AAAAADj0cpJ9IvhuWfn_Zp9ETMA0YmuJ8&gclid=CjwKCAiAqprNBhB6EiwAMe3yhhqEsYNKzv2FO4TF_lhUcakk3jVeKm6MoEN0g9sqldgGCUMbkdtgURoCIiwQAvD_BwE) timepiece collection, spanning simple models to high complications, alongside exclusive pieces available only in-store.",
+            "“We are thrilled to announce the opening of our new Vacheron Constantin boutique at The Mall at Short Hills, a premier luxury shopping destination in New Jersey,” said Alexander Schmiedt, brand president of Vacheron Constantin Americas.",
+            "“Recognizing the region’s discerning watch connoisseurs, we are excited to fully share the heritage, craftsmanship and technical excellence for which Vacheron Constantin is renowned. We warmly invite all enthusiasts to discover what makes Vacheron Constantin so unique,” he added."
+          ]
+        },
+        {
+          "url": "https://www.watchpro.com/geneva-seal-moves-to-chicagos-fulton-market-2/",
+          "title": "Geneva Seal Gallery Opens In Chicago's Fulton Market",
+          "excerpts": [
+            "**WatchPro:** So what will customers actually experience once everything is complete? **Leonard Goldberg:** By the end of June, visitors will see four fully independent partnership boutiques across the front of the building. We’ll have an Omega boutique, a Breitling boutique, a Moser boutique and a Hublot boutique. Each one is completely independent with its own entrance, its own design language and its own staff. They don’t connect internally."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "Each cited source supports one dated U.S. channel move; the list includes the reported boutique openings and Blancpain’s U.S. e-commerce launch.",
+      "sources": [
+        {
+          "url": "https://bellevuebeacon.com/articles/rolex-opens-washington-s-only-standalone-boutique-in-bellevue-mvu22wj9",
+          "title": "Rolex opens Washington's only standalone boutique in Bellevue | Bellevue Beacon",
+          "excerpts": [
+            "By Bellevue Beacon staff · November 2, 2026 · 2 min read",
+            "A metal-bracelet wristwatch resting on a dark polished surface under warm spotlight. The Bellevue opening fits a broader push. Since 2024, Rolex has opened boutiques in Tampa, Jacksonville, Atlanta, Plano, Texas, the Miami Design District, Montreal's Royalmount, Beverly Hills' Rodeo Drive and London's Old Bond Street, the Downtown Bellevue Network reported. AI-generated illustration / Surround Sound Media",
+            "Rolex celebrated the grand opening of Washington's only standalone boutique Tuesday, Oct. 27, at The Shops at The Bravern in Downtown Bellevue.",
+            "The 4,700-square-foot store at 11111 NE 8th St. opened its doors Oct. 8, according to the [Downtown Bellevue Network](https://downtownbellevue.com/2026/10/09/rolex-boutique-opens-bravern-downtown-bellevue/) . The grand opening followed about three weeks later. It's the first in the state.",
+            "The store sits on The Bravern's main level near Gucci and two storefronts from Omega's boutique. It fills the space formerly occupied by Wolford, an Austrian luxury brand that had been at The Bravern since the shopping center opened in September 2009. The storefront adjoins the former Neiman Marcus store, which closed in 2020.",
+            "Rolex filed permits with the City of Bellevue for the boutique in December 2025."
+          ]
+        },
+        {
+          "url": "https://www.genevasealgallery.com/events/hublot-grand-opening",
+          "title": "Hublot Chicago Boutique Grand Opening — Geneva Seal Gallery",
+          "excerpts": [
+            "# Hublot Chicago Boutique Grand Opening",
+            "[Events](https://www.genevasealgallery.com/events/category/Events) [Hublot](https://www.genevasealgallery.com/events/category/Hublot) [Grand Opening](https://www.genevasealgallery.com/events/category/Grand%20Opening)",
+            "Aug 18",
+            "Written by [Olivia Bustamante](https://www.genevasealgallery.com/events?author=66d0ba622b962f2a793ea374)",
+            "On August 18, Hublot celebrated the grand opening of its new Chicago boutique in the heart of Fulton Market.",
+            "The evening brought together clients, friends, and partners for an official ribbon cutting and first look inside the new space, a dedicated Chicago destination for Hublot’s distinctive approach to contemporary Swiss watchmaking. Thank you to everyone who joined us in marking the opening of Hublot Chicago and an exciting new chapter in Fulton Market."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store",
+          "title": "Omega builds on record year with new boutique in Austin",
+          "excerpts": [
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) March 12, 2026 March 12, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Omega%20builds%20on%20record%20year%20with%20new%20boutique%20in%20Austin&url=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [MAIL](mailto:?subject=Omega%20builds%20on%20record%20year%20with%20new%20boutique%20in%20Austin&body=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/ \"Share by Email\")",
+            "Omega may have its challenges globally, but its USA delivered its fifth consecutive year of record sales in 2025, according to Arnaud Michon, Swatch Group and Omega US president, thanks to the success of new watches launched that year and the opening of four new boutiques.",
+            "The company plans to extend that winning streak with its latest store welcoming customers this month in Austin, Texas.",
+            "It is located within Austin’s Domain Northside, a mid-market mall that is also home to boutiques for Breitling and TAG Heuer."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening",
+          "title": "Vacheron Constantin expands US presence with New Jersey boutique opening",
+          "excerpts": [
+            "by [May Garland](https://usa.watchpro.com/author/may-garland/) March 3, 2026 March 3, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [MAIL](mailto:?subject=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&body=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/ \"Share by Email\")",
+            "**Vacheron Constantin has unveiled a new boutique at The Mall at Short Hills, reinforcing its long-standing ties with America.**",
+            "The boutique is operated by London Jewelers which, in addition to Vacheron Constantin, showcases exclusive designs from its own London Collection. The retailer also presents an extensive portfolio of leading brands, including Rolex, Patek Philippe and Tudor, alongside a fine jewelry offering within the same mall, located in one of New Jersey’s most affluent enclaves.",
+            "Founded in 1755 and recognized as the world’s oldest watch manufacture in continuous production, Vacheron Constantin continues a relationship with the US that dates back to 1832 with this latest opening.",
+            "The boutique houses the complete [Vacheron Constantin](https://www.vacheron-constantin.com/gb/en/home.html?utm_source=google&utm_source_platform=SA360&utm_medium=cpc&utm_campaign=A-VACHQ-UK-EN-BRAND_PURE_EXACT-PROL-FY25-WAT-MULTICOLLECTION-SN-AUC-PU-LXA-GG-BR-RICMS3GAUSM&utm_id=1749267359&gclsrc=aw.ds&gad_source=1&gad_campaignid=1749267359&gbraid=0AAAAADj0cpJ9IvhuWfn_Zp9ETMA0YmuJ8&gclid=CjwKCAiAqprNBhB6EiwAMe3yhhqEsYNKzv2FO4TF_lhUcakk3jVeKm6MoEN0g9sqldgGCUMbkdtgURoCIiwQAvD_BwE) timepiece collection, spanning simple models to high complications, alongside exclusive pieces available only in-store.",
+            "“We are thrilled to announce the opening of our new Vacheron Constantin boutique at The Mall at Short Hills, a premier luxury shopping destination in New Jersey,” said Alexander Schmiedt, brand president of Vacheron Constantin Americas.",
+            "“Recognizing the region’s discerning watch connoisseurs, we are excited to fully share the heritage, craftsmanship and technical excellence for which Vacheron Constantin is renowned. We warmly invite all enthusiasts to discover what makes Vacheron Constantin so unique,” he added."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores",
+          "title": "Vacheron Constantin Opens Boutiques In Atlanta and Palm Beach",
+          "excerpts": [
+            "by [Ella Kirby](https://usa.watchpro.com/author/ella-kirby/) December 17, 2025 December 17, 2025",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Vacheron%20Constantin%20opens%20new%20boutiques%20in%20Atlanta%20and%20Palm%20Beach&url=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [MAIL](mailto:?subject=Vacheron%20Constantin%20opens%20new%20boutiques%20in%20Atlanta%20and%20Palm%20Beach&body=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/ \"Share by Email\")",
+            "Vacheron Constantin has opened two new US boutiques in Atlanta and Palm Beach, strengthening its retail presence in America which dates back to 1832, when the company established its first agent in New York.",
+            "The new Atlanta boutique is located inside Phipps Plaza, one of the city’s leading luxury shopping destinations. The space has been designed to reflect VC’s heritage while referencing the cultural backdrop of Atlanta, particularly its legendary connection to soul music.",
+            "Interior details include acoustic-inspired wall coverings, a VIP lounge made to feel like recording studios, a custom carpet undulating with soundwaves, and decorative elements linked to Abbey Road Studios – one of the maison’s long-standing artistic partnerships.",
+            "This new boutique presents the full Vacheron Constantin collection, from mainstay models to high complications, alongside boutique-exclusive pieces. Collections on display include Patrimony, Traditionnelle, Overseas, Fiftysix, Égérie, Métiers d’Art and Historiques, as well as iconic designs such as the American 1921 and The 222.",
+            "Clients also have access to a customization area offering a wide choice of straps, materials and stitching options.",
+            "Alexander Schmiedt, Brand President of Vacheron Constantin Americas: “Atlanta has long had a discerning pool of watch connoisseurs and, with this opening, we are thrilled to be able to fully share the heritage, craftsmanship and dedication to technical excellence that Vacheron Constantin is known for.”",
+            "VC has also recently opened a new boutique in Palm Beach, located on Worth Avenue. The store manages to combine the refined aesthetic inherent to Swiss watchmaking with the laid-back beachiness of Florida via sand-toned stone flooring, light-colored wood accents and splashes of ocean blue.",
+            "Like Atlanta, the Palm Beach boutique also houses the complete Vacheron Constantin watch collection, including boutique-exclusive models, and offers a tailored client experience."
+          ]
+        },
+        {
+          "url": "https://www.blancpain.com/en-us/news/blancpain-introduces-new-shopping-experience-united-states-blancpain-e-boutique",
+          "title": "Blancpain Introduces New Shopping Experience in the United States: The Blancpain E-Boutique | Blancpain",
+          "excerpts": [
+            "The Brand",
+            "\\- 06 November 2025",
+            "# Blancpain Introduces New Shopping Experience in the United States: The Blancpain E-Boutique",
+            "Blancpain is proud to announce the launch of its new e-commerce platform in the United States — the Blancpain E-Boutique, now available at www.blancpain.com. For the first time, clients in the U.S. can purchase Blancpain’s most iconic timepieces online while immersing themselves in the Blancpain universe from the comfort of home.",
+            "Blancpain E-Boutique US",
+            "The new e-Boutique offers an elevated, user-friendly experience inspired by the exceptional service offered at the physical boutiques. Online, clients can create a personalized profile, giving them control over how they engage with the Brand digitally and how they receive updates and news. The platform also featured streamlined order tracking, faster checkout, and the ability to view their cart and saved items from any device.",
+            "Clients will discover a seamless and luxurious digital shopping experience from a curated selection of the Manufacture’s most celebrated timepieces including the Villeret, Fifty Fathoms, Air Command, and Ladybird collections. Timepieces purchased through the e-Boutique will ship next-day delivery or Blancpain sur Mesure Delivery. Blancpain Sur Mesure Delivery is a unique service where the timepiece will be hand-delivered by a Blancpain expert."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique",
+          "title": "Ulysse Nardin opens flagship US boutique in Silicon Valley - WATCHPRO USA",
+          "excerpts": [
+            "by [Ella Kirby](https://usa.watchpro.com/author/ella-kirby/) March 21, 2025 March 21, 2025",
+            "# Ulysse Nardin opens flagship US boutique in Silicon Valley",
+            "The brand moves into The Villa Menlo Park as its first and only store in the Americas",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [MAIL](mailto:?subject=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&body=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/ \"Share by Email\")",
+            "Ulysse Nardin has opened its first and only stand-alone American store at The Villa Menlo Park in Silicon Valley.",
+            "Partnering with Stephen Silver Fine Jewelry, this new flagship location marks a significant expansion of the brand’s global presence, joining existing boutiques in Geneva, Dubai, and Shanghai.",
+            "MENLO PARK, CA – March 18 – Atmosphere at Ulysse Nardin Boutique Opening at The Villa Menlo Park on March 18th 2025 at The Villa Menlo Park in Menlo Park, CA (Photo – Drew Altizer)",
+            "Yesterday’s official opening featured a ribbon-cutting ceremony attended by Ulysse Nardin Chairman and CEO Patrick Pruniaux, President of Ulysse Nardin Americas François-Xavier Hotier, and Stephen Silver Fine Jewelry President Jared Silver."
+          ]
+        },
+        {
+          "url": "https://www.jckonline.com/editorial-article/h-moser-first-us-boutique",
+          "title": "H. Moser Opens First U.S. Boutique - JCK",
+          "excerpts": [
+            "**By [Rob Bates](https://www.jckonline.com/writer/rob-bates/)** | February 13, 2025",
+            "Swiss watch brand H. Moser & Cie. has opened its first U.S. boutique, in Menlo Park, Calif.",
+            "The store is located at the Villa Menlo Park shopping center in the heart of Silicon Valley. It was developed in collaboration with Menlo Park–based Stephen Silver Fine Jewelry."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "medium",
+      "reasoning": "The cited source states the brand, the U.S. boutique or e-commerce move, and its date or reporting period.",
+      "sources": [
+        {
+          "url": "https://bellevuebeacon.com/articles/rolex-opens-washington-s-only-standalone-boutique-in-bellevue-mvu22wj9",
+          "title": "Rolex opens Washington's only standalone boutique in Bellevue | Bellevue Beacon",
+          "excerpts": [
+            "By Bellevue Beacon staff · November 2, 2026 · 2 min read",
+            "A metal-bracelet wristwatch resting on a dark polished surface under warm spotlight. The Bellevue opening fits a broader push. Since 2024, Rolex has opened boutiques in Tampa, Jacksonville, Atlanta, Plano, Texas, the Miami Design District, Montreal's Royalmount, Beverly Hills' Rodeo Drive and London's Old Bond Street, the Downtown Bellevue Network reported. AI-generated illustration / Surround Sound Media",
+            "Rolex celebrated the grand opening of Washington's only standalone boutique Tuesday, Oct. 27, at The Shops at The Bravern in Downtown Bellevue.",
+            "The 4,700-square-foot store at 11111 NE 8th St. opened its doors Oct. 8, according to the [Downtown Bellevue Network](https://downtownbellevue.com/2026/10/09/rolex-boutique-opens-bravern-downtown-bellevue/) . The grand opening followed about three weeks later. It's the first in the state.",
+            "The store sits on The Bravern's main level near Gucci and two storefronts from Omega's boutique. It fills the space formerly occupied by Wolford, an Austrian luxury brand that had been at The Bravern since the shopping center opened in September 2009. The storefront adjoins the former Neiman Marcus store, which closed in 2020.",
+            "Rolex filed permits with the City of Bellevue for the boutique in December 2025."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "medium",
+      "reasoning": "The cited source states the brand, the U.S. boutique or e-commerce move, and its date or reporting period.",
+      "sources": [
+        {
+          "url": "https://www.genevasealgallery.com/events/hublot-grand-opening",
+          "title": "Hublot Chicago Boutique Grand Opening — Geneva Seal Gallery",
+          "excerpts": [
+            "# Hublot Chicago Boutique Grand Opening",
+            "[Events](https://www.genevasealgallery.com/events/category/Events) [Hublot](https://www.genevasealgallery.com/events/category/Hublot) [Grand Opening](https://www.genevasealgallery.com/events/category/Grand%20Opening)",
+            "Aug 18",
+            "Written by [Olivia Bustamante](https://www.genevasealgallery.com/events?author=66d0ba622b962f2a793ea374)",
+            "On August 18, Hublot celebrated the grand opening of its new Chicago boutique in the heart of Fulton Market.",
+            "The evening brought together clients, friends, and partners for an official ribbon cutting and first look inside the new space, a dedicated Chicago destination for Hublot’s distinctive approach to contemporary Swiss watchmaking. Thank you to everyone who joined us in marking the opening of Hublot Chicago and an exciting new chapter in Fulton Market."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "medium",
+      "reasoning": "The cited source states the brand, the U.S. boutique or e-commerce move, and its date or reporting period.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store",
+          "title": "Omega builds on record year with new boutique in Austin",
+          "excerpts": [
+            "by [Rob Corder](https://usa.watchpro.com/author/rob-corder/) March 12, 2026 March 12, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Omega%20builds%20on%20record%20year%20with%20new%20boutique%20in%20Austin&url=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/) [MAIL](mailto:?subject=Omega%20builds%20on%20record%20year%20with%20new%20boutique%20in%20Austin&body=https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store/ \"Share by Email\")",
+            "Omega may have its challenges globally, but its USA delivered its fifth consecutive year of record sales in 2025, according to Arnaud Michon, Swatch Group and Omega US president, thanks to the success of new watches launched that year and the opening of four new boutiques.",
+            "The company plans to extend that winning streak with its latest store welcoming customers this month in Austin, Texas.",
+            "It is located within Austin’s Domain Northside, a mid-market mall that is also home to boutiques for Breitling and TAG Heuer."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.3",
+      "confidence": "medium",
+      "reasoning": "The cited source states the brand, the U.S. boutique or e-commerce move, and its date or reporting period.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening",
+          "title": "Vacheron Constantin expands US presence with New Jersey boutique opening",
+          "excerpts": [
+            "by [May Garland](https://usa.watchpro.com/author/may-garland/) March 3, 2026 March 3, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [MAIL](mailto:?subject=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&body=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/ \"Share by Email\")",
+            "**Vacheron Constantin has unveiled a new boutique at The Mall at Short Hills, reinforcing its long-standing ties with America.**",
+            "The boutique is operated by London Jewelers which, in addition to Vacheron Constantin, showcases exclusive designs from its own London Collection. The retailer also presents an extensive portfolio of leading brands, including Rolex, Patek Philippe and Tudor, alongside a fine jewelry offering within the same mall, located in one of New Jersey’s most affluent enclaves.",
+            "Founded in 1755 and recognized as the world’s oldest watch manufacture in continuous production, Vacheron Constantin continues a relationship with the US that dates back to 1832 with this latest opening.",
+            "The boutique houses the complete [Vacheron Constantin](https://www.vacheron-constantin.com/gb/en/home.html?utm_source=google&utm_source_platform=SA360&utm_medium=cpc&utm_campaign=A-VACHQ-UK-EN-BRAND_PURE_EXACT-PROL-FY25-WAT-MULTICOLLECTION-SN-AUC-PU-LXA-GG-BR-RICMS3GAUSM&utm_id=1749267359&gclsrc=aw.ds&gad_source=1&gad_campaignid=1749267359&gbraid=0AAAAADj0cpJ9IvhuWfn_Zp9ETMA0YmuJ8&gclid=CjwKCAiAqprNBhB6EiwAMe3yhhqEsYNKzv2FO4TF_lhUcakk3jVeKm6MoEN0g9sqldgGCUMbkdtgURoCIiwQAvD_BwE) timepiece collection, spanning simple models to high complications, alongside exclusive pieces available only in-store.",
+            "“We are thrilled to announce the opening of our new Vacheron Constantin boutique at The Mall at Short Hills, a premier luxury shopping destination in New Jersey,” said Alexander Schmiedt, brand president of Vacheron Constantin Americas.",
+            "“Recognizing the region’s discerning watch connoisseurs, we are excited to fully share the heritage, craftsmanship and technical excellence for which Vacheron Constantin is renowned. We warmly invite all enthusiasts to discover what makes Vacheron Constantin so unique,” he added."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.4",
+      "confidence": "medium",
+      "reasoning": "The cited source states the brand, the U.S. boutique or e-commerce move, and its date or reporting period.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores",
+          "title": "Vacheron Constantin Opens Boutiques In Atlanta and Palm Beach",
+          "excerpts": [
+            "by [Ella Kirby](https://usa.watchpro.com/author/ella-kirby/) December 17, 2025 December 17, 2025",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Vacheron%20Constantin%20opens%20new%20boutiques%20in%20Atlanta%20and%20Palm%20Beach&url=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/) [MAIL](mailto:?subject=Vacheron%20Constantin%20opens%20new%20boutiques%20in%20Atlanta%20and%20Palm%20Beach&body=https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores/ \"Share by Email\")",
+            "Vacheron Constantin has opened two new US boutiques in Atlanta and Palm Beach, strengthening its retail presence in America which dates back to 1832, when the company established its first agent in New York.",
+            "The new Atlanta boutique is located inside Phipps Plaza, one of the city’s leading luxury shopping destinations. The space has been designed to reflect VC’s heritage while referencing the cultural backdrop of Atlanta, particularly its legendary connection to soul music.",
+            "Interior details include acoustic-inspired wall coverings, a VIP lounge made to feel like recording studios, a custom carpet undulating with soundwaves, and decorative elements linked to Abbey Road Studios – one of the maison’s long-standing artistic partnerships.",
+            "This new boutique presents the full Vacheron Constantin collection, from mainstay models to high complications, alongside boutique-exclusive pieces. Collections on display include Patrimony, Traditionnelle, Overseas, Fiftysix, Égérie, Métiers d’Art and Historiques, as well as iconic designs such as the American 1921 and The 222.",
+            "Clients also have access to a customization area offering a wide choice of straps, materials and stitching options.",
+            "Alexander Schmiedt, Brand President of Vacheron Constantin Americas: “Atlanta has long had a discerning pool of watch connoisseurs and, with this opening, we are thrilled to be able to fully share the heritage, craftsmanship and dedication to technical excellence that Vacheron Constantin is known for.”",
+            "VC has also recently opened a new boutique in Palm Beach, located on Worth Avenue. The store manages to combine the refined aesthetic inherent to Swiss watchmaking with the laid-back beachiness of Florida via sand-toned stone flooring, light-colored wood accents and splashes of ocean blue.",
+            "Like Atlanta, the Palm Beach boutique also houses the complete Vacheron Constantin watch collection, including boutique-exclusive models, and offers a tailored client experience."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.5",
+      "confidence": "medium",
+      "reasoning": "The cited source states the brand, the U.S. boutique or e-commerce move, and its date or reporting period.",
+      "sources": [
+        {
+          "url": "https://www.blancpain.com/en-us/news/blancpain-introduces-new-shopping-experience-united-states-blancpain-e-boutique",
+          "title": "Blancpain Introduces New Shopping Experience in the United States: The Blancpain E-Boutique | Blancpain",
+          "excerpts": [
+            "The Brand",
+            "\\- 06 November 2025",
+            "# Blancpain Introduces New Shopping Experience in the United States: The Blancpain E-Boutique",
+            "Blancpain is proud to announce the launch of its new e-commerce platform in the United States — the Blancpain E-Boutique, now available at www.blancpain.com. For the first time, clients in the U.S. can purchase Blancpain’s most iconic timepieces online while immersing themselves in the Blancpain universe from the comfort of home.",
+            "Blancpain E-Boutique US",
+            "The new e-Boutique offers an elevated, user-friendly experience inspired by the exceptional service offered at the physical boutiques. Online, clients can create a personalized profile, giving them control over how they engage with the Brand digitally and how they receive updates and news. The platform also featured streamlined order tracking, faster checkout, and the ability to view their cart and saved items from any device.",
+            "Clients will discover a seamless and luxurious digital shopping experience from a curated selection of the Manufacture’s most celebrated timepieces including the Villeret, Fifty Fathoms, Air Command, and Ladybird collections. Timepieces purchased through the e-Boutique will ship next-day delivery or Blancpain sur Mesure Delivery. Blancpain Sur Mesure Delivery is a unique service where the timepiece will be hand-delivered by a Blancpain expert."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.6",
+      "confidence": "medium",
+      "reasoning": "The cited source states the brand, the U.S. boutique or e-commerce move, and its date or reporting period.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique",
+          "title": "Ulysse Nardin opens flagship US boutique in Silicon Valley - WATCHPRO USA",
+          "excerpts": [
+            "by [Ella Kirby](https://usa.watchpro.com/author/ella-kirby/) March 21, 2025 March 21, 2025",
+            "# Ulysse Nardin opens flagship US boutique in Silicon Valley",
+            "The brand moves into The Villa Menlo Park as its first and only store in the Americas",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [MAIL](mailto:?subject=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&body=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/ \"Share by Email\")",
+            "Ulysse Nardin has opened its first and only stand-alone American store at The Villa Menlo Park in Silicon Valley.",
+            "Partnering with Stephen Silver Fine Jewelry, this new flagship location marks a significant expansion of the brand’s global presence, joining existing boutiques in Geneva, Dubai, and Shanghai.",
+            "MENLO PARK, CA – March 18 – Atmosphere at Ulysse Nardin Boutique Opening at The Villa Menlo Park on March 18th 2025 at The Villa Menlo Park in Menlo Park, CA (Photo – Drew Altizer)",
+            "Yesterday’s official opening featured a ribbon-cutting ceremony attended by Ulysse Nardin Chairman and CEO Patrick Pruniaux, President of Ulysse Nardin Americas François-Xavier Hotier, and Stephen Silver Fine Jewelry President Jared Silver."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.7",
+      "confidence": "medium",
+      "reasoning": "The cited source states the brand, the U.S. boutique or e-commerce move, and its date or reporting period.",
+      "sources": [
+        {
+          "url": "https://www.jckonline.com/editorial-article/h-moser-first-us-boutique",
+          "title": "H. Moser Opens First U.S. Boutique - JCK",
+          "excerpts": [
+            "**By [Rob Bates](https://www.jckonline.com/writer/rob-bates/)** | February 13, 2025",
+            "Swiss watch brand H. Moser & Cie. has opened its first U.S. boutique, in Menlo Park, Calif.",
+            "The store is located at the Villa Menlo Park shopping center in the heart of Silicon Valley. It was developed in collaboration with Menlo Park–based Stephen Silver Fine Jewelry."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.0",
+      "confidence": "medium",
+      "reasoning": "The available evidence either groups store closures across regions without isolating U.S. authorized-dealer reductions or identifies retailer/partnership involvement rather than establishing brand ownership.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/monobrand-watch-boutique-closures-accelerate",
+          "title": "EXCLUSIVE: Monobrand watch boutique closures accelerate - WATCHPRO USA",
+          "excerpts": [
+            "## Watches of Switzerland Group Watch Boutique Closures",
+            "As WatchPro reported in March, between April 2024 and September 2025, Watches of Switzerland Group, alone, reduced its retail network from 223 showrooms across the UK, USA and Continental Europe to 195.",
+            "Of those 28 store closures, 15 of them were monobrand stores, overwhelmingly in the UK."
+          ]
+        },
+        {
+          "url": "https://www.jckonline.com/editorial-article/h-moser-first-us-boutique",
+          "title": "H. Moser Opens First U.S. Boutique - JCK",
+          "excerpts": [
+            "**By [Rob Bates](https://www.jckonline.com/writer/rob-bates/)** | February 13, 2025",
+            "Swiss watch brand H. Moser & Cie. has opened its first U.S. boutique, in Menlo Park, Calif.",
+            "The store is located at the Villa Menlo Park shopping center in the heart of Silicon Valley. It was developed in collaboration with Menlo Park–based Stephen Silver Fine Jewelry."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique",
+          "title": "Ulysse Nardin opens flagship US boutique in Silicon Valley - WATCHPRO USA",
+          "excerpts": [
+            "by [Ella Kirby](https://usa.watchpro.com/author/ella-kirby/) March 21, 2025 March 21, 2025",
+            "# Ulysse Nardin opens flagship US boutique in Silicon Valley",
+            "The brand moves into The Villa Menlo Park as its first and only store in the Americas",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [MAIL](mailto:?subject=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&body=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/ \"Share by Email\")",
+            "Ulysse Nardin has opened its first and only stand-alone American store at The Villa Menlo Park in Silicon Valley.",
+            "Partnering with Stephen Silver Fine Jewelry, this new flagship location marks a significant expansion of the brand’s global presence, joining existing boutiques in Geneva, Dubai, and Shanghai.",
+            "MENLO PARK, CA – March 18 – Atmosphere at Ulysse Nardin Boutique Opening at The Villa Menlo Park on March 18th 2025 at The Villa Menlo Park in Menlo Park, CA (Photo – Drew Altizer)",
+            "Yesterday’s official opening featured a ribbon-cutting ceremony attended by Ulysse Nardin Chairman and CEO Patrick Pruniaux, President of Ulysse Nardin Americas François-Xavier Hotier, and Stephen Silver Fine Jewelry President Jared Silver."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening",
+          "title": "Vacheron Constantin expands US presence with New Jersey boutique opening",
+          "excerpts": [
+            "by [May Garland](https://usa.watchpro.com/author/may-garland/) March 3, 2026 March 3, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [MAIL](mailto:?subject=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&body=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/ \"Share by Email\")",
+            "**Vacheron Constantin has unveiled a new boutique at The Mall at Short Hills, reinforcing its long-standing ties with America.**",
+            "The boutique is operated by London Jewelers which, in addition to Vacheron Constantin, showcases exclusive designs from its own London Collection. The retailer also presents an extensive portfolio of leading brands, including Rolex, Patek Philippe and Tudor, alongside a fine jewelry offering within the same mall, located in one of New Jersey’s most affluent enclaves.",
+            "Founded in 1755 and recognized as the world’s oldest watch manufacture in continuous production, Vacheron Constantin continues a relationship with the US that dates back to 1832 with this latest opening.",
+            "The boutique houses the complete [Vacheron Constantin](https://www.vacheron-constantin.com/gb/en/home.html?utm_source=google&utm_source_platform=SA360&utm_medium=cpc&utm_campaign=A-VACHQ-UK-EN-BRAND_PURE_EXACT-PROL-FY25-WAT-MULTICOLLECTION-SN-AUC-PU-LXA-GG-BR-RICMS3GAUSM&utm_id=1749267359&gclsrc=aw.ds&gad_source=1&gad_campaignid=1749267359&gbraid=0AAAAADj0cpJ9IvhuWfn_Zp9ETMA0YmuJ8&gclid=CjwKCAiAqprNBhB6EiwAMe3yhhqEsYNKzv2FO4TF_lhUcakk3jVeKm6MoEN0g9sqldgGCUMbkdtgURoCIiwQAvD_BwE) timepiece collection, spanning simple models to high complications, alongside exclusive pieces available only in-store.",
+            "“We are thrilled to announce the opening of our new Vacheron Constantin boutique at The Mall at Short Hills, a premier luxury shopping destination in New Jersey,” said Alexander Schmiedt, brand president of Vacheron Constantin Americas.",
+            "“Recognizing the region’s discerning watch connoisseurs, we are excited to fully share the heritage, craftsmanship and technical excellence for which Vacheron Constantin is renowned. We warmly invite all enthusiasts to discover what makes Vacheron Constantin so unique,” he added."
+          ]
+        },
+        {
+          "url": "https://www.watchpro.com/geneva-seal-moves-to-chicagos-fulton-market-2/",
+          "title": "Geneva Seal Gallery Opens In Chicago's Fulton Market",
+          "excerpts": [
+            "**WatchPro:** So what will customers actually experience once everything is complete? **Leonard Goldberg:** By the end of June, visitors will see four fully independent partnership boutiques across the front of the building. We’ll have an Omega boutique, a Breitling boutique, a Moser boutique and a Hublot boutique. Each one is completely independent with its own entrance, its own design language and its own staff. They don’t connect internally."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.1",
+      "confidence": "medium",
+      "reasoning": "The available evidence either groups store closures across regions without isolating U.S. authorized-dealer reductions or identifies retailer/partnership involvement rather than establishing brand ownership.",
+      "sources": [
+        {
+          "url": "https://usa.watchpro.com/monobrand-watch-boutique-closures-accelerate",
+          "title": "EXCLUSIVE: Monobrand watch boutique closures accelerate - WATCHPRO USA",
+          "excerpts": [
+            "## Watches of Switzerland Group Watch Boutique Closures",
+            "As WatchPro reported in March, between April 2024 and September 2025, Watches of Switzerland Group, alone, reduced its retail network from 223 showrooms across the UK, USA and Continental Europe to 195.",
+            "Of those 28 store closures, 15 of them were monobrand stores, overwhelmingly in the UK."
+          ]
+        },
+        {
+          "url": "https://www.jckonline.com/editorial-article/h-moser-first-us-boutique",
+          "title": "H. Moser Opens First U.S. Boutique - JCK",
+          "excerpts": [
+            "**By [Rob Bates](https://www.jckonline.com/writer/rob-bates/)** | February 13, 2025",
+            "Swiss watch brand H. Moser & Cie. has opened its first U.S. boutique, in Menlo Park, Calif.",
+            "The store is located at the Villa Menlo Park shopping center in the heart of Silicon Valley. It was developed in collaboration with Menlo Park–based Stephen Silver Fine Jewelry."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique",
+          "title": "Ulysse Nardin opens flagship US boutique in Silicon Valley - WATCHPRO USA",
+          "excerpts": [
+            "by [Ella Kirby](https://usa.watchpro.com/author/ella-kirby/) March 21, 2025 March 21, 2025",
+            "# Ulysse Nardin opens flagship US boutique in Silicon Valley",
+            "The brand moves into The Villa Menlo Park as its first and only store in the Americas",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/) [MAIL](mailto:?subject=Ulysse%20Nardin%20opens%20flagship%20US%20boutique%20in%20Silicon%20Valley&body=https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique/ \"Share by Email\")",
+            "Ulysse Nardin has opened its first and only stand-alone American store at The Villa Menlo Park in Silicon Valley.",
+            "Partnering with Stephen Silver Fine Jewelry, this new flagship location marks a significant expansion of the brand’s global presence, joining existing boutiques in Geneva, Dubai, and Shanghai.",
+            "MENLO PARK, CA – March 18 – Atmosphere at Ulysse Nardin Boutique Opening at The Villa Menlo Park on March 18th 2025 at The Villa Menlo Park in Menlo Park, CA (Photo – Drew Altizer)",
+            "Yesterday’s official opening featured a ribbon-cutting ceremony attended by Ulysse Nardin Chairman and CEO Patrick Pruniaux, President of Ulysse Nardin Americas François-Xavier Hotier, and Stephen Silver Fine Jewelry President Jared Silver."
+          ]
+        },
+        {
+          "url": "https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening",
+          "title": "Vacheron Constantin expands US presence with New Jersey boutique opening",
+          "excerpts": [
+            "by [May Garland](https://usa.watchpro.com/author/may-garland/) March 3, 2026 March 3, 2026",
+            "SHARE",
+            "[TW](http://twitter.com/share?text=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [FB](http://www.facebook.com/share.php?u=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [LN](http://www.linkedin.com/shareArticle?url=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [WHATSAPP](https://api.whatsapp.com/send?text=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/) [MAIL](mailto:?subject=Vacheron%20Constantin%20expands%20US%20presence%20with%20New%20Jersey%20boutique%20opening&body=https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening/ \"Share by Email\")",
+            "**Vacheron Constantin has unveiled a new boutique at The Mall at Short Hills, reinforcing its long-standing ties with America.**",
+            "The boutique is operated by London Jewelers which, in addition to Vacheron Constantin, showcases exclusive designs from its own London Collection. The retailer also presents an extensive portfolio of leading brands, including Rolex, Patek Philippe and Tudor, alongside a fine jewelry offering within the same mall, located in one of New Jersey’s most affluent enclaves.",
+            "Founded in 1755 and recognized as the world’s oldest watch manufacture in continuous production, Vacheron Constantin continues a relationship with the US that dates back to 1832 with this latest opening.",
+            "The boutique houses the complete [Vacheron Constantin](https://www.vacheron-constantin.com/gb/en/home.html?utm_source=google&utm_source_platform=SA360&utm_medium=cpc&utm_campaign=A-VACHQ-UK-EN-BRAND_PURE_EXACT-PROL-FY25-WAT-MULTICOLLECTION-SN-AUC-PU-LXA-GG-BR-RICMS3GAUSM&utm_id=1749267359&gclsrc=aw.ds&gad_source=1&gad_campaignid=1749267359&gbraid=0AAAAADj0cpJ9IvhuWfn_Zp9ETMA0YmuJ8&gclid=CjwKCAiAqprNBhB6EiwAMe3yhhqEsYNKzv2FO4TF_lhUcakk3jVeKm6MoEN0g9sqldgGCUMbkdtgURoCIiwQAvD_BwE) timepiece collection, spanning simple models to high complications, alongside exclusive pieces available only in-store.",
+            "“We are thrilled to announce the opening of our new Vacheron Constantin boutique at The Mall at Short Hills, a premier luxury shopping destination in New Jersey,” said Alexander Schmiedt, brand president of Vacheron Constantin Americas.",
+            "“Recognizing the region’s discerning watch connoisseurs, we are excited to fully share the heritage, craftsmanship and technical excellence for which Vacheron Constantin is renowned. We warmly invite all enthusiasts to discover what makes Vacheron Constantin so unique,” he added."
+          ]
+        },
+        {
+          "url": "https://www.watchpro.com/geneva-seal-moves-to-chicagos-fulton-market-2/",
+          "title": "Geneva Seal Gallery Opens In Chicago's Fulton Market",
+          "excerpts": [
+            "**WatchPro:** So what will customers actually experience once everything is complete? **Leonard Goldberg:** By the end of June, visitors will see four fully independent partnership boutiques across the front of the building. We’ll have an Omega boutique, a Breitling boutique, a Moser boutique and a Hublot boutique. Each one is completely independent with its own entrance, its own design language and its own staff. They don’t connect internally."
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "answer": "The dated sources document Blancpain's U.S. e-commerce launch and mono-brand boutique openings reported for Rolex, Hublot, Omega, Vacheron Constantin, Ulysse Nardin and H. Moser; some are retailer- or partner-operated, so not all are proven brand-owned. I could not substantiate a brand-specific reduction in U.S. authorized-dealer doors during the period.",
+    "asOfDate": "2026-10-27",
+    "items": [
+      {
+        "statement": "Rolex held the grand opening of its standalone boutique at The Shops at The Bravern in Bellevue, Washington.",
+        "date": "2026-10-27",
+        "sourceUrl": "https://bellevuebeacon.com/articles/rolex-opens-washington-s-only-standalone-boutique-in-bellevue-mvu22wj9",
+        "excerpt": "Rolex celebrated the grand opening of Washington's only standalone boutique Tuesday, Oct. 27, at The Shops at The Bravern."
+      },
+      {
+        "statement": "Hublot opened a new boutique in Chicago's Fulton Market district.",
+        "date": "2026-08-18",
+        "sourceUrl": "https://www.genevasealgallery.com/events/hublot-grand-opening",
+        "excerpt": "On August 18, Hublot celebrated the grand opening of its new Chicago boutique in the heart of Fulton Market."
+      },
+      {
+        "statement": "Omega's new Austin boutique welcomed customers during March 2026.",
+        "date": "2026-03",
+        "sourceUrl": "https://usa.watchpro.com/omega-builds-on-record-year-with-new-austin-store",
+        "excerpt": "The company plans to extend that winning streak with its latest store welcoming customers this month in Austin, Texas."
+      },
+      {
+        "statement": "Vacheron Constantin's new boutique at The Mall at Short Hills in New Jersey was announced as open.",
+        "date": "2026-03-03",
+        "sourceUrl": "https://usa.watchpro.com/vacheron-constantin-expands-us-presence-with-new-jersey-boutique-opening",
+        "excerpt": "We are thrilled to announce the opening of our new Vacheron Constantin boutique at The Mall at Short Hills"
+      },
+      {
+        "statement": "Vacheron Constantin opened new U.S. boutiques in Atlanta and Palm Beach.",
+        "date": "2025-12-17",
+        "sourceUrl": "https://usa.watchpro.com/vacheron-constantin-opens-atlanta-palm-beach-stores",
+        "excerpt": "Vacheron Constantin has opened two new US boutiques in Atlanta and Palm Beach"
+      },
+      {
+        "statement": "Blancpain launched its U.S. e-commerce platform, the Blancpain E-Boutique.",
+        "date": "2025-11-06",
+        "sourceUrl": "https://www.blancpain.com/en-us/news/blancpain-introduces-new-shopping-experience-united-states-blancpain-e-boutique",
+        "excerpt": "launch of its new e-commerce platform in the United States — the Blancpain E-Boutique, now available at www.blancpain.com."
+      },
+      {
+        "statement": "Ulysse Nardin opened its first stand-alone U.S. store at The Villa Menlo Park in California.",
+        "date": "2025-03-18",
+        "sourceUrl": "https://usa.watchpro.com/ulysse-nardin-opens-silicon-valley-boutique",
+        "excerpt": "Ulysse Nardin has opened its first and only stand-alone American store at The Villa Menlo Park in Silicon Valley."
+      },
+      {
+        "statement": "H. Moser & Cie. opened its first U.S. boutique in Menlo Park, California, in collaboration with Stephen Silver Fine Jewelry.",
+        "date": "2025-02-13",
+        "sourceUrl": "https://www.jckonline.com/editorial-article/h-moser-first-us-boutique",
+        "excerpt": "Swiss watch brand H. Moser & Cie. has opened its first U.S. boutique, in Menlo Park, Calif."
+      }
+    ],
+    "unresolved": [
+      "I could not establish a dated U.S. authorized-dealer door reduction by a specific Swiss watch brand; the available closure report covers multiple regions and says most closures were in the UK.",
+      "The sources do not establish that every cited mono-brand boutique is brand-owned; some were operated with retailers or opened in partnership."
+    ]
+  }
+}

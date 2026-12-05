@@ -1,0 +1,178 @@
+{
+  "kind": "assumption_watch",
+  "taskId": "WATCH-FCT-01",
+  "topic": "FCT-01 US availability today",
+  "question": "Does this statement still hold as of today? Statement: Tudor's US site routes 'buy online' to authorized retailers only; Tudor runs no US e-commerce. Originally sourced from https://www.tudorwatch.com/en/buy/online/unitedstates as of 2026-12-04. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.",
+  "links": [
+    "FCT-01"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_177ca4c7c39841d595eebb4d058dccc2",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T15:54:17.276Z",
+  "input": "Does this statement still hold as of today? Statement: Tudor's US site routes 'buy online' to authorized retailers only; Tudor runs no US e-commerce. Originally sourced from https://www.tudorwatch.com/en/buy/online/unitedstates as of 2026-12-04. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "medium",
+      "reasoning": "The current TUDOR U.S. page was observed live on the stated date, and its retailer listing was present in that rendering.",
+      "sources": [
+        {
+          "url": "https://www.tudorwatch.com/en/buy/online/unitedstates",
+          "title": "Buy TUDOR watches online in United States",
+          "excerpts": [
+            "ONLINE ECOMMERCE RETAILERS IN UNITED STATES",
+            "OFFICIAL TUDOR WATCH RETAILER",
+            "‭A.R. MORRIS JEWELERS‬",
+            "armorrisjewelers.com",
+            "Buy online",
+            "‭ALSON JEWELERS‬",
+            "alsonjewelers.com"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "verdict",
+      "confidence": "medium",
+      "reasoning": "The page labels its U.S. entries as online e-commerce retailers and official TUDOR retailers, while its buy-online destinations are retailer domains. This supports the statement, though the page does not expressly say TUDOR has no direct U.S. checkout.",
+      "sources": [
+        {
+          "url": "https://www.tudorwatch.com/en/buy/online/unitedstates",
+          "title": "Buy TUDOR watches online in United States",
+          "excerpts": [
+            "ONLINE ECOMMERCE RETAILERS IN UNITED STATES",
+            "OFFICIAL TUDOR WATCH RETAILER",
+            "‭A.R. MORRIS JEWELERS‬",
+            "armorrisjewelers.com",
+            "Buy online",
+            "‭ALSON JEWELERS‬",
+            "alsonjewelers.com",
+            "# Online eCommerce retailers in United States",
+            "Official Tudor watch retailer",
+            "## ‭A.R. Morris Jewelers‬",
+            "[](https://www.tudorwatch.com/retailers/details/unitedstates/delaware/greenville/4039-armorrisgreenville)",
+            "[armorrisjewelers.com](https://www.armorrisjewelers.com/watches/tudor) [Buy online](https://www.armorrisjewelers.com/watches/tudor)"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The current page names official retailers and identifies external retailer websites with buy-online links, supporting the reported U.S. purchasing route as of the live check date.",
+      "sources": [
+        {
+          "url": "https://www.tudorwatch.com/en/buy/online/unitedstates",
+          "title": "Buy TUDOR watches online in United States",
+          "excerpts": [
+            "ONLINE ECOMMERCE RETAILERS IN UNITED STATES",
+            "OFFICIAL TUDOR WATCH RETAILER",
+            "‭A.R. MORRIS JEWELERS‬",
+            "armorrisjewelers.com",
+            "Buy online",
+            "‭ALSON JEWELERS‬",
+            "alsonjewelers.com",
+            "# Online eCommerce retailers in United States",
+            "Official Tudor watch retailer",
+            "## ‭A.R. Morris Jewelers‬",
+            "[](https://www.tudorwatch.com/retailers/details/unitedstates/delaware/greenville/4039-armorrisgreenville)",
+            "[armorrisjewelers.com](https://www.armorrisjewelers.com/watches/tudor) [Buy online](https://www.armorrisjewelers.com/watches/tudor)"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "currentStatement",
+      "confidence": "medium",
+      "reasoning": "The live U.S. page organizes online purchase options as official TUDOR retailers and shows the online-buying destination under retailer domains, consistent with the statement.",
+      "sources": [
+        {
+          "url": "https://www.tudorwatch.com/en/buy/online/unitedstates",
+          "title": "Buy TUDOR watches online in United States",
+          "excerpts": [
+            "ONLINE ECOMMERCE RETAILERS IN UNITED STATES",
+            "OFFICIAL TUDOR WATCH RETAILER",
+            "‭A.R. MORRIS JEWELERS‬",
+            "armorrisjewelers.com",
+            "Buy online",
+            "‭ALSON JEWELERS‬",
+            "alsonjewelers.com",
+            "# Online eCommerce retailers in United States",
+            "Official Tudor watch retailer",
+            "## ‭A.R. Morris Jewelers‬",
+            "[](https://www.tudorwatch.com/retailers/details/unitedstates/delaware/greenville/4039-armorrisgreenville)",
+            "[armorrisjewelers.com](https://www.armorrisjewelers.com/watches/tudor) [Buy online](https://www.armorrisjewelers.com/watches/tudor)"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "The current page heading and retailer entries support the dated fact that U.S. online-buying options are presented through official retailers with retailer-domain buy-online links.",
+      "sources": [
+        {
+          "url": "https://www.tudorwatch.com/en/buy/online/unitedstates",
+          "title": "Buy TUDOR watches online in United States",
+          "excerpts": [
+            "ONLINE ECOMMERCE RETAILERS IN UNITED STATES",
+            "OFFICIAL TUDOR WATCH RETAILER",
+            "‭A.R. MORRIS JEWELERS‬",
+            "armorrisjewelers.com",
+            "Buy online",
+            "‭ALSON JEWELERS‬",
+            "alsonjewelers.com",
+            "# Online eCommerce retailers in United States",
+            "Official Tudor watch retailer",
+            "## ‭A.R. Morris Jewelers‬",
+            "[](https://www.tudorwatch.com/retailers/details/unitedstates/delaware/greenville/4039-armorrisgreenville)",
+            "[armorrisjewelers.com](https://www.armorrisjewelers.com/watches/tudor) [Buy online](https://www.armorrisjewelers.com/watches/tudor)"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "medium",
+      "reasoning": "The page labels the section as U.S. online e-commerce retailers and identifies an official retailer with a buy-online link to its own domain.",
+      "sources": [
+        {
+          "url": "https://www.tudorwatch.com/en/buy/online/unitedstates",
+          "title": "Buy TUDOR watches online in United States",
+          "excerpts": [
+            "ONLINE ECOMMERCE RETAILERS IN UNITED STATES",
+            "OFFICIAL TUDOR WATCH RETAILER",
+            "‭A.R. MORRIS JEWELERS‬",
+            "armorrisjewelers.com",
+            "Buy online",
+            "‭ALSON JEWELERS‬",
+            "alsonjewelers.com",
+            "# Online eCommerce retailers in United States",
+            "Official Tudor watch retailer",
+            "## ‭A.R. Morris Jewelers‬",
+            "[](https://www.tudorwatch.com/retailers/details/unitedstates/delaware/greenville/4039-armorrisgreenville)",
+            "[armorrisjewelers.com](https://www.armorrisjewelers.com/watches/tudor) [Buy online](https://www.armorrisjewelers.com/watches/tudor)"
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "verdict": "holds",
+    "answer": "The live U.S. page checked on 2026-12-05 lists online e-commerce retailers as official TUDOR retailers and shows ‘Buy online’ links to retailer domains, such as armorrisjewelers.com. This continues to support the statement that TUDOR directs U.S. online buyers to authorized retailers rather than operating its own U.S. e-commerce checkout.",
+    "currentStatement": "Tudor's US site routes 'buy online' to authorized retailers only; Tudor runs no US e-commerce.",
+    "asOfDate": "2026-12-05",
+    "items": [
+      {
+        "statement": "On 2026-12-05, TUDOR's U.S. online-buying page listed official retailers and linked buyers to retailer websites to buy online.",
+        "date": "2026-12-05",
+        "sourceUrl": "https://www.tudorwatch.com/en/buy/online/unitedstates",
+        "excerpt": "Official Tudor watch retailer — A.R. Morris Jewelers — armorrisjewelers.com — Buy online"
+      }
+    ],
+    "unresolved": []
+  }
+}

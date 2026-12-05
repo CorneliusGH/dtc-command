@@ -44,6 +44,16 @@ export type ProposalPanelData = {
 const heading = 'mb-1.5 text-xs font-semibold tracking-wide text-ink-3 uppercase';
 const cell = 'border-b border-line px-2 py-1.5 text-left align-top text-sm';
 
+/** A value that is a web address becomes a link to it; anything else is shown as it is. */
+function webLink(v: string) {
+  if (!/^https?:\/\/\S+$/.test(v)) return v;
+  return (
+    <a href={v} target="_blank" rel="noreferrer noopener" className="break-all text-ink underline decoration-line-strong underline-offset-2">
+      {v}
+    </a>
+  );
+}
+
 /** One proposal in full: what the agent saw, what it proposes, and the decision a person makes. */
 export function ProposalPanel({ data }: { data: ProposalPanelData }) {
   const router = useRouter();
@@ -153,7 +163,7 @@ export function ProposalPanel({ data }: { data: ProposalPanelData }) {
                       <th scope="row" className={`${cell} w-2/5 bg-surface-2 font-medium text-ink-2`}>
                         {f.label}
                       </th>
-                      <td className={`${cell} text-ink tabular-nums`}>{f.value}</td>
+                      <td className={`${cell} text-ink tabular-nums`}>{webLink(f.value)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -180,7 +190,7 @@ export function ProposalPanel({ data }: { data: ProposalPanelData }) {
                       <tr key={i} className="last:[&>*]:border-b-0">
                         {row.map((v, j) => (
                           <td key={j} className={`${cell} text-ink tabular-nums ${j === 0 ? 'whitespace-nowrap' : ''}`}>
-                            {v}
+                            {webLink(v)}
                           </td>
                         ))}
                       </tr>

@@ -1,0 +1,349 @@
+{
+  "kind": "assumption_watch",
+  "taskId": "WATCH-FCT-10",
+  "topic": "FCT-10 US retailer platform",
+  "question": "Does this statement still hold as of today? Statement: The 1916 Company runs clienteling, orders and service on Salesforce Sales Cloud and Commerce Cloud; 8 systems consolidated. Originally sourced from https://www.salesforce.com/fr/customer-stories/the-1916-company/ as of 2026. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.",
+  "links": [
+    "FCT-10"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_177ca4c7c39841d580c3ae29fa151155",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T16:05:51.709Z",
+  "input": "Does this statement still hold as of today? Statement: The 1916 Company runs clienteling, orders and service on Salesforce Sales Cloud and Commerce Cloud; 8 systems consolidated. Originally sourced from https://www.salesforce.com/fr/customer-stories/the-1916-company/ as of 2026. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "medium",
+      "reasoning": "The dated Salesforce customer-story result identifies October 14, 2025 as the story date; this is the newest dated fact relied on.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/customer-stories/the-1916-company?bc=DB",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "Sales Cloud unified the company's operations across eight systems, allowing client advisors to focus on building relationships instead of managing data."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved",
+      "confidence": "medium",
+      "reasoning": "The source describes the Salesforce configuration and operations in its dated case study, but it does not state that the configuration was still in use on December 5, 2026.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/customer-stories/the-1916-company?bc=DB",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "Sales Cloud unified the company's operations across eight systems, allowing client advisors to focus on building relationships instead of managing data."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/fr/customer-stories/the-1916-company/",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "### **Real-time luxury experiences drive measurable results**",
+            "The company consolidated eight disconnected systems into a unified Salesforce Platform, achieving a 63% improvement in order closing speed. What once took multiple systems and manual handoffs now happens seamlessly in real time. Associates can commit inventory, process payments, and finalize sales on the spot, dramatically improving the customer experience.",
+            "With Salesforce, The 1916 Company powers 70% of its point-of-sale and service center operations through [automated workflows](https://www.salesforce.com/mulesoft/automation/) . The suite of tools handles everything from special orders to repairs, with structured data flowing seamlessly between departments. When clients bring in their high-value timepieces for service, associates can create work orders, take photos, and track the entire process within the Salesforce system.",
+            "The unified platform also enables sophisticated business processes unique to luxury retail. When discerning clients and collectors want to trade in their previously purchased watches, associates can quickly pull up the purchase history and initiate a buyback process."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "verdict",
+      "confidence": "medium",
+      "reasoning": "The case study supports the eight-system consolidation and describes the Sales Cloud, Commerce Cloud, and Salesforce service-workflow roles, but it is dated October 14, 2025 and does not verify the deployment's status on the requested current date.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/customer-stories/the-1916-company?bc=DB",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "Sales Cloud unified the company's operations across eight systems, allowing client advisors to focus on building relationships instead of managing data."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/fr/customer-stories/the-1916-company/",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "### **Real-time luxury experiences drive measurable results**",
+            "The company consolidated eight disconnected systems into a unified Salesforce Platform, achieving a 63% improvement in order closing speed. What once took multiple systems and manual handoffs now happens seamlessly in real time. Associates can commit inventory, process payments, and finalize sales on the spot, dramatically improving the customer experience.",
+            "With Salesforce, The 1916 Company powers 70% of its point-of-sale and service center operations through [automated workflows](https://www.salesforce.com/mulesoft/automation/) . The suite of tools handles everything from special orders to repairs, with structured data flowing seamlessly between departments. When clients bring in their high-value timepieces for service, associates can create work orders, take photos, and track the entire process within the Salesforce system.",
+            "The unified platform also enables sophisticated business processes unique to luxury retail. When discerning clients and collectors want to trade in their previously purchased watches, associates can quickly pull up the purchase history and initiate a buyback process.",
+            "## Chapter 2 How Salesforce Helps The 1916 Company",
+            "**Sales Cloud delivers a complete view of every client**",
+            "[Sales Cloud](https://www.salesforce.com/sales/cloud/) transforms how The 1916 Company serves its discerning clientele by centralizing every touchpoint into a single, comprehensive profile. Whether a client first discovers a rare Audemars Piguet online or schedules an appointment at the New York City boutique, associates instantly access their complete journey—past purchases, service history, preferences, and ongoing conversations—all in one place.",
+            "With this complete view, every interaction becomes genuinely personal. When a client inquires about a specific vintage Omega, associates can immediately see they previously purchased a similar model, know their preferred complications, and reference their last service appointment. It helps create the VIP experience that luxury clients expect.",
+            "Using Salesforce Flows and Lightning Web Components, the platform streamlines every interaction. Information auto-populates based on client profiles, inventory searches span all global locations instantly, and associates never lose focus on the conversation. When a desired piece isn't available locally, associates can locate it worldwide and arrange transfers without interrupting the consultation.",
+            "The system's real-time capabilities ensure no detail is missed. As associates build deals, they see live inventory status, pricing approvals, and transfer availability—turning what once required multiple systems and delays into seamless, immediate service that matches the caliber of timepieces being sold.",
+            "## Chapter 3 The Salesforce Difference",
+            "Salesforce delivers a true 360-degree view of The 1916 Company's high-end clients, essential for its multitouch, consultative sales process.",
+            "The unified platform empowers client advisors to track potential clients, understand client preferences from online and in-store interactions, and personalize recommendations based on purchase history stored within Sales Cloud. [Commerce Cloud](https://www.salesforce.com/commerce/) acts as a digital entry point for e-commerce customers while [Tableau](https://www.tableau.com/) transforms holistic data into actionable insights. [MuleSoft](https://www.salesforce.com/mulesoft/) serves as the integration heart, seamlessly connecting its mobile app, website, and inventory systems.",
+            "This integration across sales, commerce, and analytics positions The 1916 Company to eliminate data silos and deliver unparalleled, personalized experiences at scale. As the company expands, Salesforce provides the foundation to maintain high-touch service standards while growing the business."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "medium",
+      "reasoning": "The Salesforce story describes eight systems consolidated, client profiles on Sales Cloud, Commerce Cloud as the e-commerce entry point, and automated Salesforce workflows covering point-of-sale and service operations. Its date does not establish that these arrangements persisted to December 5, 2026.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/customer-stories/the-1916-company?bc=DB",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "Sales Cloud unified the company's operations across eight systems, allowing client advisors to focus on building relationships instead of managing data."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/fr/customer-stories/the-1916-company/",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "### **Real-time luxury experiences drive measurable results**",
+            "The company consolidated eight disconnected systems into a unified Salesforce Platform, achieving a 63% improvement in order closing speed. What once took multiple systems and manual handoffs now happens seamlessly in real time. Associates can commit inventory, process payments, and finalize sales on the spot, dramatically improving the customer experience.",
+            "With Salesforce, The 1916 Company powers 70% of its point-of-sale and service center operations through [automated workflows](https://www.salesforce.com/mulesoft/automation/) . The suite of tools handles everything from special orders to repairs, with structured data flowing seamlessly between departments. When clients bring in their high-value timepieces for service, associates can create work orders, take photos, and track the entire process within the Salesforce system.",
+            "The unified platform also enables sophisticated business processes unique to luxury retail. When discerning clients and collectors want to trade in their previously purchased watches, associates can quickly pull up the purchase history and initiate a buyback process.",
+            "## Chapter 2 How Salesforce Helps The 1916 Company",
+            "**Sales Cloud delivers a complete view of every client**",
+            "[Sales Cloud](https://www.salesforce.com/sales/cloud/) transforms how The 1916 Company serves its discerning clientele by centralizing every touchpoint into a single, comprehensive profile. Whether a client first discovers a rare Audemars Piguet online or schedules an appointment at the New York City boutique, associates instantly access their complete journey—past purchases, service history, preferences, and ongoing conversations—all in one place.",
+            "With this complete view, every interaction becomes genuinely personal. When a client inquires about a specific vintage Omega, associates can immediately see they previously purchased a similar model, know their preferred complications, and reference their last service appointment. It helps create the VIP experience that luxury clients expect.",
+            "Using Salesforce Flows and Lightning Web Components, the platform streamlines every interaction. Information auto-populates based on client profiles, inventory searches span all global locations instantly, and associates never lose focus on the conversation. When a desired piece isn't available locally, associates can locate it worldwide and arrange transfers without interrupting the consultation.",
+            "The system's real-time capabilities ensure no detail is missed. As associates build deals, they see live inventory status, pricing approvals, and transfer availability—turning what once required multiple systems and delays into seamless, immediate service that matches the caliber of timepieces being sold.",
+            "## Chapter 3 The Salesforce Difference",
+            "Salesforce delivers a true 360-degree view of The 1916 Company's high-end clients, essential for its multitouch, consultative sales process.",
+            "The unified platform empowers client advisors to track potential clients, understand client preferences from online and in-store interactions, and personalize recommendations based on purchase history stored within Sales Cloud. [Commerce Cloud](https://www.salesforce.com/commerce/) acts as a digital entry point for e-commerce customers while [Tableau](https://www.tableau.com/) transforms holistic data into actionable insights. [MuleSoft](https://www.salesforce.com/mulesoft/) serves as the integration heart, seamlessly connecting its mobile app, website, and inventory systems.",
+            "This integration across sales, commerce, and analytics positions The 1916 Company to eliminate data silos and deliver unparalleled, personalized experiences at scale. As the company expands, Salesforce provides the foundation to maintain high-touch service standards while growing the business."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "currentStatement",
+      "confidence": "medium",
+      "reasoning": "These passages establish what Salesforce reported in its October 2025 story; they do not provide a later confirmation of the setup's status as of December 2026.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/customer-stories/the-1916-company?bc=DB",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "Sales Cloud unified the company's operations across eight systems, allowing client advisors to focus on building relationships instead of managing data."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/fr/customer-stories/the-1916-company/",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "### **Real-time luxury experiences drive measurable results**",
+            "The company consolidated eight disconnected systems into a unified Salesforce Platform, achieving a 63% improvement in order closing speed. What once took multiple systems and manual handoffs now happens seamlessly in real time. Associates can commit inventory, process payments, and finalize sales on the spot, dramatically improving the customer experience.",
+            "With Salesforce, The 1916 Company powers 70% of its point-of-sale and service center operations through [automated workflows](https://www.salesforce.com/mulesoft/automation/) . The suite of tools handles everything from special orders to repairs, with structured data flowing seamlessly between departments. When clients bring in their high-value timepieces for service, associates can create work orders, take photos, and track the entire process within the Salesforce system.",
+            "The unified platform also enables sophisticated business processes unique to luxury retail. When discerning clients and collectors want to trade in their previously purchased watches, associates can quickly pull up the purchase history and initiate a buyback process.",
+            "## Chapter 2 How Salesforce Helps The 1916 Company",
+            "**Sales Cloud delivers a complete view of every client**",
+            "[Sales Cloud](https://www.salesforce.com/sales/cloud/) transforms how The 1916 Company serves its discerning clientele by centralizing every touchpoint into a single, comprehensive profile. Whether a client first discovers a rare Audemars Piguet online or schedules an appointment at the New York City boutique, associates instantly access their complete journey—past purchases, service history, preferences, and ongoing conversations—all in one place.",
+            "With this complete view, every interaction becomes genuinely personal. When a client inquires about a specific vintage Omega, associates can immediately see they previously purchased a similar model, know their preferred complications, and reference their last service appointment. It helps create the VIP experience that luxury clients expect.",
+            "Using Salesforce Flows and Lightning Web Components, the platform streamlines every interaction. Information auto-populates based on client profiles, inventory searches span all global locations instantly, and associates never lose focus on the conversation. When a desired piece isn't available locally, associates can locate it worldwide and arrange transfers without interrupting the consultation.",
+            "The system's real-time capabilities ensure no detail is missed. As associates build deals, they see live inventory status, pricing approvals, and transfer availability—turning what once required multiple systems and delays into seamless, immediate service that matches the caliber of timepieces being sold.",
+            "## Chapter 3 The Salesforce Difference",
+            "Salesforce delivers a true 360-degree view of The 1916 Company's high-end clients, essential for its multitouch, consultative sales process.",
+            "The unified platform empowers client advisors to track potential clients, understand client preferences from online and in-store interactions, and personalize recommendations based on purchase history stored within Sales Cloud. [Commerce Cloud](https://www.salesforce.com/commerce/) acts as a digital entry point for e-commerce customers while [Tableau](https://www.tableau.com/) transforms holistic data into actionable insights. [MuleSoft](https://www.salesforce.com/mulesoft/) serves as the integration heart, seamlessly connecting its mobile app, website, and inventory systems.",
+            "This integration across sales, commerce, and analytics positions The 1916 Company to eliminate data silos and deliver unparalleled, personalized experiences at scale. As the company expands, Salesforce provides the foundation to maintain high-touch service standards while growing the business."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "medium",
+      "reasoning": "The dated Salesforce case study directly states the consolidation figure and the described cloud and service-workflow functions.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/customer-stories/the-1916-company?bc=DB",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "Sales Cloud unified the company's operations across eight systems, allowing client advisors to focus on building relationships instead of managing data."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/fr/customer-stories/the-1916-company/",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "### **Real-time luxury experiences drive measurable results**",
+            "The company consolidated eight disconnected systems into a unified Salesforce Platform, achieving a 63% improvement in order closing speed. What once took multiple systems and manual handoffs now happens seamlessly in real time. Associates can commit inventory, process payments, and finalize sales on the spot, dramatically improving the customer experience.",
+            "With Salesforce, The 1916 Company powers 70% of its point-of-sale and service center operations through [automated workflows](https://www.salesforce.com/mulesoft/automation/) . The suite of tools handles everything from special orders to repairs, with structured data flowing seamlessly between departments. When clients bring in their high-value timepieces for service, associates can create work orders, take photos, and track the entire process within the Salesforce system.",
+            "The unified platform also enables sophisticated business processes unique to luxury retail. When discerning clients and collectors want to trade in their previously purchased watches, associates can quickly pull up the purchase history and initiate a buyback process.",
+            "## Chapter 2 How Salesforce Helps The 1916 Company",
+            "**Sales Cloud delivers a complete view of every client**",
+            "[Sales Cloud](https://www.salesforce.com/sales/cloud/) transforms how The 1916 Company serves its discerning clientele by centralizing every touchpoint into a single, comprehensive profile. Whether a client first discovers a rare Audemars Piguet online or schedules an appointment at the New York City boutique, associates instantly access their complete journey—past purchases, service history, preferences, and ongoing conversations—all in one place.",
+            "With this complete view, every interaction becomes genuinely personal. When a client inquires about a specific vintage Omega, associates can immediately see they previously purchased a similar model, know their preferred complications, and reference their last service appointment. It helps create the VIP experience that luxury clients expect.",
+            "Using Salesforce Flows and Lightning Web Components, the platform streamlines every interaction. Information auto-populates based on client profiles, inventory searches span all global locations instantly, and associates never lose focus on the conversation. When a desired piece isn't available locally, associates can locate it worldwide and arrange transfers without interrupting the consultation.",
+            "The system's real-time capabilities ensure no detail is missed. As associates build deals, they see live inventory status, pricing approvals, and transfer availability—turning what once required multiple systems and delays into seamless, immediate service that matches the caliber of timepieces being sold.",
+            "## Chapter 3 The Salesforce Difference",
+            "Salesforce delivers a true 360-degree view of The 1916 Company's high-end clients, essential for its multitouch, consultative sales process.",
+            "The unified platform empowers client advisors to track potential clients, understand client preferences from online and in-store interactions, and personalize recommendations based on purchase history stored within Sales Cloud. [Commerce Cloud](https://www.salesforce.com/commerce/) acts as a digital entry point for e-commerce customers while [Tableau](https://www.tableau.com/) transforms holistic data into actionable insights. [MuleSoft](https://www.salesforce.com/mulesoft/) serves as the integration heart, seamlessly connecting its mobile app, website, and inventory systems.",
+            "This integration across sales, commerce, and analytics positions The 1916 Company to eliminate data silos and deliver unparalleled, personalized experiences at scale. As the company expands, Salesforce provides the foundation to maintain high-touch service standards while growing the business."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "unresolved.0",
+      "confidence": "medium",
+      "reasoning": "The cited case study is dated October 2025 and discusses the deployment then; it does not address whether it continued through December 2026.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/customer-stories/the-1916-company?bc=DB",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "Sales Cloud unified the company's operations across eight systems, allowing client advisors to focus on building relationships instead of managing data."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/fr/customer-stories/the-1916-company/",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "### **Real-time luxury experiences drive measurable results**",
+            "The company consolidated eight disconnected systems into a unified Salesforce Platform, achieving a 63% improvement in order closing speed. What once took multiple systems and manual handoffs now happens seamlessly in real time. Associates can commit inventory, process payments, and finalize sales on the spot, dramatically improving the customer experience.",
+            "With Salesforce, The 1916 Company powers 70% of its point-of-sale and service center operations through [automated workflows](https://www.salesforce.com/mulesoft/automation/) . The suite of tools handles everything from special orders to repairs, with structured data flowing seamlessly between departments. When clients bring in their high-value timepieces for service, associates can create work orders, take photos, and track the entire process within the Salesforce system.",
+            "The unified platform also enables sophisticated business processes unique to luxury retail. When discerning clients and collectors want to trade in their previously purchased watches, associates can quickly pull up the purchase history and initiate a buyback process."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "medium",
+      "reasoning": "The cited Salesforce story directly reports the consolidation of eight systems and a 63% improvement in order closing speed.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/customer-stories/the-1916-company?bc=DB",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "Sales Cloud unified the company's operations across eight systems, allowing client advisors to focus on building relationships instead of managing data."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/fr/customer-stories/the-1916-company/",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "### **Real-time luxury experiences drive measurable results**",
+            "The company consolidated eight disconnected systems into a unified Salesforce Platform, achieving a 63% improvement in order closing speed. What once took multiple systems and manual handoffs now happens seamlessly in real time. Associates can commit inventory, process payments, and finalize sales on the spot, dramatically improving the customer experience.",
+            "With Salesforce, The 1916 Company powers 70% of its point-of-sale and service center operations through [automated workflows](https://www.salesforce.com/mulesoft/automation/) . The suite of tools handles everything from special orders to repairs, with structured data flowing seamlessly between departments. When clients bring in their high-value timepieces for service, associates can create work orders, take photos, and track the entire process within the Salesforce system.",
+            "The unified platform also enables sophisticated business processes unique to luxury retail. When discerning clients and collectors want to trade in their previously purchased watches, associates can quickly pull up the purchase history and initiate a buyback process."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "medium",
+      "reasoning": "The story identifies Sales Cloud as centralizing the company's client touchpoints into one comprehensive profile.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/customer-stories/the-1916-company?bc=DB",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "Sales Cloud unified the company's operations across eight systems, allowing client advisors to focus on building relationships instead of managing data."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/fr/customer-stories/the-1916-company/",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "## Chapter 2 How Salesforce Helps The 1916 Company",
+            "**Sales Cloud delivers a complete view of every client**",
+            "[Sales Cloud](https://www.salesforce.com/sales/cloud/) transforms how The 1916 Company serves its discerning clientele by centralizing every touchpoint into a single, comprehensive profile. Whether a client first discovers a rare Audemars Piguet online or schedules an appointment at the New York City boutique, associates instantly access their complete journey—past purchases, service history, preferences, and ongoing conversations—all in one place.",
+            "With this complete view, every interaction becomes genuinely personal. When a client inquires about a specific vintage Omega, associates can immediately see they previously purchased a similar model, know their preferred complications, and reference their last service appointment. It helps create the VIP experience that luxury clients expect.",
+            "Using Salesforce Flows and Lightning Web Components, the platform streamlines every interaction. Information auto-populates based on client profiles, inventory searches span all global locations instantly, and associates never lose focus on the conversation. When a desired piece isn't available locally, associates can locate it worldwide and arrange transfers without interrupting the consultation.",
+            "The system's real-time capabilities ensure no detail is missed. As associates build deals, they see live inventory status, pricing approvals, and transfer availability—turning what once required multiple systems and delays into seamless, immediate service that matches the caliber of timepieces being sold."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "medium",
+      "reasoning": "The story states that Commerce Cloud is the digital entry point for e-commerce customers.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/customer-stories/the-1916-company?bc=DB",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "Sales Cloud unified the company's operations across eight systems, allowing client advisors to focus on building relationships instead of managing data."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/fr/customer-stories/the-1916-company/",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "## Chapter 3 The Salesforce Difference",
+            "Salesforce delivers a true 360-degree view of The 1916 Company's high-end clients, essential for its multitouch, consultative sales process.",
+            "The unified platform empowers client advisors to track potential clients, understand client preferences from online and in-store interactions, and personalize recommendations based on purchase history stored within Sales Cloud. [Commerce Cloud](https://www.salesforce.com/commerce/) acts as a digital entry point for e-commerce customers while [Tableau](https://www.tableau.com/) transforms holistic data into actionable insights. [MuleSoft](https://www.salesforce.com/mulesoft/) serves as the integration heart, seamlessly connecting its mobile app, website, and inventory systems.",
+            "This integration across sales, commerce, and analytics positions The 1916 Company to eliminate data silos and deliver unparalleled, personalized experiences at scale. As the company expands, Salesforce provides the foundation to maintain high-touch service standards while growing the business."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.3",
+      "confidence": "medium",
+      "reasoning": "The story says automated Salesforce workflows power 70% of point-of-sale and service-center operations.",
+      "sources": [
+        {
+          "url": "https://www.salesforce.com/customer-stories/the-1916-company?bc=DB",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "Sales Cloud unified the company's operations across eight systems, allowing client advisors to focus on building relationships instead of managing data."
+          ]
+        },
+        {
+          "url": "https://www.salesforce.com/fr/customer-stories/the-1916-company/",
+          "title": "The 1916 Company Elevates Customer Experiences with a Unified System | Salesforce",
+          "excerpts": [
+            "### **Real-time luxury experiences drive measurable results**",
+            "The company consolidated eight disconnected systems into a unified Salesforce Platform, achieving a 63% improvement in order closing speed. What once took multiple systems and manual handoffs now happens seamlessly in real time. Associates can commit inventory, process payments, and finalize sales on the spot, dramatically improving the customer experience.",
+            "With Salesforce, The 1916 Company powers 70% of its point-of-sale and service center operations through [automated workflows](https://www.salesforce.com/mulesoft/automation/) . The suite of tools handles everything from special orders to repairs, with structured data flowing seamlessly between departments. When clients bring in their high-value timepieces for service, associates can create work orders, take photos, and track the entire process within the Salesforce system.",
+            "The unified platform also enables sophisticated business processes unique to luxury retail. When discerning clients and collectors want to trade in their previously purchased watches, associates can quickly pull up the purchase history and initiate a buyback process."
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "verdict": "cannot_confirm",
+    "answer": "Salesforce’s dated case study reports eight systems consolidated, Sales Cloud for client profiles, Commerce Cloud as the e-commerce entry point, and Salesforce workflows for point-of-sale and service operations. That evidence is dated 2025-10-14 and does not establish continued use on 2026-12-05, so the statement cannot be confirmed as still current.",
+    "currentStatement": "Salesforce reported in its 2025-10-14 case study that The 1916 Company had consolidated eight systems and used Sales Cloud for client profiles, Commerce Cloud for e-commerce, and Salesforce workflows for service operations; whether that setup remains in use on 2026-12-05 is unverified.",
+    "asOfDate": "2025-10-14",
+    "items": [
+      {
+        "statement": "Salesforce reported that The 1916 Company consolidated eight disconnected systems and improved order-closing speed by 63%.",
+        "date": "2025-10-14",
+        "sourceUrl": "https://www.salesforce.com/customer-stories/the-1916-company",
+        "excerpt": "The company consolidated eight disconnected systems into a unified Salesforce Platform, achieving a 63% improvement in order closing speed."
+      },
+      {
+        "statement": "Salesforce described Sales Cloud as centralizing The 1916 Company's client touchpoints into a comprehensive profile.",
+        "date": "2025-10-14",
+        "sourceUrl": "https://www.salesforce.com/customer-stories/the-1916-company",
+        "excerpt": "Sales Cloud transforms how The 1916 Company serves its discerning clientele by centralizing every touchpoint into a single, comprehensive profile."
+      },
+      {
+        "statement": "Salesforce described Commerce Cloud as The 1916 Company's digital entry point for e-commerce customers.",
+        "date": "2025-10-14",
+        "sourceUrl": "https://www.salesforce.com/customer-stories/the-1916-company",
+        "excerpt": "Commerce Cloud acts as a digital entry point for e-commerce customers while Tableau transforms holistic data into actionable insights."
+      },
+      {
+        "statement": "Salesforce said automated workflows powered 70% of The 1916 Company's point-of-sale and service-center operations.",
+        "date": "2025-10-14",
+        "sourceUrl": "https://www.salesforce.com/customer-stories/the-1916-company",
+        "excerpt": "With Salesforce, The 1916 Company powers 70% of its point-of-sale and service center operations through automated workflows."
+      }
+    ],
+    "unresolved": [
+      "No dated source establishes whether this Salesforce setup was still in operation on 2026-12-05."
+    ]
+  }
+}

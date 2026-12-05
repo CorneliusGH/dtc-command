@@ -167,6 +167,12 @@ export const auditAction = of({
   demo_reset: { label: 'Demo reset', tone: 'warn' },
 });
 
+export const watchVerdict = of({
+  holds: { label: 'Holds', tone: 'ok' },
+  changed: { label: 'Changed', tone: 'warn' },
+  cannot_confirm: { label: 'Cannot confirm', tone: 'neutral' },
+});
+
 export const confidence = of({
   high: { label: 'High', tone: 'ok' },
   medium: { label: 'Medium', tone: 'warn' },

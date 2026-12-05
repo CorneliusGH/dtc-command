@@ -13,6 +13,7 @@ import { QTD_FROM_ISO, QTD_LAST_DAY_ISO, addDays, asOf, formatDate } from '@/lib
 import { count } from '@/lib/format';
 import { role } from '@/lib/labels';
 import { getPersona } from '@/lib/persona';
+import { MISSING, signalsFor } from '@/lib/research/read';
 import { ALL, one, resolveRegion, type SearchParams } from '@/lib/scope';
 
 const item = railItem('/kpi-bridge');
@@ -115,6 +116,11 @@ export default async function KpiBridgePage({ searchParams }: { searchParams: Se
                   direct={{ ...row.direct, measured: measured.direct }}
                   why={row.why}
                   owner={row.owner}
+                  signals={signalsFor(row.id).map((s) => ({
+                    href: `/signals#${s.id}`,
+                    label: s.topic,
+                    recorded: s.recording ? `recorded ${formatDate(s.recording.recordedDate)}${s.stale ? ', stale' : ''}` : MISSING,
+                  }))}
                   mark={bridge.announcementIndex}
                 />
               );

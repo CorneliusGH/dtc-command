@@ -160,7 +160,7 @@ const portalSchema = z.strictObject({
   agents: z.strictObject({
     note: z.string(),
     types: z
-      .array(z.strictObject({ id: z.string(), reads: z.array(sysId).min(1), cadence: z.string(), does: z.string() }))
+      .array(z.strictObject({ id: z.string(), /** Empty for an agent that reads the public web, not a client system. */ reads: z.array(sysId), cadence: z.string(), does: z.string() }))
       .min(1),
   }),
   coach: z.strictObject({
@@ -203,13 +203,19 @@ const researchSchema = z.strictObject({
   processorEscalations: z.record(z.string(), z.string()),
   timeoutMs: int.positive(),
   maxRetries: int.min(0),
+  /** Task runs in flight at once. */
+  concurrency: int.positive(),
+  /** Seconds between status checks on a run. */
+  pollSeconds: int.positive(),
+  /** Signals shown on the VP home, in list order. */
+  homeSignals: int.positive(),
   promptVersion: z.string(),
   provenance: z.array(z.string()),
   staleAfterDays: int.positive(),
   tasks: z.strictObject({
     signals: z.array(
       z.strictObject({
-        id: z.string(),
+        id: z.string().regex(/^SIG-[A-Z0-9]+$/),
         topic: z.string(),
         question: z.string(),
         links: z.array(z.string()),
@@ -675,6 +681,13 @@ for (const row of kpis.bridge) {
 for (const role of ['regional_dtc_lead', 'client_advisor', 'market_partner_manager', 'content_expert'] as const) {
   if (!academy.modules.some((m) => !m.roles || m.roles.includes(role))) fail(`academy.json has no module for ${role}`);
 }
+
+for (const s of research.tasks.signals) {
+  for (const id of s.links) {
+    if (!assumptionIndex.has(id) && !kpis.bridge.some((b) => b.id === id)) fail(`research.json ${s.id} links ${id}, which is neither a register entry nor a KPI bridge row`);
+  }
+}
+for (const g of research.tasks.assumptionWatch.groups) if (!assumptions.groups.some((x) => x.id === g)) fail(`research.json assumptionWatch names unknown group ${g}`);
 
 const railHrefs = new Set(portal.rail.map((r) => r.href));
 for (const a of portal.agents.types) for (const id of a.reads) if (!assumptionIndex.has(id)) fail(`portal.json agent ${a.id} reads ${id}, which is not in the register`);

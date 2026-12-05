@@ -1,0 +1,181 @@
+{
+  "kind": "assumption_watch",
+  "taskId": "WATCH-FCT-04",
+  "topic": "FCT-04 Owner data hook",
+  "question": "Does this statement still hold as of today? Statement: TUDOR Watch ID: an NFC chip in the guarantee card, read by phone with no registration, since 2020. Originally sourced from https://tudorwatch.com/tudor-care/tudor-watch-id as of 2026-12-04. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.",
+  "links": [
+    "FCT-04"
+  ],
+  "provider": "Parallel Task API (parallel-web SDK)",
+  "runId": "trun_177ca4c7c39841d5966e84b706194c77",
+  "processor": "core",
+  "promptVersion": "r1",
+  "recordedDate": "2026-12-05",
+  "recordedAt": "2026-12-05T15:57:40.145Z",
+  "input": "Does this statement still hold as of today? Statement: TUDOR Watch ID: an NFC chip in the guarantee card, read by phone with no registration, since 2020. Originally sourced from https://tudorwatch.com/tudor-care/tudor-watch-id as of 2026-12-04. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources.\n\nToday is 2026-12-05. Use dated, primary or reputable published sources. Every item must give the date the fact refers to, the URL of the page that states it and a short verbatim excerpt from that page. Do not estimate or infer a figure no source states; put what you could not establish in \"unresolved\".",
+  "citations": [
+    {
+      "field": "asOfDate",
+      "confidence": "medium",
+      "reasoning": "The official TUDOR page was checked on this date and directly states the current Watch ID details.",
+      "sources": [
+        {
+          "url": "https://tudorwatch.com/tudor-care/tudor-watch-id",
+          "title": "TUDOR WATCH ID | TUDOR Care",
+          "excerpts": [
+            "TUDOR Watch ID is a web application that allows access to your watch's details via the guarantee card since 2020.  ",
+            "For [METAS](https://www.tudorwatch.com/en/inside-tudor/watchmaking/metas-certification) \\-certified watches, it also provides specific Master Chronometer performance data.",
+            "## A SIMPLE WAY TO ACCESS YOUR WATCH’S PERFORMANCE DATA",
+            "The TUDOR guarantee card features an NFC chip that, when placed near an NFC-enabled smartphone, provides direct access to your watch’s information. For TUDOR METAS-certified watches, you can obtain individual performance data. No prior registration or app download is required to use TUDOR Watch ID and access your watch data."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "verdict",
+      "confidence": "high",
+      "reasoning": "TUDOR’s official page states that Watch ID works through an NFC chip in the guarantee card, needs no prior registration, and has done so since 2020; these facts support the statement.",
+      "sources": [
+        {
+          "url": "https://tudorwatch.com/tudor-care/tudor-watch-id",
+          "title": "TUDOR WATCH ID | TUDOR Care",
+          "excerpts": [
+            "TUDOR Watch ID is a web application that allows access to your watch's details via the guarantee card since 2020.  ",
+            "For [METAS](https://www.tudorwatch.com/en/inside-tudor/watchmaking/metas-certification) \\-certified watches, it also provides specific Master Chronometer performance data.",
+            "## A SIMPLE WAY TO ACCESS YOUR WATCH’S PERFORMANCE DATA",
+            "The TUDOR guarantee card features an NFC chip that, when placed near an NFC-enabled smartphone, provides direct access to your watch’s information. For TUDOR METAS-certified watches, you can obtain individual performance data. No prior registration or app download is required to use TUDOR Watch ID and access your watch data."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "answer",
+      "confidence": "high",
+      "reasoning": "The page explicitly dates Watch ID’s guarantee-card access to 2020 and describes the current NFC-phone access and lack of registration or app-download requirement.",
+      "sources": [
+        {
+          "url": "https://tudorwatch.com/tudor-care/tudor-watch-id",
+          "title": "TUDOR WATCH ID | TUDOR Care",
+          "excerpts": [
+            "TUDOR Watch ID is a web application that allows access to your watch's details via the guarantee card since 2020.  ",
+            "For [METAS](https://www.tudorwatch.com/en/inside-tudor/watchmaking/metas-certification) \\-certified watches, it also provides specific Master Chronometer performance data.",
+            "## A SIMPLE WAY TO ACCESS YOUR WATCH’S PERFORMANCE DATA",
+            "The TUDOR guarantee card features an NFC chip that, when placed near an NFC-enabled smartphone, provides direct access to your watch’s information. For TUDOR METAS-certified watches, you can obtain individual performance data. No prior registration or app download is required to use TUDOR Watch ID and access your watch data."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "currentStatement",
+      "confidence": "high",
+      "reasoning": "The official page directly supports the stated card NFC, NFC-phone access, absence of prior registration, and since-2020 claims.",
+      "sources": [
+        {
+          "url": "https://tudorwatch.com/tudor-care/tudor-watch-id",
+          "title": "TUDOR WATCH ID | TUDOR Care",
+          "excerpts": [
+            "TUDOR Watch ID is a web application that allows access to your watch's details via the guarantee card since 2020.  ",
+            "For [METAS](https://www.tudorwatch.com/en/inside-tudor/watchmaking/metas-certification) \\-certified watches, it also provides specific Master Chronometer performance data.",
+            "## A SIMPLE WAY TO ACCESS YOUR WATCH’S PERFORMANCE DATA",
+            "The TUDOR guarantee card features an NFC chip that, when placed near an NFC-enabled smartphone, provides direct access to your watch’s information. For TUDOR METAS-certified watches, you can obtain individual performance data. No prior registration or app download is required to use TUDOR Watch ID and access your watch data."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items",
+      "confidence": "high",
+      "reasoning": "The cited official page explicitly states each dated fact: NFC access via a nearby enabled smartphone, no prior registration or app download, and availability via the guarantee card since 2020.",
+      "sources": [
+        {
+          "url": "https://tudorwatch.com/tudor-care/tudor-watch-id",
+          "title": "TUDOR WATCH ID | TUDOR Care",
+          "excerpts": [
+            "TUDOR Watch ID is a web application that allows access to your watch's details via the guarantee card since 2020.  ",
+            "For [METAS](https://www.tudorwatch.com/en/inside-tudor/watchmaking/metas-certification) \\-certified watches, it also provides specific Master Chronometer performance data.",
+            "## A SIMPLE WAY TO ACCESS YOUR WATCH’S PERFORMANCE DATA",
+            "The TUDOR guarantee card features an NFC chip that, when placed near an NFC-enabled smartphone, provides direct access to your watch’s information. For TUDOR METAS-certified watches, you can obtain individual performance data. No prior registration or app download is required to use TUDOR Watch ID and access your watch data."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.0",
+      "confidence": "high",
+      "reasoning": "The page states that the card NFC chip gives direct access to watch information when placed near an NFC-enabled smartphone.",
+      "sources": [
+        {
+          "url": "https://tudorwatch.com/tudor-care/tudor-watch-id",
+          "title": "TUDOR WATCH ID | TUDOR Care",
+          "excerpts": [
+            "TUDOR Watch ID is a web application that allows access to your watch's details via the guarantee card since 2020.  ",
+            "For [METAS](https://www.tudorwatch.com/en/inside-tudor/watchmaking/metas-certification) \\-certified watches, it also provides specific Master Chronometer performance data.",
+            "## A SIMPLE WAY TO ACCESS YOUR WATCH’S PERFORMANCE DATA",
+            "The TUDOR guarantee card features an NFC chip that, when placed near an NFC-enabled smartphone, provides direct access to your watch’s information. For TUDOR METAS-certified watches, you can obtain individual performance data. No prior registration or app download is required to use TUDOR Watch ID and access your watch data."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.1",
+      "confidence": "high",
+      "reasoning": "The page directly says that prior registration and an app download are not required to use Watch ID.",
+      "sources": [
+        {
+          "url": "https://tudorwatch.com/tudor-care/tudor-watch-id",
+          "title": "TUDOR WATCH ID | TUDOR Care",
+          "excerpts": [
+            "TUDOR Watch ID is a web application that allows access to your watch's details via the guarantee card since 2020.  ",
+            "For [METAS](https://www.tudorwatch.com/en/inside-tudor/watchmaking/metas-certification) \\-certified watches, it also provides specific Master Chronometer performance data.",
+            "## A SIMPLE WAY TO ACCESS YOUR WATCH’S PERFORMANCE DATA",
+            "The TUDOR guarantee card features an NFC chip that, when placed near an NFC-enabled smartphone, provides direct access to your watch’s information. For TUDOR METAS-certified watches, you can obtain individual performance data. No prior registration or app download is required to use TUDOR Watch ID and access your watch data."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "items.2",
+      "confidence": "high",
+      "reasoning": "The page directly says Watch ID provides access via the guarantee card since 2020.",
+      "sources": [
+        {
+          "url": "https://tudorwatch.com/tudor-care/tudor-watch-id",
+          "title": "TUDOR WATCH ID | TUDOR Care",
+          "excerpts": [
+            "TUDOR Watch ID is a web application that allows access to your watch's details via the guarantee card since 2020.  ",
+            "For [METAS](https://www.tudorwatch.com/en/inside-tudor/watchmaking/metas-certification) \\-certified watches, it also provides specific Master Chronometer performance data.",
+            "## A SIMPLE WAY TO ACCESS YOUR WATCH’S PERFORMANCE DATA",
+            "The TUDOR guarantee card features an NFC chip that, when placed near an NFC-enabled smartphone, provides direct access to your watch’s information. For TUDOR METAS-certified watches, you can obtain individual performance data. No prior registration or app download is required to use TUDOR Watch ID and access your watch data."
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "verdict": "holds",
+    "answer": "The statement holds: as of 2026-12-05, TUDOR says Watch ID has provided access via the guarantee card since 2020. Its current page says the card’s NFC chip opens watch information on NFC-enabled smartphones and that no prior registration or app download is required.",
+    "currentStatement": "TUDOR Watch ID: an NFC chip in the guarantee card, read by phone with no registration, since 2020.",
+    "asOfDate": "2026-12-05",
+    "items": [
+      {
+        "statement": "TUDOR says the guarantee card NFC chip provides watch information when placed near an NFC-enabled smartphone.",
+        "date": "2026-12-05",
+        "sourceUrl": "https://tudorwatch.com/tudor-care/tudor-watch-id",
+        "excerpt": "The TUDOR guarantee card features an NFC chip that, when placed near an NFC-enabled smartphone, provides direct access to your watch’s information."
+      },
+      {
+        "statement": "TUDOR says no prior registration or app download is required to use Watch ID and access watch data.",
+        "date": "2026-12-05",
+        "sourceUrl": "https://tudorwatch.com/tudor-care/tudor-watch-id",
+        "excerpt": "No prior registration or app download is required to use TUDOR Watch ID and access your watch data."
+      },
+      {
+        "statement": "TUDOR says Watch ID has provided access to watch details via the guarantee card since 2020.",
+        "date": "2020",
+        "sourceUrl": "https://tudorwatch.com/tudor-care/tudor-watch-id",
+        "excerpt": "TUDOR Watch ID is a web application that allows access to your watch's details via the guarantee card since 2020."
+      }
+    ],
+    "unresolved": []
+  }
+}

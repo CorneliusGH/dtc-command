@@ -27,6 +27,7 @@
     "bcryptjs": "^3.0.3",
     "next": "16.3.5",
     "next-auth": "5.0.0-beta.32",
+    "parallel-web": "^1.7.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "seedrandom": "^3.0.5",

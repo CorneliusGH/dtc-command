@@ -1,5 +1,7 @@
 // PRD 4.9: the tie-outs. Each is printed by the seed; any failure stops it before the
 // database is touched.
+import { listWatch } from '@/lib/research/read';
+import { ASSUMPTION_WATCH } from './watch';
 import { portal, synth, talent, world } from '@/lib/config';
 import { QTD_FROM_ISO, QTD_LAST_DAY_ISO, inQtd, isoDate, qtdShareOfRecordedWeek, qtdWeekRange } from '@/lib/dates';
 import { reviewHistory, roleFit, type TrackStatus } from '@/lib/talent';
@@ -232,7 +234,11 @@ export function tieOuts(w: SynthWorld): TieOut[] {
   }
 
   // Proposals
-  within('Agent proposals', t.proposals, w.proposals.length);
+  const watch = w.proposals.filter((p) => p.agent === ASSUMPTION_WATCH);
+  within('Agent proposals', t.proposals, w.proposals.length - watch.length);
+  const flagged = listWatch().filter((x) => x.recording && x.recording.output.verdict !== 'holds');
+  eq('Assumption watch proposals = recorded checks that do not hold', flagged.length, watch.length);
+  eq('Assumption watch proposals awaiting a decision', watch.length, watch.filter((p) => p.status === 'pending').length);
   const agents = ['outreach', 'attribution', 'allocation', 'stock_buyback', 'service_coverage', 'coaching', 'wave_gate', 'talent_review'];
   eq('Agents with at least one proposal', agents.length, agents.filter((a) => w.proposals.some((p) => p.agent === a)).length);
   const pendingAgents = agents.filter((a) => w.proposals.some((p) => p.agent === a && p.status === 'pending'));
