@@ -8,7 +8,7 @@ import { FilterBar } from '@/components/ui/FilterBar';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Pager } from '@/components/ui/Pager';
 import { personaById, portal, railItem } from '@/lib/config';
-import { listAudit, type AuditRow } from '@/lib/data/audit';
+import { listAudit, type AuditLine, type AuditRow } from '@/lib/data/audit';
 import { addDays, asOf, formatDate, formatDateTime, nyDate } from '@/lib/dates';
 import { count } from '@/lib/format';
 import { agent, auditAction, rejectReason, roleFitOutcome } from '@/lib/labels';
@@ -37,10 +37,11 @@ function summaryOf(row: AuditRow, d: Detail): string {
   }
   if (text(d.agent)) parts.push(agent(d.agent as string).label);
   if (text(d.title)) parts.push(d.title as string);
+  if (text(d.scope)) parts.push(d.scope as string);
   if (text(d.clientName)) parts.push(`${d.clientName as string}${text(d.advisorName) ? `, for ${d.advisorName as string}` : ''}`);
   if (text(d.staffName)) parts.push(d.staffName as string);
   if (text(d.outcome)) parts.push(`Outcome: ${roleFitOutcome(d.outcome as string).label}`);
-  if (text(d.reason) && row.action === 'proposal_rejected') parts.push(`Reason: ${rejectReason(d.reason as string).label}`);
+  if (text(d.reason) && (row.action === 'proposal_rejected' || row.action === 'outreach_draft_rejected')) parts.push(`Reason: ${rejectReason(d.reason as string).label}`);
   if (typeof d.draftsLogged === 'number' && d.draftsLogged > 0) parts.push(`${count(d.draftsLogged)} drafts logged${typeof d.draftsEdited === 'number' && d.draftsEdited > 0 ? `, ${count(d.draftsEdited)} edited` : ''}`);
   if (d.edited === true) parts.push('Edited before approval');
   if (d.sent === false) parts.push('Not sent');
@@ -56,6 +57,35 @@ function recordOf(row: AuditRow, d: Detail) {
   return null;
 }
 
+/** One event as a table row. `dim` marks an item that is listed with its group but does not itself match the filters. */
+function rowOf(row: AuditRow, dim = false) {
+  const d = (row.detail ?? {}) as Detail;
+  const act = auditAction(row.action);
+  const record = recordOf(row, d);
+  return {
+    id: row.id,
+    cells: {
+      at: <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.at)}</span>,
+      action: <Badge tone={act.tone}>{act.label}</Badge>,
+      actor: <span className="whitespace-nowrap">{row.actor}</span>,
+      persona: personaOf(row, d) ?? <span className="text-ink-3">—</span>,
+      record: record ? (
+        <Link href={record.href} className={`font-mono text-xs whitespace-nowrap ${link}`}>
+          {record.label}
+        </Link>
+      ) : (
+        <span className="font-mono text-xs text-ink-3">{row.entity}</span>
+      ),
+      detail: (
+        <span className="block max-w-xl min-w-64 text-ink-2">
+          {summaryOf(row, d)}
+          {dim ? <span className="text-ink-3"> · Outside the filters</span> : null}
+        </span>
+      ),
+    },
+  };
+}
+
 export default async function AuditPage({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
   const size = portal.audit.pageSize;
@@ -66,12 +96,12 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
   const to = day(one(sp.to));
   const action = one(sp.type);
 
-  const { total, all, rows, actions } = await listAudit(
+  const { total, all, allLines, rows, actions } = await listAudit(
     { persona: persona?.id, action, from: from ? nyDate(from) : undefined, to: to ? addDays(to, 1) : undefined, take: size, skip: (page - 1) * size },
     persona?.name,
   );
-  const first = total === 0 ? 0 : (page - 1) * size + 1;
-  const last = Math.min(total, page * size);
+  const first = rows.length === 0 ? 0 : (page - 1) * size + 1;
+  const last = rows.length === 0 ? 0 : Math.min(total, page * size);
   const href = (n: number) => {
     const q = new URLSearchParams();
     for (const [k, v] of Object.entries({ persona: persona?.id, type: action, from, to })) if (v) q.set(k, v);
@@ -82,7 +112,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
 
   return (
     <>
-      <PageHeader title={item.label} state={`${count(all)} events · ${total === all ? 'all shown' : `${count(total)} match the filters`} · As of ${formatDate(asOf())}`} />
+      <PageHeader title={item.label} state={`${count(all)} events in ${count(allLines)} lines · ${total === allLines ? 'all shown' : `${count(total)} ${total === 1 ? 'line matches' : 'lines match'} the filters`} · As of ${formatDate(asOf())}`} />
       <Card flush>
         <div className="border-b border-line p-3">
           <FilterBar
@@ -102,7 +132,8 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
         ) : (
           <>
             <DataTable
-              caption="Audit trail, newest first"
+              key={href(page)}
+              caption="Audit trail, newest first: one line per action, a bulk action expands to its items"
               empty="No event matches these filters."
               columns={[
                 { key: 'at', header: 'When' },
@@ -112,31 +143,16 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
                 { key: 'record', header: 'Record' },
                 { key: 'detail', header: 'Detail' },
               ]}
-              rows={rows.map((row) => {
-                const d = (row.detail ?? {}) as Detail;
-                const act = auditAction(row.action);
-                const record = recordOf(row, d);
-                return {
-                  id: row.id,
-                  cells: {
-                    at: <span className="whitespace-nowrap tabular-nums">{formatDateTime(row.at)}</span>,
-                    action: <Badge tone={act.tone}>{act.label}</Badge>,
-                    actor: <span className="whitespace-nowrap">{row.actor}</span>,
-                    persona: personaOf(row, d) ?? <span className="text-ink-3">—</span>,
-                    record: record ? (
-                      <Link href={record.href} className={`font-mono text-xs whitespace-nowrap ${link}`}>
-                        {record.label}
-                      </Link>
-                    ) : (
-                      <span className="font-mono text-xs text-ink-3">{row.entity}</span>
-                    ),
-                    detail: <span className="block max-w-xl min-w-64 text-ink-2">{summaryOf(row, d)}</span>,
-                  },
-                };
-              })}
+              rows={rows.map((line: AuditLine) => ({
+                ...rowOf(line),
+                children: line.children.map((child) => rowOf(child, !child.matches)),
+                childNoun: line.children.length === 1 ? 'item' : 'items',
+                // With filters on, a line found through its items opens to show them.
+                open: !line.matches,
+              }))}
             />
             <Pager
-              text={`${count(first)} to ${count(last)} of ${count(total)}, newest first`}
+              text={`Lines ${count(first)} to ${count(last)} of ${count(total)}, newest first`}
               prevHref={page > 1 ? href(page - 1) : undefined}
               nextHref={last < total ? href(page + 1) : undefined}
             />

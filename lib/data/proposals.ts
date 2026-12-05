@@ -5,6 +5,7 @@ import type { Prisma } from '@prisma/client';
 import { portal, type Persona } from '@/lib/config';
 import { asOf, formatDate, weekStart } from '@/lib/dates';
 import { db } from '@/lib/db';
+import { newBatchId } from '@/lib/data/audit';
 import { draftChannel } from '@/lib/outreach';
 
 export type ProposalStatus = 'pending' | 'approved' | 'rejected' | 'decided';
@@ -140,6 +141,12 @@ export async function decideProposal(d: DecisionInput): Promise<DecisionResult> 
     if (changed.count !== 1) return { ok: false, error: 'This proposal has already been decided.' };
 
     const effects: Effect[] = [];
+    // A decision that covers several items is one audit line: this event is the parent, and each
+    // item is a child event carrying the same batchId (written after the parent, below).
+    const batchId = newBatchId();
+    const items: Prisma.AuditEventCreateManyInput[] = [];
+    const door = p.doorId ? await tx.door.findUnique({ where: { id: p.doorId }, select: { name: true, city: true } }) : null;
+    const scope = door ? `${door.name}, ${door.city}` : null;
     let logged = 0;
     let edited = 0;
     if (d.decision === 'approve') {
@@ -166,8 +173,9 @@ export async function decideProposal(d: DecisionInput): Promise<DecisionResult> 
           await tx.activity.createMany({
             data: rows.map((r) => ({ id: r.id, at, staffId: advisorId, clientId: r.c.id, type: r.channel, outcome: 'logged', note: `Outreach draft approved and logged, not sent: ${r.message}` })),
           });
-          await tx.auditEvent.createMany({
-            data: rows.map((r) => ({
+          items.push(
+            ...rows.map((r) => ({
+              batchId,
               actor: d.actor,
               action: 'outreach_draft_logged',
               entity: 'Activity',
@@ -186,7 +194,7 @@ export async function decideProposal(d: DecisionInput): Promise<DecisionResult> 
                 persona: d.persona.id,
               },
             })),
-          });
+          );
           for (const r of rows) effects.push({ kind: 'created', model: 'Activity', id: r.id });
         }
         logged = rows.length;
@@ -215,11 +223,19 @@ export async function decideProposal(d: DecisionInput): Promise<DecisionResult> 
         }
       } else if (p.agent === 'allocation') {
         const payload = (p.payload ?? {}) as AllocationPayload;
-        const clients = await tx.client.findMany({ where: { id: { in: (payload.clients ?? []).map((c) => c.clientId) } }, select: { id: true, nextBestAction: true } });
+        const clients = await tx.client.findMany({ where: { id: { in: (payload.clients ?? []).map((c) => c.clientId) } }, select: { id: true, firstName: true, lastName: true, nextBestAction: true } });
         const next = `Allocation approved for the ${payload.product?.name ?? 'waitlisted watch'}: call to confirm and arrange delivery`;
         for (const c of clients) {
           await tx.client.update({ where: { id: c.id }, data: { nextBestAction: next } });
           set('Client', c.id, 'nextBestAction', c.nextBestAction, next);
+          items.push({
+            batchId,
+            actor: d.actor,
+            action: 'allocation_client_updated',
+            entity: 'Client',
+            entityId: c.id,
+            detail: { agent: 'allocation', proposalId: p.id, clientId: c.id, clientName: `${c.firstName} ${c.lastName}`, summary: 'Next best action set', persona: d.persona.id },
+          });
         }
       } else if (p.agent === 'coaching' && p.staffId) {
         const payload = (p.payload ?? {}) as CoachingPayload;
@@ -238,8 +254,24 @@ export async function decideProposal(d: DecisionInput): Promise<DecisionResult> 
       }
     }
 
+    if (d.decision === 'reject' && p.agent === 'outreach') {
+      // The drafts this rejection turns down, one child event per owner. Nothing else changes.
+      const payload = (p.payload ?? {}) as OutreachPayload;
+      items.push(
+        ...(payload.owners ?? []).map((o) => ({
+          batchId,
+          actor: d.actor,
+          action: 'outreach_draft_rejected',
+          entity: 'Client',
+          entityId: o.clientId,
+          detail: { agent: 'outreach', proposalId: p.id, clientId: o.clientId, clientName: o.name, advisorName: payload.advisor?.name ?? null, reason: d.reason ?? null, sent: false, persona: d.persona.id },
+        })),
+      );
+    }
+
     await tx.auditEvent.create({
       data: {
+        ...(items.length ? { id: batchId, batchId } : {}),
         actor: d.actor,
         action: d.decision === 'approve' ? 'proposal_approved' : 'proposal_rejected',
         entity: 'AgentProposal',
@@ -248,6 +280,8 @@ export async function decideProposal(d: DecisionInput): Promise<DecisionResult> 
           agent: p.agent,
           title: p.title,
           regionId: p.regionId,
+          scope,
+          items: items.length,
           reason: d.decision === 'reject' ? (d.reason ?? null) : null,
           note: d.note || null,
           decidedBy: d.decidedBy,
@@ -257,6 +291,7 @@ export async function decideProposal(d: DecisionInput): Promise<DecisionResult> 
         },
       },
     });
+    if (items.length) await tx.auditEvent.createMany({ data: items });
     return { ok: true, logged };
   });
 }

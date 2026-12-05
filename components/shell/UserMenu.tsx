@@ -39,7 +39,7 @@ export function UserMenu({ name, email, items, onSignOut }: UserMenuProps) {
   }, [open]);
 
   return (
-    <div ref={root} className="relative">
+    <div ref={root} className="relative max-sm:order-1 max-sm:ml-auto">
       <button
         ref={button}
         type="button"

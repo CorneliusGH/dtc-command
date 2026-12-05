@@ -462,14 +462,47 @@ export function buildProposals(input: {
         row.reason = rng.pick(portal.rejectReasons);
         row.note = rng.pick(REJECT_NOTES[row.reason] ?? REJECT_NOTES.other);
       }
+      // A decision that covered several items is one audit line: the decision is the parent and
+      // each item a child with the same batchId, the same shape lib/data/proposals.ts writes.
+      const payload = d.payload as { door?: { name?: string; city?: string }; advisor?: { name?: string }; owners?: Array<{ clientId: string; name: string }>; clients?: Array<{ clientId: string; name: string }> };
+      const batchId = `AB-${id}`;
+      const child = (n: number, action: string, clientId: string, clientName: string, detail: Record<string, string | boolean | null>): AuditRow => ({
+        id: `${batchId}-${pad(n + 1, 3)}`,
+        batchId,
+        at: decidedAt,
+        actor: decision.by,
+        action,
+        entity: 'Client',
+        entityId: clientId,
+        detail: { seeded: true, agent: d.agent, proposalId: id, clientId, clientName, ...detail },
+      });
+      const items: AuditRow[] =
+        d.agent === 'outreach'
+          ? (payload.owners ?? []).map((o, n) =>
+              child(n, decision.approved ? 'outreach_draft_logged' : 'outreach_draft_rejected', o.clientId, o.name, { advisorName: payload.advisor?.name ?? null, reason: row.reason ?? null, sent: false }),
+            )
+          : d.agent === 'allocation' && decision.approved
+            ? (payload.clients ?? []).map((c, n) => child(n, 'allocation_client_updated', c.clientId, c.name, { summary: 'Next best action set' }))
+            : [];
       audits.push({
+        ...(items.length ? { id: batchId, batchId } : {}),
         at: decidedAt,
         actor: decision.by,
         action: decision.approved ? 'proposal_approved' : 'proposal_rejected',
         entity: 'AgentProposal',
         entityId: id,
-        detail: { seeded: true, agent: d.agent, title: d.title, reason: row.reason ?? null, note: row.note ?? null },
+        detail: {
+          seeded: true,
+          agent: d.agent,
+          title: d.title,
+          scope: payload.door?.name ? `${payload.door.name}, ${payload.door.city ?? ''}` : null,
+          items: items.length,
+          reason: row.reason ?? null,
+          note: row.note ?? null,
+          ...(d.agent === 'outreach' && decision.approved ? { draftsLogged: items.length } : {}),
+        },
       });
+      audits.push(...items);
     }
     proposals.push(row);
   });

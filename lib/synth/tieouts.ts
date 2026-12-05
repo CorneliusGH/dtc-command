@@ -239,7 +239,14 @@ export function tieOuts(w: SynthWorld): TieOut[] {
   eq('Agents with a pending proposal', agents.length, pendingAgents.length);
   const waveOf = (regionId: string | null | undefined) => world.regions.find((r) => r.id === regionId)?.wave;
   eq('Wave 1 proposals still pending', 0, w.proposals.filter((p) => waveOf(p.regionId) === 1 && p.status === 'pending').length);
-  eq('Decided proposals with an audit event', w.proposals.filter((p) => p.status !== 'pending').length, w.audits.length);
+  // A bulk decision is one parent event (batchId = its own id) with one child per item.
+  const parents = new Set(w.audits.filter((a) => a.batchId && a.id === a.batchId).map((a) => a.id));
+  const children = w.audits.filter((a) => a.batchId && a.id !== a.batchId);
+  eq('Decided proposals with an audit event', w.proposals.filter((p) => p.status !== 'pending').length, w.audits.length - children.length);
+  eq('Audit child events with a parent event', children.length, children.filter((a) => parents.has(a.batchId!)).length);
+  eq('Audit batches with at least one child', parents.size, new Set(children.map((a) => a.batchId)).size);
+  const multi = w.proposals.filter((p) => p.status !== 'pending' && (p.agent === 'outreach' || (p.agent === 'allocation' && p.status === 'approved')));
+  eq('Bulk decisions (outreach, approved allocation) grouped as a batch', multi.length, multi.filter((p) => parents.has(`AB-${p.id}`)).length);
   return out;
 }
 

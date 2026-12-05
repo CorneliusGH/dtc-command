@@ -129,6 +129,11 @@ async function verify(w: SynthWorld, counts: [string, number][]): Promise<boolea
     where: { placedAt: qtdRange(), advisorId: { not: null }, attribution: { in: ['personal_link', 'consult_30d', 'appointment'] } },
   });
   const sumOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+  // Every child event of a bulk action sits under a parent: the event whose id is the batch ID.
+  const batched = await db.auditEvent.findMany({ where: { batchId: { not: null } }, select: { id: true, batchId: true } });
+  const auditParents = new Set(batched.filter((a) => a.id === a.batchId).map((a) => a.id));
+  const auditChildren = batched.filter((a) => a.id !== a.batchId);
+  const auditParented = auditChildren.filter((a) => auditParents.has(a.batchId!)).length;
   const checks: [string, number, number][] = [
     ['QTD direct revenue: VP home = sum of the regions (USD)', sumOf(summaries.map((r) => r.qtd.directUsd)), econ?.direct.rev ?? -1],
     ['QTD direct revenue: VP home = orders in the window (USD)', qtdOrders._sum.netUsd ?? 0, econ?.direct.rev ?? -1],
@@ -139,6 +144,7 @@ async function verify(w: SynthWorld, counts: [string, number][]): Promise<boolea
     ['Clients in database', w.book.clients.length, clients],
     ['Orders in database', w.orders.length, orders],
     ['Proposals in database', w.proposals.length, proposals],
+    ['Audit child events with a parent event, in database', auditChildren.length, auditParented],
     ['Sell-in in database (USD)', world.annualSellInUsd, sellIn._sum.annualSellIn ?? 0],
     ['Region direct revenue = orders, in database (USD)', orderUsd._sum.netUsd ?? 0, region],
     ['Staff attributed revenue = attributed orders, in database (USD)', attributed._sum.netUsd ?? 0, staffUsd._sum.attributedUsd ?? 0],

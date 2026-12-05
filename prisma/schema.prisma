@@ -256,4 +256,10 @@ model AuditEvent {
   entity    String
   entityId  String
   detail    Json
+  /// A bulk action is one parent event (batchId = its own id) and one child event per item (batchId = the parent's id).
+  batchId   String?
+  batch     AuditEvent?  @relation("AuditBatch", fields: [batchId], references: [id], onDelete: Cascade)
+  items     AuditEvent[] @relation("AuditBatch")
+
+  @@index([batchId])
 }

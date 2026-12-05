@@ -6,6 +6,7 @@ import { portal, synth } from '@/lib/config';
 import { addDays, asOf, isoDate } from '@/lib/dates';
 import { db } from '@/lib/db';
 import { expectedUsd } from '@/lib/economics';
+import { newBatchId } from '@/lib/data/audit';
 import { LOGGED_DRAFT_PREFIX } from '@/lib/data/proposals';
 import { draftChannel, draftFor, type DraftChannel, type DraftSubject, type OutreachReason } from '@/lib/outreach';
 
@@ -265,7 +266,8 @@ export type LogDraftsInput = {
 
 /**
  * Approve-and-log: for each approved draft, one Activity (outcome "logged") and one AuditEvent,
- * in one transaction. Nothing is sent and nothing else changes: the owner's status and last
+ * in one transaction. Several drafts logged together are one audit line: a parent event (who,
+ * how many, whose book and which door) with each draft's event as a child under the same batchId. Nothing is sent and nothing else changes: the owner's status and last
  * contact stay as they were, because no contact has happened. Returns how many were logged.
  */
 export async function logOutreachDrafts(input: LogDraftsInput): Promise<number> {
@@ -291,8 +293,36 @@ export async function logOutreachDrafts(input: LogDraftsInput): Promise<number> 
         note: `Outreach draft approved and logged, not sent: ${l.message}`,
       })),
     });
+    const batchId = logged.length > 1 ? newBatchId() : null;
+    if (batchId) {
+      const doors = [...new Map(logged.flatMap((l) => (l.client.originDoor ? [[l.client.originDoor.id, l.client.originDoor] as const] : []))).values()];
+      const from = doors.length === 1 ? `owners from ${doors[0].name}, ${doors[0].city}` : `owners from ${doors.length} doors`;
+      await tx.auditEvent.create({
+        data: {
+          id: batchId,
+          batchId,
+          actor: input.actor,
+          action: 'outreach_batch_logged',
+          entity: 'OutreachBatch',
+          entityId: batchId,
+          detail: {
+            agent: 'outreach',
+            advisorId: advisor.id,
+            staffName: advisor.name,
+            scope: `${advisor.name}'s book: ${from}`,
+            view: input.view ?? null,
+            items: logged.length,
+            draftsLogged: logged.length,
+            draftsEdited: logged.filter((l) => l.edited).length,
+            persona: input.persona,
+            sent: false,
+          },
+        },
+      });
+    }
     await tx.auditEvent.createMany({
       data: logged.map((l) => ({
+        batchId,
         actor: input.actor,
         action: 'outreach_draft_logged',
         entity: 'Activity',

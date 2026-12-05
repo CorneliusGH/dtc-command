@@ -10,13 +10,14 @@ function isActive(pathname: string, href: string) {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Left rail at desktop widths; a scrolling strip under the bar on narrow screens. */
+/** Left rail at desktop widths, scrolling on its own when it is taller than the window;
+    a strip under the bar on narrow screens. */
 export function ModuleRail({ items }: ModuleRailProps) {
   const pathname = usePathname();
   return (
     <nav
       aria-label="Modules"
-      className="no-print shrink-0 border-b border-line bg-surface lg:w-(--rail-w) lg:border-r lg:border-b-0"
+      className="no-print shrink-0 border-b border-line bg-surface lg:w-(--rail-w) lg:overflow-y-auto lg:border-r lg:border-b-0"
     >
       <ul className="flex overflow-x-auto lg:flex-col lg:overflow-visible lg:py-2">
         {items.map((item) => {

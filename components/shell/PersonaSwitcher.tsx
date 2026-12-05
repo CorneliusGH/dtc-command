@@ -16,7 +16,7 @@ export function PersonaSwitcher({ personas, current, onSwitch }: PersonaSwitcher
   const [pending, startTransition] = useTransition();
 
   return (
-    <div className="flex max-w-full min-w-0 items-center gap-2">
+    <div className="flex max-w-full min-w-0 items-center gap-2 max-sm:order-3 max-sm:w-full">
       <label htmlFor={id} className="text-xs whitespace-nowrap text-bar-ink-2">
         Acting as
       </label>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { Fragment, useId, useMemo, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 export type SortValue = string | number | null;
@@ -24,6 +24,12 @@ export type Row = {
   label?: string;
   /** With `selection`: why this row cannot be selected. Shown as the checkbox's tooltip. */
   locked?: string;
+  /** Rows nested under this one: the row gets a count and an expand control, and every child is listed. */
+  children?: Row[];
+  /** What the nested rows are, for the control: "9 items". Defaults to "items". */
+  childNoun?: string;
+  /** Start expanded. */
+  open?: boolean;
 };
 
 /** Bulk selection: a checkbox per row and one in the header for every row that can be selected. */
@@ -58,6 +64,19 @@ function compare(a: SortValue, b: SortValue): number {
 
 export function DataTable({ caption, columns, rows, initialSort, empty, className, selection }: DataTableProps) {
   const [sort, setSort] = useState(initialSort ?? null);
+  const tableId = useId();
+  const nested = rows.some((r) => r.children?.length);
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set(rows.filter((r) => r.open && r.children?.length).map((r) => r.id)));
+  const groups = rows.filter((r) => r.children?.length);
+  const allOpen = groups.length > 0 && groups.every((r) => expanded.has(r.id));
+  function expand(id: string) {
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   const sorted = useMemo(() => {
     if (!sort) return rows;
@@ -126,6 +145,18 @@ export function DataTable({ caption, columns, rows, initialSort, empty, classNam
                 />
               </th>
             ) : null}
+            {nested ? (
+              <th scope="col" className="py-2 pr-1 pl-3 text-left text-xs font-semibold whitespace-nowrap text-ink-2">
+                <button
+                  type="button"
+                  aria-expanded={allOpen}
+                  onClick={() => setExpanded(allOpen ? new Set() : new Set(groups.map((r) => r.id)))}
+                  className="rounded-sm hover:text-ink"
+                >
+                  {allOpen ? 'Collapse all' : 'Expand all'}
+                </button>
+              </th>
+            ) : null}
             {columns.map((col) => {
               const active = sort?.key === col.key;
               const right = col.align === 'right';
@@ -170,35 +201,74 @@ export function DataTable({ caption, columns, rows, initialSort, empty, classNam
           </tr>
         </thead>
         <tbody>
-          {sorted.map((row) => (
-            <tr key={row.id} className="border-b border-line last:border-b-0 hover:bg-surface-2">
-              {selection ? (
-                <td className="w-8 py-1.5 pr-1 pl-3 align-top">
-                  <input
-                    type="checkbox"
-                    className={box}
-                    aria-label={`Select ${row.label ?? row.id}`}
-                    title={row.locked}
-                    checked={selection.selected.has(row.id)}
-                    disabled={!!row.locked}
-                    onChange={(e) => pick(row.id, e.target.checked)}
-                  />
-                </td>
-              ) : null}
-              {columns.map((col) => (
+          {sorted.map((row) => {
+            const kids = row.children ?? [];
+            const isOpen = kids.length > 0 && expanded.has(row.id);
+            const groupId = `${tableId}-${row.id}`;
+            const cells = (r: Row, child: boolean) =>
+              columns.map((col) => (
                 <td
                   key={col.key}
                   className={cn(
                     'px-3 py-1.5 align-top text-ink',
                     col.align === 'right' && 'text-right whitespace-nowrap tabular-nums',
                     col.mono && 'font-mono text-xs whitespace-nowrap',
+                    child && 'text-ink-2',
                   )}
                 >
-                  {row.cells[col.key]}
+                  {r.cells[col.key]}
                 </td>
-              ))}
-            </tr>
-          ))}
+              ));
+            return (
+              <Fragment key={row.id}>
+                <tr className={cn('border-b border-line hover:bg-surface-2', !isOpen && 'last:border-b-0')}>
+                  {selection ? (
+                    <td className="w-8 py-1.5 pr-1 pl-3 align-top">
+                      <input
+                        type="checkbox"
+                        className={box}
+                        aria-label={`Select ${row.label ?? row.id}`}
+                        title={row.locked}
+                        checked={selection.selected.has(row.id)}
+                        disabled={!!row.locked}
+                        onChange={(e) => pick(row.id, e.target.checked)}
+                      />
+                    </td>
+                  ) : null}
+                  {nested ? (
+                    <td className="py-1.5 pr-1 pl-3 align-top whitespace-nowrap">
+                      {kids.length ? (
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={groupId}
+                          onClick={() => expand(row.id)}
+                          className="inline-flex items-center gap-1.5 rounded-sm border border-line-strong bg-surface px-1.5 py-0.5 text-xs font-medium text-ink tabular-nums hover:bg-surface-2"
+                        >
+                          <span aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
+                          {`${kids.length.toLocaleString('en-US')} ${row.childNoun ?? 'items'}`}
+                          <span className="sr-only">{isOpen ? ', hide' : ', show'}</span>
+                        </button>
+                      ) : null}
+                    </td>
+                  ) : null}
+                  {cells(row, false)}
+                </tr>
+                {isOpen
+                  ? kids.map((kid, i) => (
+                      <tr key={kid.id} id={i === 0 ? groupId : undefined} className="border-b border-line bg-surface-2 last:border-b-0">
+                        {selection ? <td /> : null}
+                        <td className="py-1.5 pr-1 pl-3 text-right align-top text-xs text-ink-3 tabular-nums">
+                          <span className="sr-only">Item </span>
+                          {`${i + 1} of ${kids.length}`}
+                        </td>
+                        {cells(kid, true)}
+                      </tr>
+                    ))
+                  : null}
+              </Fragment>
+            );
+          })}
         </tbody>
       </table>
       {rows.length === 0 ? (

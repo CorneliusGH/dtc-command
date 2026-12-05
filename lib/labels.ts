@@ -160,6 +160,9 @@ export const auditAction = of({
   proposal_approved: { label: 'Proposal approved', tone: 'ok' },
   proposal_rejected: { label: 'Proposal rejected', tone: 'bad' },
   outreach_draft_logged: { label: 'Outreach draft logged', tone: 'info' },
+  outreach_batch_logged: { label: 'Outreach drafts logged', tone: 'info' },
+  outreach_draft_rejected: { label: 'Outreach draft rejected', tone: 'bad' },
+  allocation_client_updated: { label: 'Allocation noted on client', tone: 'info' },
   role_fit_outcome_recorded: { label: 'Role-fit outcome recorded', tone: 'info' },
   demo_reset: { label: 'Demo reset', tone: 'warn' },
 });

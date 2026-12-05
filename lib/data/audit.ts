@@ -1,4 +1,5 @@
 // Every decision, logged draft, persona switch and sign-in writes an AuditEvent.
+import { randomUUID } from 'node:crypto';
 import type { Prisma } from '@prisma/client';
 import { db } from '@/lib/db';
 
@@ -51,15 +52,43 @@ function whereOf(f: AuditFilters, personaName?: string): Prisma.AuditEventWhereI
   return and.length ? { AND: and } : {};
 }
 
-/** The audit trail, newest first. Never capped: `take` and `skip` page through every row. */
+/** A new batch ID. The parent event of a bulk action takes it as its own id; its children carry it. */
+export const newBatchId = () => `AB-${randomUUID()}`;
+
+/**
+ * The audit trail, newest first, one line per action. A bulk action is one line: its parent
+ * event, with every child event nested under it. A line matches the filters when the parent or
+ * any of its children does. Never capped: `take` and `skip` page through every line, and a
+ * line always carries all of its children.
+ */
 export async function listAudit(filters: AuditFilters = {}, personaName?: string) {
-  const where = whereOf(filters, personaName);
-  const [total, rows, actions, all] = await Promise.all([
+  const match = whereOf(filters, personaName);
+  // A line is an event outside any batch, or a batch's parent (the event whose id is the batch ID).
+  const line: Prisma.AuditEventWhereInput = { OR: [{ batchId: null }, { id: { equals: db.auditEvent.fields.batchId } }] };
+  const filtered = Object.keys(match).length > 0;
+  const where: Prisma.AuditEventWhereInput = filtered ? { AND: [line, { OR: [match, { items: { some: match } }] }] } : line;
+  const order = [{ at: 'desc' as const }, { id: 'desc' as const }];
+  const [total, lines, actions, all, allLines] = await Promise.all([
     db.auditEvent.count({ where }),
-    db.auditEvent.findMany({ where, orderBy: [{ at: 'desc' }, { id: 'desc' }], take: filters.take, skip: filters.skip }),
+    db.auditEvent.findMany({ where, orderBy: order, take: filters.take, skip: filters.skip }),
     db.auditEvent.groupBy({ by: ['action'], _count: true, orderBy: { action: 'asc' } }),
     db.auditEvent.count(),
+    db.auditEvent.count({ where: line }),
   ]);
-  return { total, all, rows, actions: actions.map((a) => ({ action: a.action, events: a._count })) };
+  const batchIds = lines.flatMap((r) => (r.batchId ? [r.batchId] : []));
+  const children = batchIds.length
+    ? await db.auditEvent.findMany({ where: { batchId: { in: batchIds }, NOT: { id: { in: batchIds } } }, orderBy: [{ at: 'asc' }, { id: 'asc' }] })
+    : [];
+  const matching = batchIds.length && filtered
+    ? new Set((await db.auditEvent.findMany({ where: { AND: [match, { batchId: { in: batchIds } }] }, select: { id: true } })).map((r) => r.id))
+    : null;
+  const rows = lines.map((r) => ({
+    ...r,
+    children: r.batchId ? children.filter((c) => c.batchId === r.batchId).map((c) => ({ ...c, matches: matching ? matching.has(c.id) : true })) : [],
+    /** With filters on: whether the parent itself matches, or only some of its children. */
+    matches: matching && r.batchId ? matching.has(r.id) : true,
+  }));
+  return { total, all, allLines, rows, actions: actions.map((a) => ({ action: a.action, events: a._count })) };
 }
-export type AuditRow = Awaited<ReturnType<typeof listAudit>>['rows'][number];
+export type AuditLine = Awaited<ReturnType<typeof listAudit>>['rows'][number];
+export type AuditRow = Omit<AuditLine, 'children' | 'matches'>;
