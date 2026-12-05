@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
+import { cn } from '@/lib/cn';
 
 type DrawerProps = {
   open: boolean;
@@ -10,10 +11,12 @@ type DrawerProps = {
   children: ReactNode;
   /** Pinned to the bottom: the panel's actions. */
   footer?: ReactNode;
+  /** A wider panel, for a record with tables in it. */
+  wide?: boolean;
 };
 
 /** A right-side panel on the native dialog: focus is trapped and Escape closes it. */
-export function Drawer({ open, onClose, title, children, footer }: DrawerProps) {
+export function Drawer({ open, onClose, title, children, footer, wide }: DrawerProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -33,7 +36,10 @@ export function Drawer({ open, onClose, title, children, footer }: DrawerProps) 
         // A click on the backdrop lands on the dialog element itself.
         if (event.target === ref.current) onClose();
       }}
-      className="my-0 mr-0 ml-auto h-dvh max-h-dvh w-full max-w-(--drawer-w) border-l border-line-strong bg-surface p-0 text-ink shadow-lg"
+      className={cn(
+        'my-0 mr-0 ml-auto h-dvh max-h-dvh w-full border-l border-line-strong bg-surface p-0 text-ink shadow-lg',
+        wide ? 'max-w-(--drawer-w-wide)' : 'max-w-(--drawer-w)',
+      )}
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">

@@ -8,7 +8,7 @@ import { regionById, talent } from '@/lib/config';
 import type { RoleFitCase } from '@/lib/data/org';
 import { formatDate } from '@/lib/dates';
 import { count, pct } from '@/lib/format';
-import { payBridgeState, role, roleFitOutcome, trackStatus } from '@/lib/labels';
+import { payBridgeState, reviewStatus, role, roleFitOutcome } from '@/lib/labels';
 
 const link = 'text-ink underline decoration-line-strong underline-offset-2';
 
@@ -76,9 +76,9 @@ export function RoleFitReviews({ cases, canDecide }: { cases: RoleFitCase[]; can
                       <tr key={h.reviewDate} className="border-b border-line last:border-b-0">
                         <td className="py-1.5 pr-3 whitespace-nowrap">{formatDate(h.reviewDate)}</td>
                         <td className="py-1.5 pr-3">
-                          <Badge tone={trackStatus(h.status).tone}>{trackStatus(h.status).label}</Badge>
+                          <Badge tone={reviewStatus(h).tone}>{reviewStatus(h).label}</Badge>
                         </td>
-                        <td className="py-1.5 pr-3 whitespace-nowrap">{h.cell}</td>
+                        <td className="py-1.5 pr-3 whitespace-nowrap">{h.inTransition ? h.cell : '—'}</td>
                         <td className="py-1.5 pr-3 text-right tabular-nums">{h.performance.toFixed(1)}</td>
                         <td className="py-1.5 text-right tabular-nums">{h.momentum.toFixed(1)}</td>
                       </tr>
@@ -112,7 +112,7 @@ export function RoleFitReviews({ cases, canDecide }: { cases: RoleFitCase[]; can
                 <dl className="space-y-2 text-sm">
                   <div>
                     <dt className="text-xs text-ink-3">Outcome recorded</dt>
-                    <dd className="font-semibold text-ink">{p.outcome ? roleFitOutcome(p.outcome).label : 'Closed in the agent console without an outcome'}</dd>
+                    <dd className="font-semibold text-ink">{p.outcome ? roleFitOutcome(p.outcome).label : 'Closed without an outcome'}</dd>
                   </div>
                   <div>
                     <dt className="text-xs text-ink-3">Recorded by</dt>

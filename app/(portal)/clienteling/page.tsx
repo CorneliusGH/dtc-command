@@ -9,6 +9,7 @@ import { DataTable } from '@/components/ui/DataTable';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { KeyValues } from '@/components/ui/KeyValues';
 import { Meter } from '@/components/ui/Meter';
+import { Coach } from '@/components/blocks/Coach';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Pager } from '@/components/ui/Pager';
 import { ScopeSelect } from '@/components/ui/ScopeSelect';
@@ -145,6 +146,7 @@ export default async function ClientelingPage({ searchParams }: { searchParams: 
             )}
             <ButtonLink href={`/team/${advisor.id}`}>Person page</ButtonLink>
             <ButtonLink href={clients.href}>{clients.label}</ButtonLink>
+            <Coach scope="book" subject={`${advisor.name}’s book`} params={{ advisorId: advisor.id, view: view === WHOLE_BOOK ? undefined : view, page }} />
           </>
         }
       />

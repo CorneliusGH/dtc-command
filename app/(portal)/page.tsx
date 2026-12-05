@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { Coach } from '@/components/blocks/Coach';
 import { ButtonLink } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { railItem } from '@/lib/config';
+import { railItem, regionById } from '@/lib/config';
 import { isSeeded } from '@/lib/data/regions';
 import { getStaffByName } from '@/lib/data/staff';
 import { asOf, formatDate } from '@/lib/dates';
@@ -35,6 +36,15 @@ export default async function HomePage() {
           <>
             {persona.regionId ? null : <ButtonLink href={org.href}>{org.label}</ButtonLink>}
             <ButtonLink href={next.href}>{next.label}</ButtonLink>
+            {!seeded ? null : staff ? (
+              <Coach scope="book" subject={`${staff.name}’s book`} params={{ advisorId: staff.id }} />
+            ) : persona.regionId ? (
+              <Coach scope="region" subject={`${regionById(persona.regionId)?.name ?? persona.regionId} team`} params={{ regionId: persona.regionId }} />
+            ) : persona.home === '/readiness' ? (
+              <Coach scope="change" subject="Readiness, all regions" />
+            ) : (
+              <Coach scope="national" subject="National view" />
+            )}
           </>
         }
       />

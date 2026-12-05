@@ -19,7 +19,7 @@ import { railItem, talent, waveByNumber, world } from '@/lib/config';
 import { getPerson } from '@/lib/data/team';
 import { asOf, daysBetween, formatDate, isoDate } from '@/lib/dates';
 import { count, pct, usd, usdBare } from '@/lib/format';
-import { CLIENT_STATUSES, activityOutcome, activityType, agent, clientStatus, moduleState, payBridgeState, proposalStatus, risk, role, trackStatus } from '@/lib/labels';
+import { CLIENT_STATUSES, activityOutcome, activityType, agent, clientStatus, moduleState, payBridgeState, proposalStatus, reviewStatus, risk, role, trackStatus } from '@/lib/labels';
 
 const parent = railItem('/team');
 const bridge = railItem('/kpi-bridge');
@@ -216,8 +216,8 @@ export default async function PersonPage({ params }: { params: Params }) {
                 id: h.reviewDate,
                 cells: {
                   date: <span className="whitespace-nowrap">{formatDate(h.reviewDate)}</span>,
-                  status: <Badge tone={trackStatus(h.status).tone}>{trackStatus(h.status).label}</Badge>,
-                  cell: <span className="whitespace-nowrap">{h.cell}</span>,
+                  status: <Badge tone={reviewStatus(h).tone}>{reviewStatus(h).label}</Badge>,
+                  cell: h.inTransition ? <span className="whitespace-nowrap">{h.cell}</span> : '—',
                   performance: h.performance.toFixed(1),
                   momentum: h.momentum.toFixed(1),
                   plan: dash(h.inputs.attributedVsTargetPct, (n) => pct(n)),

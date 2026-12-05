@@ -56,6 +56,11 @@ export const trackStatus = of({
   off_track: { label: 'Off track', tone: 'bad' },
 });
 
+/** The status of one monthly review: a track status, or "Not yet in transition" for a review held before the region's notice. */
+export function reviewStatus(review: { status: string; inTransition: boolean }): Entry {
+  return review.inTransition ? trackStatus(review.status) : { label: 'Not yet in transition', tone: 'neutral' };
+}
+
 /**
  * A role-fit review outcome, worded from its code in config/talent.json → roleFitReview.outcomes.
  * Every outcome carries the same neutral tone: the tool lists the options and recommends none.
@@ -128,6 +133,35 @@ export const proposalStatus = of({
   pending: { label: 'Awaiting a decision', tone: 'warn' },
   approved: { label: 'Approved', tone: 'ok' },
   rejected: { label: 'Rejected', tone: 'bad' },
+  // A role-fit review is not approved or rejected: a leader records an outcome.
+  decided: { label: 'Decided', tone: 'info' },
+});
+
+export const rejectReason = of({
+  wrong_data: { label: 'Wrong data', tone: 'neutral' },
+  wrong_timing: { label: 'Wrong timing', tone: 'neutral' },
+  relationship_risk: { label: 'Relationship risk', tone: 'neutral' },
+  policy: { label: 'Policy', tone: 'neutral' },
+  other: { label: 'Other', tone: 'neutral' },
+});
+
+/** Confidence in a systems assumption (SYS entries of the register). */
+export const systemConfidence = of({
+  high: { label: 'High confidence', tone: 'ok' },
+  medium: { label: 'Medium confidence', tone: 'warn' },
+  low: { label: 'Low confidence', tone: 'neutral' },
+  proposed: { label: 'Proposed', tone: 'info' },
+});
+
+export const auditAction = of({
+  sign_in: { label: 'Sign-in', tone: 'neutral' },
+  sign_out: { label: 'Sign-out', tone: 'neutral' },
+  persona_switch: { label: 'Persona switch', tone: 'neutral' },
+  proposal_approved: { label: 'Proposal approved', tone: 'ok' },
+  proposal_rejected: { label: 'Proposal rejected', tone: 'bad' },
+  outreach_draft_logged: { label: 'Outreach draft logged', tone: 'info' },
+  role_fit_outcome_recorded: { label: 'Role-fit outcome recorded', tone: 'info' },
+  demo_reset: { label: 'Demo reset', tone: 'warn' },
 });
 
 export const confidence = of({

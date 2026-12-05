@@ -40,7 +40,11 @@ export type RoleFitCase = {
   } | null;
 };
 
-const previousOf = (m: TeamMember) => m.talent.history.at(-2) ?? null;
+/** The review before the latest, when it counts: a review held before the region's notice has no track status. */
+const previousOf = (m: TeamMember) => {
+  const p = m.talent.history.at(-2);
+  return p?.inTransition ? p : null;
+};
 
 function share(id: string, members: TeamMember[]): ShareRow {
   const now = members.flatMap((m) => (m.talent.current ? [m.talent.current.status] : []));
@@ -139,7 +143,7 @@ export async function decideRoleFitReview(d: RoleFitDecision): Promise<boolean> 
     const payload = { ...((proposal.payload ?? {}) as Prisma.JsonObject), selectedOutcome: d.outcome };
     const changed = await tx.agentProposal.updateMany({
       where: { id: proposal.id, status: 'pending' },
-      data: { status: 'approved', payload, note: d.note, decidedBy: d.decidedBy, decidedAt: asOf() },
+      data: { status: 'decided', payload, note: d.note, decidedBy: d.decidedBy, decidedAt: asOf() },
     });
     if (changed.count !== 1) return false;
     await tx.auditEvent.create({

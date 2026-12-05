@@ -8,6 +8,7 @@ import { Cite, citeOf } from '@/components/ui/Cite';
 import { DataTable } from '@/components/ui/DataTable';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Meter } from '@/components/ui/Meter';
+import { Coach } from '@/components/blocks/Coach';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { ScopeSelect } from '@/components/ui/ScopeSelect';
 import { StatTile } from '@/components/ui/StatTile';
@@ -46,6 +47,7 @@ export default async function TeamPage({ searchParams }: { searchParams: SearchP
             options={[{ value: ALL, label: 'All regions' }, ...world.regions.map((r) => ({ value: r.id, label: r.name }))]}
           />
           <ButtonLink href={readiness.href}>{readiness.label}</ButtonLink>
+          {team.length ? <Coach scope="region" subject={region ? `${region.name} team` : 'All regions'} params={{ regionId: region?.id }} /> : null}
         </>
       }
     />

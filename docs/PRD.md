@@ -146,6 +146,12 @@ Acting as an advisor (Tom by default). Book with saved views: owners from exitin
 ### 5.7 Agent console
 Queue grouped by agent, ordered by impact then confidence. **Never hide a group.** Each proposal opens a detail panel: what the agent saw (payload rendered as a table), what it proposes, confidence, impact. Actions: Approve, Reject (structured reasons: `wrong_data | wrong_timing | relationship_risk | policy | other` plus optional note), Edit-then-approve for outreach drafts. Every decision writes an AuditEvent and changes downstream state (e.g. approving a buyback updates the door's buyback units; approving a coaching pair adds an Activity). No auto-approve path, flag or threshold exists.
 
+What approval changes: outreach logs each draft as an Activity ("logged", never sent) with one AuditEvent per draft; attribution credits the order to the advisor and adds it to that week's attributed revenue and conversions; stock buyback adds the units to the door's buyback units; allocation sets the next best action on the waitlisted clients; coaching adds a coaching Activity. Service coverage and wave gate approvals record the decision only: door status and exit dates are part of the scenario. A rejection changes the proposal and nothing else. Advisors read proposals but do not decide them; a regional lead decides only their own region's.
+
+`talent_review` proposals are not decided in the console: the panel links to the Organization page, where a leader records an outcome. A decided talent review has status `decided` with its outcome, never `approved`.
+
+Housekeeping rule: a monthly review dated before the region's notice date, once that notice has been served, shows "Not yet in transition" instead of a track status, everywhere it appears (org history, role-fit evidence, person page), and does not count toward a role-fit review.
+
 ### 5.8 Readiness
 Stage distribution by region (stacked bars), readiness trend per region vs gate line, academy completion by module, adoption, attrition-risk table, pay bridge status (ASM-14), pulse comments (generated, short).
 
@@ -174,7 +180,7 @@ Genre: a working enterprise operations portal (Salesforce Lightning / ServiceNow
 Vercel + Neon Postgres via the Vercel integration. Prisma 6, migrations committed, `vercel-build` runs `prisma migrate deploy` then `next build`. Seeding is an explicit command, never run on install or build. Sign-in users are created by the seed from `SEED_USER_EMAIL` / `SEED_USER_PASSWORD`.
 
 ## 11. Demo reset
-`npm run demo:reset` and an admin-only "Reset demo" in the user menu: reopens every pending-at-seed proposal, removes decisions, logged drafts and audit rows created after seeding, and never touches the seeded world. Writes one AuditEvent.
+`npm run demo:reset` (built: it undoes each approval's recorded effects) and an admin-only "Reset demo" in the user menu: reopens every pending-at-seed proposal, removes decisions, logged drafts and audit rows created after seeding, and never touches the seeded world. Writes one AuditEvent.
 
 ## 12. Research lane: real market signals (Parallel)
 The synthetic world shows the inside of the transition. The research lane brings the outside in: real, cited, dated facts about the market the transition is happening in. It is the one place the demo touches the live web, and it does so the Lyria way: recorded runs, every value cited, people decide.

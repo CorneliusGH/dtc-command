@@ -1,6 +1,6 @@
 {
   "product": "DTC Transition Command",
-  "chip": "Concept for Tudor US \u00b7 synthetic data",
+  "chip": "Concept for Tudor US · synthetic data",
   "operator": "Genpact Agentic Activation",
   "disclaimer": "Concept environment by Genpact Agentic Activation. Synthetic data: every person, dealer, client and figure is generated. Not affiliated with or endorsed by Tudor or the Rolex group. Facts marked FCT cite public sources as of the dates shown.",
   "personas": [
@@ -109,6 +109,262 @@
     "pageSize": 50,
     "draftMaxOwners": 25,
     "draftMaxChars": 600
+  },
+  "agents": {
+    "note": "The agent console lists these groups in this order and never hides one, even when it is empty. 'reads' names the register entries an agent reads in a client build; 'does' is what it does there, for the engagement brief and the systems page. Every agent writes proposals only.",
+    "types": [
+      {
+        "id": "outreach",
+        "reads": [
+          "SYS-04",
+          "SYS-02",
+          "SYS-05"
+        ],
+        "cadence": "Daily",
+        "does": "Finds owners of each exiting door who have a named advisor and no contact, and drafts a first message for each. The advisor edits and approves; the message is logged for the advisor to send."
+      },
+      {
+        "id": "attribution",
+        "reads": [
+          "SYS-03",
+          "SYS-04"
+        ],
+        "cadence": "Daily",
+        "does": "Matches online orders to advisor consults inside the attribution window and proposes credit where the personal link was not used, with the evidence timeline."
+      },
+      {
+        "id": "allocation",
+        "reads": [
+          "SYS-01",
+          "SYS-04"
+        ],
+        "cadence": "Daily",
+        "does": "Matches waitlisted clients to stock on hand, including stock bought back from exiting doors, and proposes who is served first."
+      },
+      {
+        "id": "stock_buyback",
+        "reads": [
+          "SYS-01",
+          "SYS-02"
+        ],
+        "cadence": "Weekly",
+        "does": "Projects the stock each door on notice will hold at exit from its sell-through, and proposes a buyback at cost where it will not sell."
+      },
+      {
+        "id": "service_coverage",
+        "reads": [
+          "SYS-09",
+          "SYS-07",
+          "SYS-02"
+        ],
+        "cadence": "Weekly",
+        "does": "Finds markets where owners would be far from a boutique after a door exits, and proposes keeping the door as a service intake partner."
+      },
+      {
+        "id": "coaching",
+        "reads": [
+          "SYS-08",
+          "SYS-04"
+        ],
+        "cadence": "Weekly",
+        "does": "Pairs a person who is stuck in the old model with a colleague further along in the same region, with shared credit."
+      },
+      {
+        "id": "wave_gate",
+        "reads": [
+          "SYS-08",
+          "SYS-04",
+          "SYS-02"
+        ],
+        "cadence": "Weekly, and daily in the two weeks before a gate",
+        "does": "Measures each market's readiness and client coverage against the gate and proposes go, or a delay for the submarket that explains the gap."
+      },
+      {
+        "id": "talent_review",
+        "reads": [
+          "SYS-08",
+          "SYS-04"
+        ],
+        "cadence": "Monthly, after each review",
+        "does": "Raises a role-fit review when the written conditions hold, with the evidence. It lists the outcome options and recommends none; leaders decide."
+      }
+    ]
+  },
+  "coach": {
+    "note": "The coach drawer on Home, Team and Clienteling. Each scope has preset questions; without ANTHROPIC_API_KEY these get prepared answers computed from the data. Sizes cap what is sent to the model.",
+    "maxQuestionChars": 400,
+    "maxOutputTokens": 8000,
+    "timeoutMs": 60000,
+    "contextRows": 30,
+    "presets": {
+      "national": [
+        {
+          "id": "risk",
+          "question": "Where is the transition most at risk?"
+        },
+        {
+          "id": "economics",
+          "question": "How does direct compare with wholesale this quarter?"
+        },
+        {
+          "id": "decisions",
+          "question": "What is waiting for a decision?"
+        }
+      ],
+      "region": [
+        {
+          "id": "attention",
+          "question": "Who needs my attention this week?"
+        },
+        {
+          "id": "gate",
+          "question": "Where do we stand against the gate?"
+        },
+        {
+          "id": "leaders",
+          "question": "Who is leading the change?"
+        }
+      ],
+      "book": [
+        {
+          "id": "first_calls",
+          "question": "Who should I call first today?"
+        },
+        {
+          "id": "target",
+          "question": "How am I doing against my targets?"
+        },
+        {
+          "id": "likely",
+          "question": "Which owners are most likely to buy?"
+        }
+      ],
+      "change": [
+        {
+          "id": "furthest",
+          "question": "Which region is furthest from its gate?"
+        },
+        {
+          "id": "leaving",
+          "question": "Who is at risk of leaving?"
+        },
+        {
+          "id": "stuck",
+          "question": "Where are people stuck in the old model?"
+        }
+      ]
+    }
+  },
+  "systems": {
+    "note": "How the systems page lays out the SYS entries of the register, and the data feeds. 'screens' are routes of this portal. Cadences are assumptions for a client build, like the systems themselves.",
+    "platform": "SYS-06",
+    "agentLayer": "SYS-10",
+    "feeds": [
+      {
+        "id": "F01",
+        "name": "Sales orders, inventory and allocation",
+        "system": "SYS-01",
+        "cadence": "Nightly",
+        "screens": [
+          "/",
+          "/transition",
+          "/kpi-bridge"
+        ]
+      },
+      {
+        "id": "F02",
+        "name": "Dealer accounts, sell-in and visit logs",
+        "system": "SYS-02",
+        "cadence": "Nightly",
+        "screens": [
+          "/transition",
+          "/kpi-bridge",
+          "/team"
+        ]
+      },
+      {
+        "id": "F03",
+        "name": "Online orders and sessions",
+        "system": "SYS-03",
+        "cadence": "Hourly",
+        "screens": [
+          "/",
+          "/kpi-bridge",
+          "/clients"
+        ]
+      },
+      {
+        "id": "F04",
+        "name": "Client records, consults, appointments and waitlist",
+        "system": "SYS-04",
+        "cadence": "Hourly",
+        "screens": [
+          "/clienteling",
+          "/clients",
+          "/team",
+          "/org"
+        ]
+      },
+      {
+        "id": "F05",
+        "name": "Consent and campaign contacts",
+        "system": "SYS-05",
+        "cadence": "Daily",
+        "screens": [
+          "/clients",
+          "/clienteling",
+          "/kpi-bridge"
+        ]
+      },
+      {
+        "id": "F06",
+        "name": "Watch ID activations",
+        "system": "SYS-07",
+        "cadence": "Daily",
+        "screens": [
+          "/clienteling",
+          "/clients",
+          "/transition"
+        ]
+      },
+      {
+        "id": "F07",
+        "name": "People, roles and academy completion",
+        "system": "SYS-08",
+        "cadence": "Weekly",
+        "screens": [
+          "/team",
+          "/org",
+          "/readiness"
+        ]
+      },
+      {
+        "id": "F08",
+        "name": "Repairs, service intake and turnaround",
+        "system": "SYS-09",
+        "cadence": "Daily",
+        "screens": [
+          "/clients",
+          "/clienteling",
+          "/kpi-bridge"
+        ]
+      },
+      {
+        "id": "F09",
+        "name": "Agent proposals and decisions",
+        "system": "SYS-10",
+        "cadence": "As decided",
+        "screens": [
+          "/agents",
+          "/audit",
+          "/"
+        ]
+      }
+    ]
+  },
+  "audit": {
+    "note": "Rows per page of the audit trail. The trail is never capped: every row can be reached.",
+    "pageSize": 100
   },
   "rejectReasons": [
     "wrong_data",

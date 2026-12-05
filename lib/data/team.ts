@@ -71,7 +71,7 @@ function signalOf(m: Omit<TeamMember, 'signal'>, team: Omit<TeamMember, 'signal'
   const coaching = m.coaches.length ? `coaching ${m.coaches.map((c) => c.name).join(' and ')} since ${formatDate(m.coaches[0].since)}` : null;
   if (m.attainPct !== null && m.attainPct >= 100) return `${pct(m.attainPct)} of target${tail(coaching)}`;
   if (coaching) return `${coaching.charAt(0).toUpperCase()}${coaching.slice(1)}${tail(m.attainPct === null ? null : `${pct(m.attainPct)} of target`)}`;
-  if (now && before && now.status !== before.status) {
+  if (now && before?.inTransition && now.status !== before.status) {
     return `${trackStatus(before.status).label} to ${trackStatus(now.status).label} at the ${formatDate(now.reviewDate).slice(0, 3)} review`;
   }
   if (m.newRole === 'client_advisor' && regionPhase(m.regionId) !== 'open' && m.doorVisitsPerWeek > m.consultsPerWeek) {

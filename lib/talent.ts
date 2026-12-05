@@ -42,6 +42,12 @@ export type TalentScore = {
   momentumBand: Band;
   cell: string;
   status: TrackStatus;
+  /**
+   * False for a review held before the person's region was served notice: the old model was
+   * still their job, so the screens say "Not yet in transition" in place of a track status.
+   * A region whose notice is still ahead keeps its status as an early read.
+   */
+  inTransition: boolean;
   inputs: {
     attributedVsTargetPct: number | null;
     bookCoveragePct: number | null;
@@ -62,6 +68,14 @@ export function reviewDates(): string[] {
     if (iso >= world.dtcLaunch) out.push(iso);
   }
   return out;
+}
+
+/** Whether a review counts as in transition: see TalentScore.inTransition. */
+export function inTransitionAt(regionId: string, reviewDate: string): boolean {
+  const region = regionById(regionId);
+  const wave = region ? waveByNumber(region.wave) : undefined;
+  if (!wave) throw new Error(`Unknown region ${regionId}`);
+  return !(wave.noticeDate <= world.asOf && reviewDate < wave.noticeDate);
 }
 
 const band = (v: number, b: { mid: number; high: number }): Band => (v >= b.high ? 'high' : v >= b.mid ? 'mid' : 'low');
@@ -122,6 +136,7 @@ export function scoreAt(person: TalentPerson, reviewDate: string): TalentScore {
     momentumBand,
     cell,
     status,
+    inTransition: inTransitionAt(person.regionId, reviewDate),
     inputs: {
       attributedVsTargetPct: attributedVsTargetPct === null ? null : Math.round(attributedVsTargetPct),
       bookCoveragePct: person.bookCoveragePct === null ? null : Math.round(person.bookCoveragePct),
@@ -186,7 +201,7 @@ export function roleFit(person: TalentPerson, history: TalentScore[], coachingSi
   const last = history.slice(-rule.consecutiveReviews);
   const latest = history.at(-1)?.reviewDate ?? world.asOf;
   const coachingWeeks = coachingSince ? Math.floor((toDay(latest) - toDay(coachingSince)) / 7) : 0;
-  const offTrack = last.length === rule.consecutiveReviews && last.every((s) => s.status === 'off_track');
+  const offTrack = last.length === rule.consecutiveReviews && last.every((s) => s.inTransition && s.status === 'off_track');
   return {
     raise: offTrack && person.academyPct >= rule.minAcademyPct && coachingWeeks >= rule.minCoachingWeeks,
     offTrackReviews: offTrack ? last.map((s) => s.reviewDate) : [],

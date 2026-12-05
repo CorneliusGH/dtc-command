@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import academyJson from '@/config/academy.json';
 import assumptionsJson from '@/config/assumptions.json';
+import briefJson from '@/config/brief.json';
 import kpisJson from '@/config/kpis.json';
 import portalJson from '@/config/portal.json';
 import researchJson from '@/config/research.json';
@@ -132,6 +133,8 @@ const personaSchema = z.strictObject({
   regionId: z.string().optional(),
   staffName: z.string().optional(),
 });
+const sysId = z.string().regex(/^SYS-\d{2}$/);
+const coachPresets = z.array(z.strictObject({ id: z.string(), question: z.string() })).min(1);
 const portalSchema = z.strictObject({
   product: z.string(),
   chip: z.string(),
@@ -153,7 +156,43 @@ const portalSchema = z.strictObject({
     draftMaxOwners: int.positive(),
     draftMaxChars: int.positive(),
   }),
+  /** The agents of the console, in the order their groups are listed. */
+  agents: z.strictObject({
+    note: z.string(),
+    types: z
+      .array(z.strictObject({ id: z.string(), reads: z.array(sysId).min(1), cadence: z.string(), does: z.string() }))
+      .min(1),
+  }),
+  coach: z.strictObject({
+    note: z.string(),
+    maxQuestionChars: int.positive(),
+    maxOutputTokens: int.positive(),
+    timeoutMs: int.positive(),
+    /** The most rows of a table (team, clients in view) put in the context sent to the model. */
+    contextRows: int.positive(),
+    presets: z.strictObject({ national: coachPresets, region: coachPresets, book: coachPresets, change: coachPresets }),
+  }),
+  systems: z.strictObject({
+    note: z.string(),
+    platform: sysId,
+    agentLayer: sysId,
+    feeds: z.array(
+      z.strictObject({ id: z.string(), name: z.string(), system: sysId, cadence: z.string(), screens: z.array(z.string().startsWith('/')).min(1) }),
+    ),
+  }),
+  audit: z.strictObject({ note: z.string(), pageSize: int.positive() }),
   rejectReasons: z.array(z.string()).min(1),
+});
+
+// ---------- brief.json ----------
+const briefSchema = z.strictObject({
+  note: z.string(),
+  title: z.string(),
+  subtitle: z.string(),
+  sections: z.array(z.strictObject({ heading: z.string(), paragraphs: z.array(z.string()).optional(), list: z.array(z.string()).optional() })),
+  phases: z.array(z.strictObject({ name: z.string(), weeks: int.positive().nullable(), where: z.string(), does: z.string() })).min(1),
+  agentsHeading: z.string(),
+  registerNote: z.string(),
 });
 
 // ---------- research.json ----------
@@ -553,6 +592,7 @@ export const research = load('research.json', researchSchema, researchJson);
 export const talent = load('talent.json', talentSchema, talentJson);
 export const synth = load('synth.json', synthSchema, synthJson);
 export const academy = load('academy.json', academySchema, academyJson);
+export const brief = load('brief.json', briefSchema, briefJson);
 
 export type World = z.infer<typeof worldSchema>;
 export type Region = World['regions'][number];
@@ -563,6 +603,8 @@ export type Persona = z.infer<typeof personaSchema>;
 export type NavItem = z.infer<typeof navItemSchema>;
 export type KpiRow = z.infer<typeof kpisSchema>['bridge'][number];
 export type KpiMetric = KpiRow['legacy'];
+export type CoachScope = keyof z.infer<typeof portalSchema>['coach']['presets'];
+export type AgentType = z.infer<typeof portalSchema>['agents']['types'][number];
 export type AcademyModule = z.infer<typeof academySchema>['modules'][number];
 export type Synth = z.infer<typeof synthSchema>;
 export type Stage = z.infer<typeof stageId>;
@@ -632,6 +674,19 @@ for (const row of kpis.bridge) {
 }
 for (const role of ['regional_dtc_lead', 'client_advisor', 'market_partner_manager', 'content_expert'] as const) {
   if (!academy.modules.some((m) => !m.roles || m.roles.includes(role))) fail(`academy.json has no module for ${role}`);
+}
+
+const railHrefs = new Set(portal.rail.map((r) => r.href));
+for (const a of portal.agents.types) for (const id of a.reads) if (!assumptionIndex.has(id)) fail(`portal.json agent ${a.id} reads ${id}, which is not in the register`);
+for (const id of [portal.systems.platform, portal.systems.agentLayer]) if (!assumptionIndex.has(id)) fail(`portal.json systems names ${id}, which is not in the register`);
+for (const f of portal.systems.feeds) {
+  if (!assumptionIndex.has(f.system)) fail(`portal.json feed ${f.id} names ${f.system}, which is not in the register`);
+  for (const href of f.screens) if (!railHrefs.has(href)) fail(`portal.json feed ${f.id} names screen ${href}, which is not in the rail`);
+}
+for (const section of brief.sections) {
+  for (const text of [...(section.paragraphs ?? []), ...(section.list ?? [])]) {
+    for (const m of text.matchAll(/\{([A-Z]{3}-\d{2})\}/g)) if (!assumptionIndex.has(m[1])) fail(`brief.json cites ${m[1]}, which is not in the register`);
+  }
 }
 
 /** A register entry by ID (FCT-07, ASM-11, SYS-03). Throws on an unknown ID. */

@@ -1,0 +1,62 @@
+{
+  "note": "The engagement brief (PRD 9), the one prose page. {ID} in a paragraph is replaced by that register entry's value, so no figure is typed here. Phase lengths are in weeks; a phase without weeks is open-ended.",
+  "title": "Engagement brief",
+  "subtitle": "Taking a watch brand direct in the US without losing the field force",
+  "sections": [
+    {
+      "heading": "The problem",
+      "paragraphs": [
+        "The scenario is a decision to leave multi-brand wholesale in the US and sell direct. Today the brand reaches its US clients through {ASM-02} authorized dealer doors that took {ASM-03} of sell-in last year, served by a field force of {ASM-06} people. None of them is being let go.",
+        "The website is not the hard part. The hard part is people who were paid for years to sell to dealers and are now asked to win one client at a time. Their accounts disappear on a schedule; their new measures are attributed revenue, consults held and a book of owners contacted. Revenue dips before it recovers, because a watch shipped to a dealer no longer counts and the dealer margin of {ASM-04} comes back only as direct sales grow.",
+        "This environment shows that transition from the inside: the dealer network winding down in waves, the owners moving to named advisors, each person's progress in the new job, and agents that do the legwork while a person makes every decision."
+      ]
+    },
+    {
+      "heading": "Questions to challenge leadership with",
+      "list": [
+        "Which matters more in the first two quarters: holding revenue, or holding the people? The plan here protects pay for {ASM-14} after each region's exit. Is that long enough for a twenty-year account executive?",
+        "A region exits only when readiness reaches {ASM-11} and {ASM-12} of owners from exiting doors have a named advisor. Who has the authority to delay a wave, and will they use it?",
+        "Who owns the client once the dealer is gone? Owner data sits with dealers today. What is the brand entitled to, and what must be earned through consent?",
+        "How is credit decided when a client talks to an advisor and then buys online? The window here is {ASM-13}. Advisors will work to whatever rule is written.",
+        "What happens to stock at exiting doors? Every unit left behind is a discount or a grey-market sale waiting to happen.",
+        "Which decisions are leaders prepared to hand to software? In this build the answer is none: agents propose and a named person approves or rejects each one.",
+        "What is said, and when, to someone who is not making the change? A role-fit review exists here, with written conditions and no outcome chosen by the tool."
+      ]
+    },
+    {
+      "heading": "What is real in this build",
+      "paragraphs": [
+        "The world is synthetic: every person, dealer, client and figure is generated, and the same inputs give the same data every time. The systems are assumptions with a confidence label each. Agent proposals, morning briefs, drafts and coaching plans are written by code from the data and carry the agent's name. Only the coach calls a model, and only with the figures on the screen. Market signals are real web research, recorded with their sources.",
+        "In a client build the same agents run on the client's data platform on a schedule, read only, and write proposals into a queue like the one here."
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "name": "Diagnose",
+      "weeks": 3,
+      "where": "National",
+      "does": "Map the dealer network, the field force and the owner data that exists. Confirm the systems landscape and replace each systems assumption with a fact. Agree the legacy-to-direct KPI bridge."
+    },
+    {
+      "name": "Design",
+      "weeks": 4,
+      "where": "National",
+      "does": "Set the wave plan and its gates, the new roles and the pay bridge, the attribution rule and the consent approach. Decide which decisions agents may propose and who approves each kind."
+    },
+    {
+      "name": "Pilot",
+      "weeks": 8,
+      "where": "Northeast",
+      "does": "Run one region end to end on live data: owner migration, clienteling, coaching and the agent console, with a weekly review of what people approved, rejected and why."
+    },
+    {
+      "name": "Scale",
+      "weeks": null,
+      "where": "Remaining waves",
+      "does": "Carry the pilot's rules to each wave in turn, tuning the agents on the rejection reasons recorded in the audit trail."
+    }
+  ],
+  "agentsHeading": "What the agents do in a real deployment",
+  "registerNote": "Every figure in this environment traces to an entry in the assumptions register: public facts with sources, scenario assumptions, and systems assumptions with a confidence label."
+}

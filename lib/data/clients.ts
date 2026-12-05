@@ -6,6 +6,7 @@ import { portal, synth } from '@/lib/config';
 import { addDays, asOf, isoDate } from '@/lib/dates';
 import { db } from '@/lib/db';
 import { expectedUsd } from '@/lib/economics';
+import { LOGGED_DRAFT_PREFIX } from '@/lib/data/proposals';
 import { draftChannel, draftFor, type DraftChannel, type DraftSubject, type OutreachReason } from '@/lib/outreach';
 
 const cfg = portal.clienteling;
@@ -28,8 +29,6 @@ export type ClientFilters = {
   skip?: number;
 };
 
-/** Activities written by Approve-and-log carry this ID prefix, so a demo reset can find them. */
-export const LOGGED_DRAFT_PREFIX = 'AL-';
 const EXITING_DOOR = { status: 'winding_down' } as const;
 
 function whereOf(f: ClientFilters): Prisma.ClientWhereInput {

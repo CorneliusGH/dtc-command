@@ -121,7 +121,7 @@ export function buildProposals(input: {
         const createdDay = pending ? pendingDay() : notice + 14 + i * 3;
         drafts.push({
           agent: 'outreach',
-          title: `Introduce ${g.advisor.row.name} to ${g.owners.length} owners from ${g.door.row.name} before ${exitIso}`,
+          title: `Introduce ${g.advisor.row.name} to ${g.owners.length} owners from ${g.door.row.name} before ${formatDate(exitIso)}`,
           summary: `${g.owners.length} owners from ${g.door.row.name}, ${g.door.row.city} are assigned to ${g.advisor.row.name} and have not been contacted. A first message is drafted for each.`,
           rationale: `The door exits on ${formatDate(exitIso)}. Owners who hear from a named advisor before the exit are the ones the brand keeps.`,
           payload: {
@@ -240,7 +240,7 @@ export function buildProposals(input: {
         .forEach(({ d, perWeek, units }) => {
           drafts.push({
             agent: 'stock_buyback',
-            title: `Buy back ${units} units from ${d.row.name} at cost before ${deadline}`,
+            title: `Buy back ${units} units from ${d.row.name} at cost before ${formatDate(deadline)}`,
             summary: `${d.row.name}, ${d.row.city} holds ${d.row.stockUnits} units and sells about ${perWeek.toFixed(1)} a week. ${units} would be left at exit.`,
             rationale: 'Stock left at an exiting door is likely to be discounted or diverted. Buying it back at cost protects price (B12).',
             payload: {
@@ -269,7 +269,7 @@ export function buildProposals(input: {
           const createdDay = notice + 30 + i * 4;
           drafts.push({
             agent: 'stock_buyback',
-            title: `Buy back ${d.row.buybackUnits} units from ${d.row.name} at cost before ${isoOf(exit)}`,
+            title: `Buy back ${d.row.buybackUnits} units from ${d.row.name} at cost before ${formatDate(isoOf(exit))}`,
             summary: `${d.row.name}, ${d.row.city} was projected to hold ${d.row.buybackUnits} units at exit.`,
             rationale: 'Stock left at an exiting door is likely to be discounted or diverted. Buying it back at cost protects price (B12).',
             payload: { door: doorRef(d), unitsBoughtBack: d.row.buybackUnits, unitCostUsd: WHOLESALE_UNIT_USD },
@@ -340,7 +340,7 @@ export function buildProposals(input: {
     let confidence = 'high';
     if (passes(team, exiting)) {
       recommendation = 'go';
-      title = `Go: ${region.name} exits on schedule on ${exitIso}`;
+      title = `Go: ${region.name} exits on schedule on ${formatDate(exitIso)}`;
       summary = `Readiness ${readiness}% and client coverage ${coverage}% are both at or above the gate.`;
     } else {
       const delay = cfg.waveGate.delayWeeks;
@@ -423,7 +423,13 @@ export function buildProposals(input: {
       rationale: talent.roleFitReview.raiseWhen,
       payload: {
         person: { ...personRef(s), tenureYears: s.row.tenureYears, academyPct: s.row.academyPct },
-        reviews: history.map((h) => ({ reviewDate: h.reviewDate, status: h.status, cell: h.cell, performance: h.performance, momentum: h.momentum })),
+        reviews: history.map((h) => ({
+          reviewDate: h.reviewDate,
+          status: h.inTransition ? h.status : 'not_yet_in_transition',
+          cell: h.inTransition ? h.cell : null,
+          performance: h.performance,
+          momentum: h.momentum,
+        })),
         coachingSince: fit.coachingSince,
         coachingWeeks: fit.coachingWeeks,
         coach: s.coaching?.coach ?? null,

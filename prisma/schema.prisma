@@ -240,7 +240,7 @@ model AgentProposal {
   doorId      String?
   impactUsd   Int?
   confidence  String    // high | medium | low
-  status      String    // pending | approved | rejected
+  status      String    // pending | approved | rejected | decided (talent_review: an outcome was recorded)
   reason      String?
   note        String?
   decidedBy   String?
