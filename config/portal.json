@@ -199,6 +199,7 @@
   "coach": {
     "note": "The coach drawer on Home, Team and Clienteling. Each scope has preset questions; without ANTHROPIC_API_KEY these get prepared answers computed from the data. Sizes cap what is sent to the model.",
     "maxQuestionChars": 400,
+    "dailyLimit": 30,
     "maxOutputTokens": 8000,
     "timeoutMs": 60000,
     "contextRows": 30,

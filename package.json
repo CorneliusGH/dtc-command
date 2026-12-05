@@ -17,7 +17,6 @@
     "db:deploy": "tsx scripts/env-run.ts prisma migrate deploy",
     "seed": "tsx scripts/seed.ts",
     "demo:reset": "tsx scripts/seed.ts --reset-decisions",
-    "seed:prod": "tsx scripts/seed.ts --env production",
     "db:studio": "tsx scripts/env-run.ts prisma studio",
     "research": "tsx scripts/research.ts"
   },

@@ -1,7 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, useTransition, type FormEvent } from 'react';
+import { Button } from '@/components/ui/Button';
+import { Drawer } from '@/components/ui/Drawer';
+import { TextField } from '@/components/ui/TextField';
 
 type UserMenuProps = {
   name: string;
@@ -9,12 +12,30 @@ type UserMenuProps = {
   items: Array<{ href: string; label: string }>;
   /** Server action: writes the AuditEvent and ends the session. */
   onSignOut: () => Promise<void>;
+  /** Admins only. Server action: re-checks the admin and the typed word, undoes decisions since the seed, writes one AuditEvent. */
+  onReset?: (confirmation: string) => Promise<{ ok: true; message: string } | { ok: false; error: string }>;
 };
+
+const RESET_WORD = 'RESET';
 
 const itemClass = 'block w-full px-3 py-2 text-left text-sm text-ink hover:bg-surface-2';
 
-export function UserMenu({ name, email, items, onSignOut }: UserMenuProps) {
+export function UserMenu({ name, email, items, onSignOut, onReset }: UserMenuProps) {
   const [open, setOpen] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+  const [word, setWord] = useState('');
+  const [result, setResult] = useState<{ ok: true; message: string } | { ok: false; error: string } | null>(null);
+  const [resetting, startReset] = useTransition();
+  const resetId = useId();
+
+  function submitReset(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!onReset || word !== RESET_WORD || resetting) return;
+    startReset(async () => {
+      setResult(await onReset(word));
+      setWord('');
+    });
+  }
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const menuId = useId();
@@ -71,12 +92,55 @@ export function UserMenu({ name, email, items, onSignOut }: UserMenuProps) {
               </Link>
             ))}
           </nav>
+          {onReset ? (
+            <button
+              type="button"
+              className={`${itemClass} border-t border-line`}
+              onClick={() => {
+                setOpen(false);
+                setResult(null);
+                setWord('');
+                setResetOpen(true);
+              }}
+            >
+              Reset demo
+            </button>
+          ) : null}
           <form action={onSignOut} className="border-t border-line">
             <button type="submit" className={itemClass}>
               Sign out
             </button>
           </form>
         </div>
+      ) : null}
+      {onReset ? (
+        <Drawer open={resetOpen} onClose={() => setResetOpen(false)} title="Reset demo">
+          <div className="space-y-3 text-sm text-ink">
+            <p>Every decision made since the data was seeded is undone: proposals reopen, logged drafts are removed and the audit rows written since seeding are cleared. The seeded world is not touched.</p>
+            {result?.ok ? (
+              <p role="status" className="rounded-sm border border-line-strong bg-surface-2 px-2.5 py-2 font-medium">
+                {result.message}
+              </p>
+            ) : (
+              <form onSubmit={submitReset} className="space-y-3">
+                <TextField id={resetId} label={`Type ${RESET_WORD} to confirm`} value={word} autoComplete="off" spellCheck={false} disabled={resetting} onChange={(e) => setWord(e.target.value)} />
+                {result && !result.ok ? (
+                  <p role="alert" className="text-bad">
+                    {result.error}
+                  </p>
+                ) : null}
+                <div className="flex flex-wrap gap-2">
+                  <Button type="submit" variant="primary" size="sm" disabled={resetting || word !== RESET_WORD}>
+                    {resetting ? 'Resetting' : 'Reset demo'}
+                  </Button>
+                  <Button size="sm" disabled={resetting} onClick={() => setResetOpen(false)}>
+                    Cancel
+                  </Button>
+                </div>
+              </form>
+            )}
+          </div>
+        </Drawer>
       ) : null}
     </div>
   );

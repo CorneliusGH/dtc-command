@@ -6,6 +6,7 @@ import { auth } from '@/auth';
 import { COACH_MODEL, askCoach, coachIsLive } from '@/lib/ai/coach';
 import { portal } from '@/lib/config';
 import { buildCoachContext } from '@/lib/data/coach';
+import { takeCoachTurn } from '@/lib/data/coach-usage';
 import { isSeeded } from '@/lib/data/regions';
 import { getPersona } from '@/lib/persona';
 
@@ -40,6 +41,13 @@ export async function POST(request: Request): Promise<Response> {
   const prepared = preset ? context.prepared[preset.id] : undefined;
 
   if (coachIsLive()) {
+    // The daily cap counts live model calls per signed-in user. Past it nothing is sent to the model.
+    const userId = session.user.id ?? session.user.email ?? 'unknown';
+    if (!(await takeCoachTurn(userId, portal.coach.dailyLimit))) {
+      const limit = `Daily limit of ${portal.coach.dailyLimit} live questions reached`;
+      if (prepared) return json({ mode: 'prepared', answer: prepared, subject: context.subject, note: `${limit}: this answer is computed from the data.` });
+      return json({ mode: 'unavailable', answer: `${limit}. The prepared questions above are still answered from the data, and live answers return tomorrow.`, subject: context.subject });
+    }
     const reply = await askCoach({ persona, data: { covers: context.subject, ...context.data }, question });
     if (reply.ok) return json({ mode: 'live', answer: reply.text, subject: context.subject, model: COACH_MODEL });
     if (prepared) return json({ mode: 'prepared', answer: prepared, subject: context.subject, note: reply.why });

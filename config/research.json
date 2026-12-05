@@ -20,7 +20,7 @@
       { "id": "SIG-SECONDARY", "topic": "Secondary-market prices for core references", "question": "What are current secondary-market price levels and 12-month trend versus retail for Tudor Black Bay 58, Black Bay and Pelagos references in the US?", "links": ["B12"] },
       { "id": "SIG-TUDOR", "topic": "Tudor public news", "question": "What has Tudor announced publicly in the last 12 months about US boutiques, retail partners, e-commerce, pricing or digital owner services?", "links": ["FCT-01", "FCT-04", "FCT-06"] }
     ],
-    "assumptionWatch": { "groups": ["FCT"], "question": "Does this statement still hold as of today? Statement: {value}. Originally sourced from {source} as of {asOf}. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources." },
+    "assumptionWatch": { "groups": ["FCT"], "alsoUpdate": { "FCT-07": ["tariffPct"] }, "question": "Does this statement still hold as of today? Statement: {value}. Originally sourced from {source} as of {asOf}. Answer holds, changed or cannot_confirm, state the current fact if it changed, and cite dated sources." },
     "marketContext": {
       "enabled": false,
       "note": "Stretch only. One task per wave-2 metro: brand-owned luxury watch boutiques present, competitor boutiques, notable openings or closures in 24 months."

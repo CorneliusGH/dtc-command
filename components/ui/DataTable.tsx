@@ -188,7 +188,7 @@ export function DataTable({ caption, columns, rows, initialSort, empty, classNam
                       )}
                     >
                       {col.header}
-                      <span aria-hidden="true" className={active ? 'text-ink' : 'text-line-strong'}>
+                      <span aria-hidden="true" className={active ? 'text-ink' : 'text-ink-3'}>
                         {active ? (sort.dir === 'asc' ? '▲' : '▼') : '↕'}
                       </span>
                     </button>

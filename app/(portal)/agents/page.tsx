@@ -7,7 +7,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { ScopeSelect } from '@/components/ui/ScopeSelect';
 import { ViewTabs } from '@/components/ui/ViewTabs';
 import { portal, railItem, regionById, world } from '@/lib/config';
-import { TALENT_REVIEW, approvalEffect, countProposals, decidedLine, decisionBlock, getProposal, listProposals, type ProposalRow } from '@/lib/data/proposals';
+import { TALENT_REVIEW, approvalEffect, watchHandUpdate, countProposals, decidedLine, decisionBlock, getProposal, listProposals, type ProposalRow } from '@/lib/data/proposals';
 import { isSeeded } from '@/lib/data/regions';
 import { asOf, formatDate } from '@/lib/dates';
 import { count, usd } from '@/lib/format';
@@ -51,6 +51,7 @@ function panelData(found: NonNullable<Awaited<ReturnType<typeof getProposal>>>, 
     drafts: owners.filter((o) => o.draft).map((o) => ({ clientId: o.clientId, name: o.name, channel: channelPref(o.channel ?? '').label, text: o.draft! })),
     draftMaxChars: portal.clienteling.draftMaxChars,
     effect: approvalEffect(p),
+    followUp: p.agent === 'assumption_watch' && p.status === 'approved' ? watchHandUpdate(p.payload) : null,
     blocked,
     decideElsewhere: p.agent === TALENT_REVIEW ? { href: `${org.href}#role-fit`, label: `Open the role-fit review in ${org.label}` } : null,
     links: [

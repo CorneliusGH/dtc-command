@@ -33,6 +33,8 @@ export type ProposalPanelData = {
   draftMaxChars: number;
   /** What approving changes, in words. */
   effect: string;
+  /** Once approved: what a person still has to do by hand, when the approval itself changes nothing. */
+  followUp: string | null;
   /** Why the persona in force cannot decide; null when they can. */
   blocked: string | null;
   /** A talent review is decided elsewhere: the link to it. */
@@ -241,6 +243,9 @@ export function ProposalPanel({ data }: { data: ProposalPanelData }) {
 
         <section>
           <h3 className={heading}>Decision</h3>
+          {data.followUp ? (
+            <p className="mb-2 rounded-sm border border-line-strong bg-warn-bg px-2.5 py-2 text-sm font-medium text-warn">{data.followUp}</p>
+          ) : null}
           {state?.ok ? (
             <p role="status" className="rounded-sm border border-line-strong bg-surface-2 px-2.5 py-2 text-sm font-medium text-ink">
               {state.message}

@@ -166,6 +166,8 @@ const portalSchema = z.strictObject({
   coach: z.strictObject({
     note: z.string(),
     maxQuestionChars: int.positive(),
+    /** Live questions one signed-in user may ask in a day. Past it, presets get prepared answers. */
+    dailyLimit: int.positive(),
     maxOutputTokens: int.positive(),
     timeoutMs: int.positive(),
     /** The most rows of a table (team, clients in view) put in the context sent to the model. */
@@ -221,7 +223,8 @@ const researchSchema = z.strictObject({
         links: z.array(z.string()),
       }),
     ),
-    assumptionWatch: z.strictObject({ groups: z.array(z.string()), question: z.string() }),
+    /** `alsoUpdate`: world.json keys that state the same fact as a register entry, to change by hand with it. */
+    assumptionWatch: z.strictObject({ groups: z.array(z.string()), alsoUpdate: z.record(z.string(), z.array(z.string()).min(1)), question: z.string() }),
     marketContext: z.strictObject({ enabled: z.boolean(), note: z.string() }),
   }),
 });
@@ -686,6 +689,10 @@ for (const s of research.tasks.signals) {
   for (const id of s.links) {
     if (!assumptionIndex.has(id) && !kpis.bridge.some((b) => b.id === id)) fail(`research.json ${s.id} links ${id}, which is neither a register entry nor a KPI bridge row`);
   }
+}
+for (const [id, keys] of Object.entries(research.tasks.assumptionWatch.alsoUpdate)) {
+  if (!assumptionIndex.has(id)) fail(`research.json alsoUpdate names ${id}, which is not in the register`);
+  for (const k of keys) if (!(k in world)) fail(`research.json alsoUpdate ${id} names world.${k}, which does not exist`);
 }
 for (const g of research.tasks.assumptionWatch.groups) if (!assumptions.groups.some((x) => x.id === g)) fail(`research.json assumptionWatch names unknown group ${g}`);
 

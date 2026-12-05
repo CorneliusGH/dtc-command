@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
+import { Clamp } from '@/components/ui/Clamp';
 import { formatDate } from '@/lib/dates';
 import { MISSING, sourcesOf, type Signal } from '@/lib/research/read';
 
@@ -50,7 +51,7 @@ export function SignalCard({ signal }: { signal: Signal }) {
           <p className="text-sm text-ink-3">{MISSING}</p>
         ) : (
           <div className="space-y-3">
-            <p className="text-sm text-ink">{r.output.answer}</p>
+            <Clamp noun="answer">{r.output.answer}</Clamp>
             {r.output.items.length ? (
               <ul className="divide-y divide-line border-y border-line">
                 {r.output.items.map((it, i) => (

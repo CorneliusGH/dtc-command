@@ -2,7 +2,7 @@
 // and write an AuditEvent. There is no auto-approve path.
 import { randomUUID } from 'node:crypto';
 import type { Prisma } from '@prisma/client';
-import { portal, type Persona } from '@/lib/config';
+import { portal, research, type Persona } from '@/lib/config';
 import { asOf, formatDate, weekStart } from '@/lib/dates';
 import { db } from '@/lib/db';
 import { newBatchId } from '@/lib/data/audit';
@@ -76,6 +76,14 @@ type AllocationPayload = { product?: { name?: string }; clients?: Array<{ client
 type CoachingPayload = { coach?: { name?: string }; weeks?: number; sharedCreditPct?: number };
 type AttributionPayload = { order?: { id?: string } };
 
+/** What a person must change by hand once an assumption-watch proposal is approved: the register entry, and any world.json key that states the same fact. */
+export function watchHandUpdate(payload: unknown): string | null {
+  const id = ((payload ?? {}) as { entry?: { id?: string } }).entry?.id;
+  if (!id) return null;
+  const keys = research.tasks.assumptionWatch.alsoUpdate[id] ?? [];
+  return `To do by hand: update ${id} in config/assumptions.json${keys.length ? ` and ${keys.join(', ')} in config/world.json, then run npm run seed` : ''}.`;
+}
+
 /** What approving does beyond recording the decision, in words. Shown before the decision and kept in the audit row. */
 export function approvalEffect(p: { agent: string; payload: unknown }): string {
   const payload = (p.payload ?? {}) as Record<string, unknown>;
@@ -93,7 +101,7 @@ export function approvalEffect(p: { agent: string; payload: unknown }): string {
     case 'service_coverage':
       return 'The decision is recorded on the door. Its status changes to service partner when the door exits.';
     case 'assumption_watch':
-      return 'The register update is accepted and recorded in the audit trail. Nothing edits the register: a person changes config/assumptions.json.';
+      return `The register update is accepted and recorded in the audit trail. Nothing edits the register. ${watchHandUpdate(payload) ?? 'A person changes config/assumptions.json.'}`;
     case 'wave_gate':
       return 'The decision is recorded against the wave gate. Exit dates are part of the scenario and are not changed here.';
     default:
@@ -289,7 +297,7 @@ export async function decideProposal(d: DecisionInput): Promise<DecisionResult> 
           decidedBy: d.decidedBy,
           persona: d.persona.id,
           ...(d.decision === 'approve' ? { effect: approvalEffect(p), draftsLogged: logged, draftsEdited: edited } : {}),
-          ...(d.decision === 'approve' && p.agent === 'assumption_watch' ? { summary: 'Register update accepted' } : {}),
+          ...(d.decision === 'approve' && p.agent === 'assumption_watch' ? { summary: `Register update accepted. ${watchHandUpdate(p.payload) ?? ''}`.trim() } : {}),
           effects: effects as unknown as Prisma.InputJsonValue,
         },
       },

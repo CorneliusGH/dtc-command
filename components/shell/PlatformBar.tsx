@@ -1,14 +1,15 @@
-import { signOutAction, switchPersona } from '@/app/actions';
+import { resetDemoAction, signOutAction, switchPersona } from '@/app/actions';
 import { BarFrame } from '@/components/shell/BarFrame';
 import { PersonaSwitcher } from '@/components/shell/PersonaSwitcher';
 import { UserMenu } from '@/components/shell/UserMenu';
 import { portal } from '@/lib/config';
+import { isAdmin } from '@/lib/data/users';
 import { getPersona } from '@/lib/persona';
 
 type PlatformBarProps = { user: { name: string; email: string } };
 
 export async function PlatformBar({ user }: PlatformBarProps) {
-  const persona = await getPersona();
+  const [persona, admin] = await Promise.all([getPersona(), isAdmin(user.email).catch(() => false)]);
   return (
     <BarFrame>
       <PersonaSwitcher
@@ -21,6 +22,7 @@ export async function PlatformBar({ user }: PlatformBarProps) {
         email={user.email}
         items={portal.userMenu}
         onSignOut={signOutAction}
+        onReset={admin ? resetDemoAction : undefined}
       />
     </BarFrame>
   );

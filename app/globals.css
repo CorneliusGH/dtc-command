@@ -89,6 +89,18 @@
     outline-offset: 2px;
   }
 
+  /* A date field's focus sits on its inner parts, so the ring is drawn from the field itself. */
+  input[type='date']:focus-within {
+    outline: var(--focus-ring) solid var(--c-focus);
+    outline-offset: 2px;
+  }
+
+  /* Figures line up in every table and definition list, whichever way the column is aligned. */
+  table,
+  dl {
+    font-variant-numeric: tabular-nums;
+  }
+
   /* On the dark platform bar the ring switches to a color that shows there. */
   .on-bar :focus-visible {
     outline-color: var(--c-bar-focus);

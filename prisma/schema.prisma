@@ -16,7 +16,18 @@ model User {
   email        String   @unique
   name         String
   passwordHash String
+  /// May run "Reset demo" from the user menu. The seed's sign-in user is an admin.
+  isAdmin      Boolean  @default(false)
   createdAt    DateTime @default(now())
+}
+
+/// Live coach questions asked by one signed-in user on one calendar day (New York), for the daily cap.
+model CoachUsage {
+  userId String
+  day    String // YYYY-MM-DD
+  count  Int    @default(0)
+
+  @@id([userId, day])
 }
 
 model Region {
