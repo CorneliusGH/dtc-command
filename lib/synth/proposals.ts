@@ -5,6 +5,7 @@
 import type { Prisma } from '@prisma/client';
 import { portal, synth, talent, world, type Phase } from '@/lib/config';
 import { formatDate } from '@/lib/dates';
+import { introDraft } from '@/lib/outreach';
 import { reviewHistory, roleFit, type TalentPerson } from '@/lib/talent';
 import { productByRef, type ClientBook, type ClientX } from './clients';
 import { WHOLESALE_UNIT_USD, sellThroughAt, type DoorX } from './doors';
@@ -135,7 +136,7 @@ export function buildProposals(input: {
               propensity: c.row.propensity,
               consent: c.row.consent,
               channel: c.row.channelPref,
-              draft: `Hello ${c.row.firstName}, this is ${g.advisor.row.name}, your Tudor client advisor. ${g.door.row.name} will stop carrying Tudor on ${formatDate(exitIso)}. I will look after your ${productByRef(c.lastRef).name} from here: service, straps and anything new. May I call you this week?`,
+              draft: introDraft({ firstName: c.row.firstName, advisorName: g.advisor.row.name, watchName: productByRef(c.lastRef).name, doorName: g.door.row.name, exitIso }),
             })),
           },
           regionId: region.id,

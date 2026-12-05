@@ -146,3 +146,49 @@ export const activityType = of({
   door_visit: { label: 'Door visit', tone: 'neutral' },
   coaching: { label: 'Coaching', tone: 'neutral' },
 });
+
+export const channelPref = of({
+  phone: { label: 'Phone', tone: 'neutral' },
+  text: { label: 'Text', tone: 'neutral' },
+  email: { label: 'Email', tone: 'neutral' },
+  video: { label: 'Video', tone: 'neutral' },
+  boutique: { label: 'Boutique', tone: 'neutral' },
+});
+
+export const orderChannel = of({
+  dealer: { label: 'Dealer', tone: 'legacy' },
+  ecommerce: { label: 'Online store', tone: 'direct' },
+  advisor_assisted: { label: 'Advisor-assisted', tone: 'direct' },
+  boutique: { label: 'Boutique', tone: 'direct' },
+});
+
+export const attribution = of({
+  none: { label: 'No advisor credit', tone: 'neutral' },
+  personal_link: { label: 'Personal link', tone: 'direct' },
+  consult_30d: { label: 'Consult within the window', tone: 'direct' },
+  appointment: { label: 'Appointment', tone: 'direct' },
+  disputed: { label: 'Credit disputed', tone: 'warn' },
+});
+
+export const fulfilledFrom = of({
+  central_dc: { label: 'Central distribution', tone: 'neutral' },
+  boutique: { label: 'Boutique', tone: 'neutral' },
+  repatriated_stock: { label: 'Repatriated dealer stock', tone: 'neutral' },
+});
+
+/** Why the outreach agent drafted a message (lib/outreach.ts). */
+export const outreachReason = of({
+  door_exit: { label: 'Dealer exiting', tone: 'warn' },
+  waitlist: { label: 'Waitlist', tone: 'info' },
+  service_due: { label: 'Service due', tone: 'info' },
+  dormant: { label: 'Re-engage', tone: 'neutral' },
+  follow_up: { label: 'Follow-up', tone: 'neutral' },
+});
+
+/** Why an owner is on an advisor's list today. */
+export const todayReason = of({
+  not_contacted: { label: 'Inherited, not contacted', tone: 'warn' },
+  waitlist_match: { label: 'Waitlist match', tone: 'ok' },
+  service_due: { label: 'Service due', tone: 'info' },
+  watch_id: { label: 'Watch ID activated', tone: 'direct' },
+});

@@ -325,7 +325,13 @@
       { "name": "Tom Kessler", "legacyRole": "account_executive", "newRole": "client_advisor", "homeCity": "Boston", "market": "Boston", "tenureYears": 22, "stage": "resisting", "readiness": 62, "adoptionPct": 48, "academyPct": 60, "attritionRisk": "medium", "attainPct": 41, "convRatePct": 24, "contactRatePct": 44, "curve": "coached", "legacyAttainPct": 112, "coaching": { "since": "2026-10-12", "coach": "Marcus Bell", "readinessBefore": 49 } },
       { "name": "James O'Connor", "legacyRole": "account_executive", "newRole": "market_partner_manager", "homeCity": "Albany", "market": "Upstate NY", "tenureYears": 17, "stage": "resisting", "readiness": 58, "adoptionPct": 42, "academyPct": 85, "attritionRisk": "high", "attainPct": 44, "convRatePct": 46, "contactRatePct": 48, "curve": "stalled", "legacyAttainPct": 106, "coaching": { "since": "2026-09-14", "coach": "Lauren Kim", "readinessBefore": 61 } },
       { "name": "Angela Ruiz", "legacyRole": "retail_trainer", "newRole": "content_expert", "homeCity": "Philadelphia", "market": null, "tenureYears": 8, "stage": "practicing", "readiness": 84, "adoptionPct": 86, "academyPct": 100, "attritionRisk": "low", "attainPct": 98, "convRatePct": 30, "contactRatePct": 88, "curve": "steady", "legacyAttainPct": 100 },
-      { "name": "Sarah Lindqvist", "legacyRole": "merchandiser", "newRole": "client_advisor", "homeCity": "Boston", "market": "Boston", "tenureYears": 5, "stage": "learning", "readiness": 68, "adoptionPct": 66, "academyPct": 78, "attritionRisk": "low", "attainPct": 62, "convRatePct": 14, "contactRatePct": 76, "curve": "steady", "legacyAttainPct": 96, "weakFamily": { "family": "Black Bay", "weight": 0.3 } }
+      { "name": "Sarah Lindqvist", "legacyRole": "merchandiser", "newRole": "client_advisor", "homeCity": "Boston", "market": "Boston", "tenureYears": 5, "stage": "learning", "readiness": 68, "adoptionPct": 66, "academyPct": 78, "attritionRisk": "low", "attainPct": 70, "convRatePct": 14, "contactRatePct": 76, "curve": "steady", "legacyAttainPct": 96, "weakFamily": { "family": "Black Bay", "weight": 0.3 } }
+    ],
+    "paceChanges": [
+      { "name": "Sarah Lindqvist", "regionId": "NE", "at": "2026-10-26", "before": 0.4, "after": 1, "note": "Early weeks below their plan, then on it" },
+      { "name": "Ava Stanton", "regionId": "MW", "at": "2026-10-26", "before": 1.3, "after": 1, "note": "Strong early weeks, then back on plan" },
+      { "name": "Jonathan Donovan", "regionId": "WE", "at": "2026-10-26", "before": 0.7, "after": 1, "note": "Early weeks below their plan, then on it" },
+      { "name": "Kyle Abbott", "regionId": "WE", "at": "2026-10-26", "before": 1.8, "after": 1, "note": "Strong early weeks, then back on plan" }
     ],
     "firstNames": [
       "Aaron", "Abigail", "Adrian", "Alicia", "Allison", "Amanda", "Andre", "Anita", "Anthony", "Ava",
@@ -366,6 +372,7 @@
     "segmentsNew": { "first_swiss": 50, "enthusiast": 30, "gifter": 20 },
     "channelPrefs": { "phone": 22, "text": 28, "email": 30, "video": 12, "boutique": 8 },
     "waitlistPct": 3.5,
+    "watchIdSinceAnnouncementPct": 40,
     "hotRefs": ["BB58-BLK", "BBGMT-PEP", "PELFXD-BLU", "BBCHR-PAN"],
     "groupOwnedAssignRatePct": 30,
     "phaseContactFactor": { "exited": 1, "noticed": 0.97, "open": 0.45 },
@@ -439,6 +446,7 @@
     "northeastCrossoverLastWeeks": 4,
     "proposals": [40, 50],
     "trackSharePct": { "on_track": [60, 80], "watch": [12, 28], "off_track": [5, 16] },
+    "minTrackMovers": 4,
     "ownersKnownTolerancePct": 0
   }
 }

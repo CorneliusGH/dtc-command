@@ -32,6 +32,8 @@ export type StaffX = {
   coaching?: { since: number; coach: string; readinessBefore: number };
   weakFamily?: { family: string; weight: number };
   repeatBuyerBoost: boolean;
+  /** A change of pace (synth.json staff.paceChanges): order share is scaled before and from a day. */
+  pace?: { at: number; before: number; after: number };
   readinessWeekly: number[];
 };
 
@@ -191,6 +193,12 @@ export function buildStaff(doors: DoorX[]): StaffX[] {
     });
   }
 
+  for (const change of cfg.paceChanges) {
+    const s = staff.find((x) => x.row.name === change.name && x.row.regionId === change.regionId);
+    if (!s) throw new Error(`synth.json staff.paceChanges names ${change.name} (${change.regionId}), who is not in the generated staff`);
+    s.pace = { at: dn(change.at), before: change.before, after: change.after };
+  }
+
   // Doors point at the account executive who covered their market; quotas follow the doors.
   for (const d of doors) {
     const ae = staff.find(
@@ -211,6 +219,9 @@ export function buildStaff(doors: DoorX[]): StaffX[] {
   }
   return staff;
 }
+
+/** The pace multiplier on a person's share of attributed orders on a given day; 1 for most people. */
+export const paceAt = (s: StaffX, day: number) => (s.pace ? (day < s.pace.at ? s.pace.before : s.pace.after) : 1);
 
 export const isLead = (s: StaffX) => s.newRole === 'regional_dtc_lead';
 export const leadOf = (staff: StaffX[], regionId: string) => {

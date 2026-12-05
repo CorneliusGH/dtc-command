@@ -82,7 +82,7 @@
     ]
   },
   "roleFitReview": {
-    "raiseWhen": "off_track at 2 consecutive monthly reviews, academy at or above 80%, and a coaching plan in place for at least 8 weeks",
+    "raiseWhen": "Off track at 2 monthly reviews in a row, academy 80% or more complete, and a coaching plan running for 8 weeks or more",
     "consecutiveReviews": 2,
     "minAcademyPct": 80,
     "minCoachingWeeks": 8,

@@ -1,14 +1,14 @@
 // PRD 4.7: individual Activity rows for the last weeks, generated FROM the weekly staff
 // metrics so they reconcile; then the finishing pass on clients, doors, staff and products.
 import type { Prisma } from '@prisma/client';
-import { synth, world } from '@/lib/config';
+import { portal, synth, world } from '@/lib/config';
 import { formatDate } from '@/lib/dates';
 import { productByRef, type ClientBook, type ClientX } from './clients';
 import type { DoorX } from './doors';
 import type { StaffWeek } from './metrics';
 import { isAttributed, type OrderX } from './orders';
 import { isLead, type StaffX } from './staff';
-import { ASOF, LAUNCH, WEEKS, at, clamp, dateOf, isoOf, pad, stream, weekIndexOf, yearOf } from './util';
+import { ANNOUNCEMENT, ASOF, LAUNCH, WEEKS, at, clamp, dateOf, isoOf, pad, stream, weekIndexOf, yearOf } from './util';
 
 export type ActivityRow = Prisma.ActivityCreateManyInput;
 type Draft = Omit<ActivityRow, 'id'> & { day: number; minutes: number };
@@ -174,8 +174,19 @@ export function finalize(doors: DoorX[], staff: StaffX[], book: ClientBook, orde
   const rng = stream('finalize');
   const p = cfg.propensity;
   const windowStart = WEEKS[ACTIVITY_FROM_WEEK].start;
+  // Watch ID activation dates draw from their own stream, so adding them moved nothing else.
+  const scanRng = stream('watch-id');
+  const view = portal.clienteling;
 
   for (const c of book.clients) {
+    if (c.row.watchIdScanned) {
+      const day = !c.door
+        ? c.firstPurchaseDay + scanRng.int(0, 10)
+        : scanRng.pct(cfg.watchIdSinceAnnouncementPct)
+          ? scanRng.int(ANNOUNCEMENT, ASOF - 1)
+          : scanRng.int(Math.min(c.firstPurchaseDay, ANNOUNCEMENT - 1), ANNOUNCEMENT - 1);
+      c.row.watchIdScannedAt = dateOf(Math.min(day, ASOF - 1));
+    }
     const contacted = c.funnel === 'contacted' || c.funnel === 'engaged' || c.funnel === 'dormant';
     if (contacted && c.lastContactDay === null) {
       // Contacted before the activity window: older weeks exist only as weekly metrics.
@@ -186,7 +197,7 @@ export function finalize(doors: DoorX[], staff: StaffX[], book: ClientBook, orde
     c.row.lastPurchase = dateOf(c.lastPurchaseDay);
     c.row.serviceDue = dateOf(c.serviceDueDay);
 
-    const serviceSoon = c.serviceDueDay - ASOF <= 90;
+    const serviceSoon = c.serviceDueDay - ASOF <= view.serviceDueWithinDays;
     const recent = ASOF - c.lastPurchaseDay <= 365;
     c.row.propensity = clamp(
       Math.round(
@@ -218,7 +229,7 @@ export function finalize(doors: DoorX[], staff: StaffX[], book: ClientBook, orde
               ? `Thank-you follow-up and bracelet fitting for the ${last.name}`
               : c.funnel === 'dormant'
                 ? `Re-engage: last purchase in ${yearOf(c.lastPurchaseDay)}; invite to a live session`
-                : c.row.propensity >= 60
+                : c.row.propensity >= view.highPropensityMin
                   ? `Invite to a video consult on the ${other.family}`
                   : `Share the ${other.family} story by ${c.row.channelPref}`;
   }

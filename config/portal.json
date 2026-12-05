@@ -100,6 +100,16 @@
       "label": "Audit"
     }
   ],
+  "clienteling": {
+    "note": "Thresholds and sizes of the advisor workspace and the client search. Read by the generator too, so the next best action and the saved views agree.",
+    "highPropensityMin": 60,
+    "serviceDueWithinDays": 90,
+    "watchIdRecentDays": 14,
+    "todayPerReason": 5,
+    "pageSize": 50,
+    "draftMaxOwners": 25,
+    "draftMaxChars": 600
+  },
   "rejectReasons": [
     "wrong_data",
     "wrong_timing",

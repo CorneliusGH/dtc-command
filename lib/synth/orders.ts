@@ -5,7 +5,7 @@ import { synth, world } from '@/lib/config';
 import { planShares } from '@/lib/plan';
 import { AVG_ORDER_USD, pickProduct, type ClientBook, type ClientX } from './clients';
 import { regionBaseWeekly, type DoorX } from './doors';
-import type { StaffX } from './staff';
+import { paceAt, type StaffX } from './staff';
 import { LAUNCH_WEEK, WEEKS, at, carryApportion, dateOf, dn, pad, stream, sum } from './util';
 
 export type Dispute = {
@@ -77,7 +77,11 @@ export function buildOrders(doors: DoorX[], staff: StaffX[], book: ClientBook): 
 
       // Attributed orders go to people by role weight, attainment and how far along they are.
       const weights = sellers.map(
-        (s) => s.weight * s.attain * (s.readinessWeekly[week.index] / lastReadiness(s)) ** synth.staff.productivityExponent,
+        (s) =>
+          s.weight *
+          s.attain *
+          (s.readinessWeekly[week.index] / lastReadiness(s)) ** synth.staff.productivityExponent *
+          paceAt(s, week.mid),
       );
       const perSeller = share(nAssisted + nLink + nAppt, sellerIds, weights);
       const owners = rng.shuffle(sellers.flatMap((s, i) => Array.from({ length: perSeller[i] }, () => s)));

@@ -140,6 +140,19 @@ const portalSchema = z.strictObject({
   personas: z.array(personaSchema).min(1),
   rail: z.array(navItemSchema).min(1),
   userMenu: z.array(navItemSchema),
+  clienteling: z.strictObject({
+    note: z.string(),
+    /** Propensity at or above this is the "high propensity" saved view. */
+    highPropensityMin: pct,
+    /** Service is "due" when the date falls within this many days from today, or has passed. */
+    serviceDueWithinDays: int.positive(),
+    /** A Watch ID activation is on today's list for this many days. */
+    watchIdRecentDays: int.positive(),
+    todayPerReason: int.positive(),
+    pageSize: int.positive(),
+    draftMaxOwners: int.positive(),
+    draftMaxChars: int.positive(),
+  }),
   rejectReasons: z.array(z.string()).min(1),
 });
 
@@ -420,6 +433,17 @@ const synthSchema = z.strictObject({
         weakFamily: z.strictObject({ family: z.string(), weight: z.number() }).optional(),
       }),
     ),
+    /** People whose results changed pace: their share of attributed orders is multiplied by `before` up to `at`, by `after` from it. */
+    paceChanges: z.array(
+      z.strictObject({
+        name: z.string(),
+        regionId: z.string(),
+        at: isoDate,
+        before: z.number().positive(),
+        after: z.number().positive(),
+        note: z.string(),
+      }),
+    ),
     firstNames: z.array(z.string()).min(50),
     lastNames: z.array(z.string()).min(50),
   }),
@@ -433,6 +457,8 @@ const synthSchema = z.strictObject({
     segmentsNew: z.record(z.string(), z.number()),
     channelPrefs: z.record(z.string(), z.number()),
     waitlistPct: pct,
+    /** Share of Watch ID activations made since the announcement; the rest date from after the purchase. */
+    watchIdSinceAnnouncementPct: pct,
     hotRefs: z.array(z.string()),
     groupOwnedAssignRatePct: pct,
     phaseContactFactor: phaseNumbers,
@@ -506,6 +532,7 @@ const synthSchema = z.strictObject({
     northeastCrossoverLastWeeks: int.positive(),
     proposals: range,
     trackSharePct: z.strictObject({ on_track: range, watch: range, off_track: range }),
+    minTrackMovers: int.positive(),
     ownersKnownTolerancePct: z.number(),
   }),
 });

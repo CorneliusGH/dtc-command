@@ -108,6 +108,7 @@ model Client {
   segment         String    // collector | enthusiast | first_swiss | gifter
   consent         String    // opted_in | unknown | opted_out
   watchIdScanned  Boolean
+  watchIdScannedAt DateTime? // the day the owner activated Watch ID; null when not activated
   lifetimeValue   Int
   watchesOwned    Int
   firstPurchase   DateTime

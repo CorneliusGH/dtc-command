@@ -1,14 +1,16 @@
 // Field staff: the team table and the person detail.
-import { world } from '@/lib/config';
+import { talent, world } from '@/lib/config';
 import { asOf, addDays, qtdRange, weekStart } from '@/lib/dates';
 import { db } from '@/lib/db';
 import { ATTRIBUTED } from '@/lib/data/regions';
 
 const NEVER_CONTACTED = 'assigned';
+/** "Recent" on the team table and the advisor's targets: the same trailing full weeks the monthly review reads. */
+export const RECENT_FULL_WEEKS = talent.scoring.trailingWeeks;
 
 /** The team table: every person (or one region's), with QTD attributed revenue and recent direct activity. */
 export async function listStaff(regionId?: string) {
-  const fullWeeksFrom = addDays(weekStart(asOf()), -8 * 7);
+  const fullWeeksFrom = addDays(weekStart(asOf()), -RECENT_FULL_WEEKS * 7);
   const thisWeek = weekStart(asOf());
   const [staff, qtd, recent, book] = await Promise.all([
     db.staff.findMany({ where: { regionId }, orderBy: { id: 'asc' } }),
@@ -39,10 +41,10 @@ export async function listStaff(regionId?: string) {
       attributedQtd: q._sum.netUsd,
       attributedOrdersQtd: q._count,
       attainPct: s.targetQtd ? (q._sum.netUsd / s.targetQtd) * 100 : null,
-      /** Averages over the last 8 full weeks. */
-      consultsPerWeek: held / 8,
-      outreachPerWeek: (r?.outreach ?? 0) / 8,
-      doorVisitsPerWeek: (r?.doorVisits ?? 0) / 8,
+      /** Averages over the last RECENT_FULL_WEEKS full weeks. */
+      consultsPerWeek: held / RECENT_FULL_WEEKS,
+      outreachPerWeek: (r?.outreach ?? 0) / RECENT_FULL_WEEKS,
+      doorVisitsPerWeek: (r?.doorVisits ?? 0) / RECENT_FULL_WEEKS,
       conversionPct: held ? ((r?.conversions ?? 0) / held) * 100 : null,
       neverContacted,
       bookCoveragePct: s.bookSize ? ((s.bookSize - neverContacted) / s.bookSize) * 100 : null,

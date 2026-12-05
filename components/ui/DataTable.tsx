@@ -20,7 +20,14 @@ export type Row = {
   cells: Record<string, ReactNode>;
   /** Sort keys by column key. Falls back to the cell when it is a string or number. */
   sort?: Record<string, SortValue>;
+  /** With `selection`: names the row for its checkbox, for example the client's name. */
+  label?: string;
+  /** With `selection`: why this row cannot be selected. Shown as the checkbox's tooltip. */
+  locked?: string;
 };
+
+/** Bulk selection: a checkbox per row and one in the header for every row that can be selected. */
+export type Selection = { selected: ReadonlySet<string>; onChange: (next: Set<string>) => void };
 
 type DataTableProps = {
   /** Read by screen readers as the table's name. */
@@ -31,6 +38,7 @@ type DataTableProps = {
   /** The quiet line shown when there are no rows. */
   empty?: ReactNode;
   className?: string;
+  selection?: Selection;
 };
 
 function sortValue(row: Row, key: string): SortValue {
@@ -48,7 +56,7 @@ function compare(a: SortValue, b: SortValue): number {
   return String(a).localeCompare(String(b), 'en-US', { numeric: true, sensitivity: 'base' });
 }
 
-export function DataTable({ caption, columns, rows, initialSort, empty, className }: DataTableProps) {
+export function DataTable({ caption, columns, rows, initialSort, empty, className, selection }: DataTableProps) {
   const [sort, setSort] = useState(initialSort ?? null);
 
   const sorted = useMemo(() => {
@@ -70,6 +78,27 @@ export function DataTable({ caption, columns, rows, initialSort, empty, classNam
     );
   }
 
+  const open = rows.filter((r) => !r.locked);
+  const picked = selection ? open.filter((r) => selection.selected.has(r.id)).length : 0;
+  const allPicked = open.length > 0 && picked === open.length;
+  function pick(id: string, on: boolean) {
+    if (!selection) return;
+    const next = new Set(selection.selected);
+    if (on) next.add(id);
+    else next.delete(id);
+    selection.onChange(next);
+  }
+  function pickAll(on: boolean) {
+    if (!selection) return;
+    const next = new Set(selection.selected);
+    for (const r of open) {
+      if (on) next.add(r.id);
+      else next.delete(r.id);
+    }
+    selection.onChange(next);
+  }
+  const box = 'size-4 align-middle accent-accent disabled:cursor-not-allowed disabled:opacity-50';
+
   return (
     // The table scrolls inside this wrapper, never the page.
     <div
@@ -82,6 +111,21 @@ export function DataTable({ caption, columns, rows, initialSort, empty, classNam
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="border-b border-line-strong bg-surface-2">
+            {selection ? (
+              <th scope="col" className="w-8 py-2 pr-1 pl-3 text-left">
+                <input
+                  type="checkbox"
+                  className={box}
+                  aria-label={`Select all ${open.length} rows on this page`}
+                  checked={allPicked}
+                  disabled={open.length === 0}
+                  ref={(el) => {
+                    if (el) el.indeterminate = picked > 0 && !allPicked;
+                  }}
+                  onChange={(e) => pickAll(e.target.checked)}
+                />
+              </th>
+            ) : null}
             {columns.map((col) => {
               const active = sort?.key === col.key;
               const right = col.align === 'right';
@@ -128,6 +172,19 @@ export function DataTable({ caption, columns, rows, initialSort, empty, classNam
         <tbody>
           {sorted.map((row) => (
             <tr key={row.id} className="border-b border-line last:border-b-0 hover:bg-surface-2">
+              {selection ? (
+                <td className="w-8 py-1.5 pr-1 pl-3 align-top">
+                  <input
+                    type="checkbox"
+                    className={box}
+                    aria-label={`Select ${row.label ?? row.id}`}
+                    title={row.locked}
+                    checked={selection.selected.has(row.id)}
+                    disabled={!!row.locked}
+                    onChange={(e) => pick(row.id, e.target.checked)}
+                  />
+                </td>
+              ) : null}
               {columns.map((col) => (
                 <td
                   key={col.key}

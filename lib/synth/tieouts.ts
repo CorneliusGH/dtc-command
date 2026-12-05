@@ -206,6 +206,23 @@ export function tieOuts(w: SynthWorld): TieOut[] {
     within(`National ${status.replace('_', ' ')} share`, t.trackSharePct[status], (now.filter((x) => x === status).length / now.length) * 100, '%');
   }
 
+  // The latest review is not a still picture: people moved since the one before, both ways.
+  const lastTwo = w.staff.map((s) => ({ name: s.row.name, h: histories.get(s.row.id)!.slice(-2) }));
+  const rank: Record<TrackStatus, number> = { off_track: 0, watch: 1, on_track: 2 };
+  const up = lastTwo.filter((x) => rank[x.h[1].status] > rank[x.h[0].status]);
+  const down = lastTwo.filter((x) => rank[x.h[1].status] < rank[x.h[0].status]);
+  const reviewDate = lastTwo[0].h[1].reviewDate;
+  check(
+    `People whose track status moved at the ${reviewDate} review`,
+    `${t.minTrackMovers} or more, some up and some down`,
+    `${up.length + down.length} (${up.length} up, ${down.length} down)`,
+    up.length + down.length >= t.minTrackMovers && up.length > 0 && down.length > 0,
+  );
+  const sarah = lastTwo.find((x) => x.name === 'Sarah Lindqvist')!.h.map((h) => h.status).join(' to ');
+  eq(`Sarah Lindqvist at the ${reviewDate} review`, 'watch to on_track', sarah);
+  const tomBefore = tom.at(-2)!.status;
+  eq('Tom Kessler at the review before', 'watch', tomBefore);
+
   // Wave 1 exited on schedule, so it must have passed its gate
   for (const region of world.regions.filter((r) => r.wave === 1)) {
     const gateWeek = weekIndexOf(dn(world.waves.find((x) => x.wave === 1)!.gateDate));
