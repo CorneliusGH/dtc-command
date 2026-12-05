@@ -24,6 +24,13 @@ export function pct(n: number, digits = 0): string {
   return `${n.toFixed(digits)}%`;
 }
 
+/** A signed difference between two percentages, in percentage points: "+4.2 pts". */
+export function points(n: number, digits = 1): string {
+  const shown = Math.abs(n).toFixed(digits);
+  if (Number(shown) === 0) return `${shown} pts`;
+  return `${n > 0 ? '+' : '−'}${shown} pts`;
+}
+
 /** The display value of a register entry; world-backed entries are formatted by their format key. */
 export function formatAssumption(item: AssumptionItem): string {
   const raw = assumptionRawValue(item);

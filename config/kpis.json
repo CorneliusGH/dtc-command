@@ -67,7 +67,7 @@
     {
       "id": "B10",
       "legacy": { "name": "Wholesale gross margin", "definition": "Gross margin on sell-in", "source": "SAP finance", "systems": ["SYS-01"] },
-      "direct": { "name": "Direct contribution margin", "definition": "Retail margin after fulfillment, marketing and advisor cost", "source": "SAP finance and the data platform", "systems": ["SYS-01", "SYS-06"] },
+      "direct": { "name": "Direct contribution margin", "definition": "Gross profit per watch after fulfillment and marketing. Field-force cost is excluded on both sides because the same people are kept (ASM-21).", "source": "SAP finance and the data platform", "systems": ["SYS-01", "SYS-06"] },
       "why": "Recapturing the dealer margin only pays if the cost to serve stays below it.",
       "owner": "Finance"
     },

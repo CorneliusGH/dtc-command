@@ -56,6 +56,15 @@ export const trackStatus = of({
   off_track: { label: 'Off track', tone: 'bad' },
 });
 
+/**
+ * A role-fit review outcome, worded from its code in config/talent.json → roleFitReview.outcomes.
+ * Every outcome carries the same neutral tone: the tool lists the options and recommends none.
+ */
+export function roleFitOutcome(code: string): Entry {
+  const words = code.replace(/_/g, ' ');
+  return { label: `${words.charAt(0).toUpperCase()}${words.slice(1)}`, tone: 'neutral' };
+}
+
 export const moduleState = of({
   completed: { label: 'Completed', tone: 'ok' },
   in_progress: { label: 'In progress', tone: 'info' },
