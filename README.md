@@ -13,7 +13,7 @@ A Genpact Agentic Activation concept environment: a hypothetical Tudor US move f
 ```powershell
 npm install
 vercel env pull .env.local   # after the Vercel + Neon project exists; replaces the whole file
-# then add AUTH_SECRET, SEED_USER_EMAIL and SEED_USER_PASSWORD to .env.local (see .env.example)
+# then add AUTH_SECRET, SEED_USER_EMAIL / SEED_USER_PASSWORD (admin) and REVIEWER_EMAIL / REVIEWER_PASSWORD (viewer) to .env.local (see .env.example)
 npm run db:deploy
 npm run seed
 npm run dev                  # http://localhost:3400

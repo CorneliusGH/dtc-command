@@ -19,13 +19,21 @@ import { printTieOuts, tieOuts } from '@/lib/synth/tieouts';
 const BCRYPT_ROUNDS = 12;
 const CHUNK = 2000;
 
-const envSchema = z.object({
-  SEED_USER_EMAIL: z.email(),
-  SEED_USER_PASSWORD: z.string().min(8, 'at least 8 characters'),
-  SEED_USER_NAME: z.string().min(1).optional(),
-});
+const envSchema = z
+  .object({
+    SEED_USER_EMAIL: z.email(),
+    SEED_USER_PASSWORD: z.string().min(8, 'at least 8 characters'),
+    SEED_USER_NAME: z.string().min(1).optional(),
+    REVIEWER_EMAIL: z.email(),
+    REVIEWER_PASSWORD: z.string().min(8, 'at least 8 characters'),
+    REVIEWER_NAME: z.string().min(1).optional(),
+  })
+  .refine((e) => e.SEED_USER_EMAIL.trim().toLowerCase() !== e.REVIEWER_EMAIL.trim().toLowerCase(), {
+    message: 'REVIEWER_EMAIL must be a different address from SEED_USER_EMAIL',
+    path: ['REVIEWER_EMAIL'],
+  });
 
-/** "first.last@example.com" → "First Last", when SEED_USER_NAME is not set. */
+/** "first.last@example.com" → "First Last", when no name is set. */
 function nameFromEmail(email: string): string {
   return email
     .split('@')[0]
@@ -35,23 +43,33 @@ function nameFromEmail(email: string): string {
     .join(' ');
 }
 
-async function seedUser() {
+/**
+ * The two sign-ins: the admin (may run "Reset demo") and the viewer (every screen, persona and
+ * decision, no reset). Upsert by email: an existing user gets the right role and password.
+ */
+async function seedUsers() {
   const env = envSchema.safeParse(process.env);
   if (!env.success) {
     throw new Error(
-      `Set SEED_USER_EMAIL and SEED_USER_PASSWORD in .env.local.\n${z.prettifyError(env.error)}`,
+      `Set SEED_USER_EMAIL, SEED_USER_PASSWORD, REVIEWER_EMAIL and REVIEWER_PASSWORD in .env.local.
+${z.prettifyError(env.error)}`,
     );
   }
-  const email = env.data.SEED_USER_EMAIL.trim().toLowerCase();
-  const name = env.data.SEED_USER_NAME ?? nameFromEmail(email);
-  const passwordHash = await bcrypt.hash(env.data.SEED_USER_PASSWORD, BCRYPT_ROUNDS);
-
-  await db.user.upsert({
-    where: { email },
-    update: { name, passwordHash, isAdmin: true },
-    create: { email, name, passwordHash, isAdmin: true },
-  });
-  console.log(`Sign-in user ready: ${email}`);
+  const users = [
+    { role: 'admin', isAdmin: true, email: env.data.SEED_USER_EMAIL, password: env.data.SEED_USER_PASSWORD, name: env.data.SEED_USER_NAME },
+    { role: 'viewer', isAdmin: false, email: env.data.REVIEWER_EMAIL, password: env.data.REVIEWER_PASSWORD, name: env.data.REVIEWER_NAME },
+  ];
+  for (const u of users) {
+    const email = u.email.trim().toLowerCase();
+    const name = u.name ?? nameFromEmail(email);
+    const passwordHash = await bcrypt.hash(u.password, BCRYPT_ROUNDS);
+    await db.user.upsert({
+      where: { email },
+      update: { name, passwordHash, isAdmin: u.isAdmin },
+      create: { email, name, passwordHash, isAdmin: u.isAdmin },
+    });
+    console.log(`Sign-in user ready (${u.role}): ${email}`);
+  }
 }
 
 function chunks<T>(rows: T[]): T[][] {
@@ -195,7 +213,7 @@ async function main() {
     throw new Error('DATABASE_URL is not set: run "vercel env pull .env.local" first.');
   }
   console.log('');
-  await seedUser();
+  await seedUsers();
   console.log('Loading (wipe and rebuild in one transaction)...');
   const counts = await load(w);
   if (!(await verify(w, counts))) throw new Error('The database does not match the generated world.');
